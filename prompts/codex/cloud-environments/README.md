@@ -20,3 +20,7 @@ Suggested first rollout / 建议首批顺序: general-dev → web-dev → flarem
 Use reviewed main or an explicit reviewed commit; record the SHA. If the document is inaccessible, attach its contents manually. Do not grant broader permissions just to fetch it.
 
 使用已审阅的 main 或指定提交并记录 SHA。无法读取时手动提供规范，不为下载而扩大权限。
+
+All profiles include official gh and cf CLI tools; optional personal authentication follows the variable guide above. For an existing web-dev environment, use the incremental update block in [web-dev](web-dev.md).
+
+四套环境统一安装官方 gh 与 cf，按上述变量规范配置可选个人认证。已有 web-dev 环境使用 [web-dev](web-dev.md) 中的增量更新提示词。

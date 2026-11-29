@@ -2,7 +2,7 @@
 
 English | [简体中文](CODEX_CLOUD_ENVIRONMENT_VARIABLES.zh-CN.md)
 
-Status: recommended shared configuration · Version: 1.0
+Status: recommended shared configuration · Version: 1.1
 
 Companion to the [environment baseline](CODEX_CLOUD_ENVIRONMENTS.md). These are recommended settings, not native configuration files or a complete inventory of repository requirements. Never paste the entire document into a variable editor. Confirm the current project contracts, workspace restrictions and actual runtime first.
 
@@ -33,6 +33,35 @@ Suggested direct variables (or requested Personal vault values). Preserve platfo
 | NO_UPDATE_NOTIFIER | 1 | Optional for compatible CLI tools; not a security-update policy |
 
 Minimum recommended UI entries: TZ and LANG if supported. Optional preferences need not be set everywhere. No global CI=true, NODE_ENV, LC_ALL, PATH, CODEX_HOME, HTTP_PROXY, HTTPS_PROXY, ALL_PROXY or NO_PROXY overrides; scope to individual commands only when justified and do not bypass network controls. Do not set OPENAI_API_KEY merely to run Codex.
+
+## Common CLI variables and authentication (all profiles)
+
+Apply these non-sensitive process variables in each profile (preserve explicitly approved overrides):
+
+| Key | Value | Purpose |
+| --- | --- | --- |
+| GH_PROMPT_DISABLED | 1 | Disable gh prompts |
+| GH_PAGER | cat | Non-interactive output |
+| GH_TELEMETRY | false | Disable gh telemetry |
+| CF_SEND_TELEMETRY | false | Disable cf telemetry |
+| CF_QUIET | 1 | Suppress animated cf progress, not results |
+| WRANGLER_SEND_METRICS | false | Keep Wrangler telemetry disabled |
+
+Use [gh environment reference](https://cli.github.com/manual/gh_help_environment) and [cf environment reference](https://developers.cloudflare.com/cf/environment-variables/). Do not set global CI merely to suppress prompts; use non-interactive command execution and explicit authorized account/zone context. Do not override API endpoints, custom auth headers or enable verbose HTTP debug.
+
+Declare these optional personal requests in web-dev, flaremail-dev, network-dev and general-dev:
+
+| Key | Storage / type | Allowed destination / use |
+| --- | --- | --- |
+| GH_TOKEN | Personal vault / Network secret (HTTP Secrets request) | api.github.com; approved repository-scoped GitHub API operations |
+| CLOUDFLARE_API_TOKEN | Personal vault / Network secret (HTTP Secrets request) | api.cloudflare.com; approved test resources or least-privilege read-only access |
+| CLOUDFLARE_ACCOUNT_ID | Personal vault / Environment variable | Owner-supplied account context, only if needed; never invent or publish actual ID |
+
+Use GH_TOKEN as the canonical gh key (higher precedence than GITHUB_TOKEN); retain existing platform Git auth and do not override it for clone/push. Never configure both aliases with conflicting values. cf and Wrangler can consume the same Cloudflare token/account variables, but their saved login profiles are not interchangeable. Prefer environment-specific personal values when permissions differ; All environments is acceptable only for an explicitly approved token with suitable scope for every requesting environment. No actual token or account ID in Manifest. Missing optional values must not prevent local work. No production/deployment token or broad PAT; choose the minimum repository, account, zone and action permissions. Do not infer permission to mutate resources from credentials.
+
+In Personal vault add a matching Key and Type, select the appropriate environments, and save. The environment must request that Key; configure allowed domains on the environment (personal values do not automatically add them). Start with the two API hosts only; add official installation/download hosts separately as needed, and do not broaden secret destinations for downloads. HTTP secret substitution requires a compatible proxied HTTPS request; validate gh and cf separately. Git HTTPS, release uploads, other hosts and clients bypassing the proxy are not guaranteed. Do not bypass TLS/proxy restrictions, log headers, persist auth profiles, or silently switch to raw tokens. If HTTP substitution fails, report the reason; a narrowly scoped direct personal variable is an Owner-approved fallback only, replacing (not duplicating) the HTTP secret request. Never expose the raw value.
+
+Read-only acceptance: check node --version, gh --version, cf --version (or cloudflare alias). If approved credentials are present, use gh api user --jq .login and gh repo view OWNER/REPO --json nameWithOwner for a selected repo, and cf auth whoami plus a narrowly scoped read-only API query appropriate to the granted permission and selected test context. Suppress/sanitize identity and resource output in reports; report success/failure and credential source without values. A successful whoami alone does not prove resource permission. Do not run gh auth token, debug HTTP traces, env dumps, gh auth login/setup-git, cf auth login, deploy or mutation commands as acceptance. Recheck in a fresh task after publish/republish.
 
 ## Profile-specific settings
 
@@ -79,20 +108,20 @@ Resolve binary paths and versions from the current repository tests and CI, not 
 
 ### general-dev
 
-Use only the common values, as applicable. No mandatory project-specific Cloud UI variables. Use temporary HOME/XDG paths per test when validating dotfiles; never globally replace Cloud-managed HOME or alter real host configuration. HTTP secrets initially empty.
+Use only the common values, as applicable. No mandatory project-specific Cloud UI variables. Use temporary HOME/XDG paths per test when validating dotfiles; never globally replace Cloud-managed HOME or alter real host configuration. No additional profile-specific HTTP secrets.
 
 ## Secrets and network policy
 
-Start every profile with zero HTTP secrets. Only add a credential for a documented, separately authorized test requirement; a credential's ability to call an API is not authorization to perform actions.
+Declare the common optional personal CLI secret requests without supplying values automatically. Start with no environment-owned HTTP secret values; other credentials require a documented, separately authorized test requirement. A credential's ability to call an API is not authorization to perform actions.
 
 | Candidate key | Allowed host | Scope / purpose |
 | --- | --- | --- |
 | CLOUDFLARE_EMAIL_ROUTING_READ_TOKEN | api.cloudflare.com | flaremail-dev; read-only test zone routing |
 | RESEND_API_KEY | api.resend.com | flaremail-dev; isolated test account/domain, only with approval for actual sending |
-| CLOUDFLARE_API_TOKEN | api.cloudflare.com | Dedicated test resources only; never production/deploy token |
+| CLOUDFLARE_API_TOKEN | api.cloudflare.com | Common optional personal CLI request; dedicated test or approved read-only resources, never production/deploy token |
 | OPENAI_API_KEY | api.openai.com | Optional application API test, not Codex authentication |
 | DEEPSEEK_API_KEY | api.deepseek.com | Optional application API test |
-| GH_TOKEN or GITHUB_TOKEN | api.github.com | Only if platform repository access is insufficient and explicitly approved; prefer scoped authorization |
+| GH_TOKEN | api.github.com | Common optional personal CLI request; use approved repository-scoped access |
 
 Names are examples of candidate credentials, not a requirement or proof that any client supports HTTP-secret substitution. Confirm actual client key, destination and compatibility. No broad PAT, live Telegram token, webhook/HMAC signing secret or private key in public files. For secrets required in raw form for local signing/cryptography, HTTP substitution is not suitable; prefer mock credentials, otherwise obtain separate authorization and use a tightly scoped direct secret without persisting it. Never print secret values, run full env dumps, include them in logs, screenshots, PRs, images or prepared filesystem snapshots.
 

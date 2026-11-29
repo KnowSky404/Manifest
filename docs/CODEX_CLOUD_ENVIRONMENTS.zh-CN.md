@@ -2,7 +2,7 @@
 
 [English](CODEX_CLOUD_ENVIRONMENTS.md) | 简体中文
 
-状态：推荐公共基线 · 版本：1.1
+状态：推荐公共基线 · 版本：1.2
 
 本文定义可复用开发环境，不是常驻服务器，也不是 Codex 原生配置文件。Owner 在 ChatGPT 中创建并发布环境；本仓库维护目标规范和可复制提示词。任务分支、风险分级、测试、审查与发布门禁沿用 [AI 原生研发工作流](AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md)。初始化环境不等于授权修改仓库、合并或部署。
 
@@ -32,6 +32,12 @@ Shell 测试、配置校验、规则生成、模拟集成。真实 TUN、路由�
 ### general-dev
 
 Markdown 与链接检查、脚本、Skills、工作流、临时 HOME 下的 Dotfiles 验证。不得执行真实多主机同步、SSH 部署、生产凭证访问或全局配置改动。
+
+## 通用 CLI 工具链（四套环境）
+
+所有环境统一具备 Git、GitHub 官方 CLI（gh）、Cloudflare 官方 CLI（cf，npm 包 cf）及 cf 支持的 Node.js 运行时，再按环境安装专属工具。优先复用兼容版本，否则从官方渠道安装，在 Install Script 固定经过审阅的版本，并在初始化及发布后新任务验证二进制身份、PATH 和版本。gh 参考[官方安装说明](https://cli.github.com/)，cf 参考[官方安装说明](https://developers.cloudflare.com/cf/get-started/)。cf 优先使用受支持的 Node.js 与 npm 安装（如 npm install --global cf@<reviewed-version>，替换版本占位符）；Bun 可安装包但不是 cf 支持的运行时。确认 cf 不误指 Cloud Foundry 等其他工具；无法无损解决冲突时使用官方 cloudflare 别名。cf 目前为 RC，审阅并固定版本，不静默升级。保留项目本地 Wrangler 和已有命令，不自动执行 cf init、迁移或部署。
+
+依照[变量规范](CODEX_CLOUD_ENVIRONMENT_VARIABLES.zh-CN.md)声明可选个人 GH_TOKEN、CLOUDFLARE_API_TOKEN 及 CLOUDFLARE_ACCOUNT_ID 上下文。工具安装必需，凭据值由 Owner 控制；无凭据也须验证版本，提供授权值后仅执行只读认证验证。缺失或不兼容的 Token 仅阻塞依赖该凭据的操作，不阻塞无关本地开发。不得将凭据固化到准备好的文件系统。
 
 ## 公共初始化与可复现性
 

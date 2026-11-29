@@ -2,7 +2,7 @@
 
 English | [简体中文](CODEX_CLOUD_ENVIRONMENTS.zh-CN.md)
 
-Status: recommended shared baseline · Version: 1.1
+Status: recommended shared baseline · Version: 1.2
 
 This standard defines reusable development environments, not always-on hosts or a native Codex configuration format. The Owner creates and publishes environments in ChatGPT; this repository records desired policy and copyable prompts. Follow the [AI-Native Development Workflow](AI_NATIVE_DEVELOPMENT_WORKFLOW.md) for task branches, risk-based checks, review and release gates. Environment setup is not authorization to modify repositories, merge or deploy.
 
@@ -32,6 +32,12 @@ Shell tests, configuration validation, rule generation, mock integrations. Real 
 ### general-dev
 
 Markdown/link checks, scripts, skills, workflow and dotfile validation using temporary homes. No real multi-host sync, SSH deployment, production secrets or global configuration changes.
+
+## Shared CLI toolchain (all profiles)
+
+Every profile includes Git, official GitHub CLI (gh), official Cloudflare CLI (cf, npm package cf) and a supported Node.js runtime for cf, in addition to profile-specific tools. Reuse compatible installed versions; otherwise install from the official distribution, pin reviewed versions in the Install script and verify binary identity, PATH and versions in setup and a fresh task. For gh use the [official installation guide](https://cli.github.com/); for cf use the [official installation guide](https://developers.cloudflare.com/cf/get-started/). Prefer npm with supported Node.js for cf (e.g. npm install --global cf@<reviewed-version>, replacing the placeholder); Bun can install the package but is not a supported runtime for cf. Verify cf does not resolve to Cloud Foundry or another unrelated executable; use the official cloudflare alias if a collision cannot be resolved without removing unrelated tools. cf is currently a release candidate: review and pin its version, do not silently upgrade. Keep project-local Wrangler and existing project commands; no automatic cf init, migration, or deployment.
+
+Configure optional personal GH_TOKEN and CLOUDFLARE_API_TOKEN requests and CLOUDFLARE_ACCOUNT_ID context following the [variable guide](CODEX_CLOUD_ENVIRONMENT_VARIABLES.md). Tool installation is required; personal credential values remain Owner-controlled. Verify versions without credentials; verify read-only authentication only when approved values are supplied. A missing or incompatible token blocks only operations requiring it, not unrelated local development. Never persist credentials in the prepared filesystem.
 
 ## Common setup and reproducibility
 

@@ -2,7 +2,7 @@
 
 [English](CODEX_CLOUD_ENVIRONMENT_VARIABLES.md) | 简体中文
 
-状态：推荐公共配置 · 版本：1.0
+状态：推荐公共配置 · 版本：1.1
 
 本文配合 [Cloud 环境基线](CODEX_CLOUD_ENVIRONMENTS.zh-CN.md) 使用。以下是推荐值，而非 Codex 原生配置文件，也不是各仓库完整变量清单。不要将整篇文档粘贴至变量编辑器；先核实当前项目契约、工作区限制和实际运行环境。
 
@@ -33,6 +33,35 @@ Personal vault 仅向请求对应 Key 的环境注入值，指定环境的个人
 | NO_UPDATE_NOTIFIER | 1 | 兼容 CLI 工具可选，不替代安全更新策略 |
 
 Cloud UI 最小推荐项为 TZ 和系统支持的 LANG，其余偏好无需全量设置。不要全局覆盖 CI=true、NODE_ENV、LC_ALL、PATH、CODEX_HOME、HTTP_PROXY、HTTPS_PROXY、ALL_PROXY 或 NO_PROXY；确有需要按命令配置且不得绕过网络控制。Codex 自身无需 OPENAI_API_KEY。
+
+## 通用 CLI 变量及认证（四套环境）
+
+所有环境配置以下非敏感进程变量（保留已明确批准的覆盖值）：
+
+| Key | Value | 用途 |
+| --- | --- | --- |
+| GH_PROMPT_DISABLED | 1 | 禁止 gh 交互提示 |
+| GH_PAGER | cat | 非交互输出 |
+| GH_TELEMETRY | false | 关闭 gh 遥测 |
+| CF_SEND_TELEMETRY | false | 关闭 cf 遥测 |
+| CF_QUIET | 1 | 关闭 cf 动态进度，不隐藏结果 |
+| WRANGLER_SEND_METRICS | false | 关闭 Wrangler 遥测 |
+
+参考 [gh 环境变量](https://cli.github.com/manual/gh_help_environment)及 [cf 环境变量](https://developers.cloudflare.com/cf/environment-variables/)。不为抑制提示全局设置 CI，采用非交互命令及明确授权的账户/Zone 上下文；不覆盖 API 端点、自定义认证请求头或开启 HTTP 调试。
+
+web-dev、flaremail-dev、network-dev、general-dev 均声明以下可选个人配置：
+
+| Key | 配置位置 / 类型 | 允许目标 / 用途 |
+| --- | --- | --- |
+| GH_TOKEN | Personal vault / Network secret（HTTP Secrets 请求） | api.github.com；授权仓库范围内的 GitHub API 操作 |
+| CLOUDFLARE_API_TOKEN | Personal vault / Network secret（HTTP Secrets 请求） | api.cloudflare.com；授权测试资源或最小权限只读访问 |
+| CLOUDFLARE_ACCOUNT_ID | Personal vault / Environment variable | 按需由 Owner 提供账户上下文；不臆造或公开实际 ID |
+
+gh 统一用 GH_TOKEN（优先于 GITHUB_TOKEN），保留平台已有 Git 认证，不覆盖 clone/push 机制；避免两个别名配置冲突。cf 与 Wrangler 可共用 Cloudflare Token 和 Account ID 环境变量，但本地登录 Profile 不互通。权限不同时优先使用环境专属个人值；只有 Owner 明确批准且权限适用于全部请求环境时才使用 All environments。Manifest 不记录真实 Token 或 Account ID。缺少可选值不阻塞本地开发。禁止生产/部署 Token 或广泛权限 PAT，按仓库、账户、Zone 和操作最小授权；有凭据不等于授权修改资源。
+
+在 Personal vault 新增对应 Key 和 Type，选择适用环境并保存；环境须声明请求该 Key，并在环境中配置允许域名（个人值不会自动开放域名）。初始仅允许两个 API 主机，安装下载域名按需独立开放，不扩大秘密适用域名。HTTP Secret 替换要求兼容的代理 HTTPS 请求，分别验证 gh、cf；Git HTTPS、Release 上传、其他域名及绕过代理的客户端不保证可用。不绕过 TLS/代理限制、不打印请求头、不持久化认证 Profile，不自动改用原始 Token。若 HTTP 替换失败，报告原因；只有 Owner 单独批准后才能以最小权限直接个人变量替代 HTTP Secret 请求（不重复定义），不得暴露原值。
+
+只读验收：检查 node --version、gh --version、cf --version（或 cloudflare 别名）。已提供授权凭据时，用 gh api user --jq .login、gh repo view OWNER/REPO --json nameWithOwner（替换为选中仓库）及 cf auth whoami，再执行与实际授权和测试上下文匹配的最小范围只读 API 查询。报告仅保留成功/失败及认证来源，对身份和资源输出脱敏；whoami 成功不代表具备目标资源权限。不执行 gh auth token、HTTP 调试、env dump、gh auth login/setup-git、cf auth login、部署或写操作作为验收。发布/重新发布后在新任务复验。
 
 ## 各环境专属变量
 
@@ -79,20 +108,20 @@ Cloud UI 最小推荐项为 TZ 和系统支持的 LANG，其余偏好无需全�
 
 ### general-dev
 
-按需使用通用变量，无额外必填的项目专属 Cloud UI 变量。验证 Dotfiles 时按测试设置临时 HOME/XDG 路径，不全局覆盖 Cloud 管理的 HOME 或改变真实主机配置。HTTP Secrets 初始留空。
+按需使用通用变量，无额外必填的项目专属 Cloud UI 变量。验证 Dotfiles 时按测试设置临时 HOME/XDG 路径，不全局覆盖 Cloud 管理的 HOME 或改变真实主机配置。无额外专属 HTTP Secrets。
 
 ## 凭据与网络策略
 
-所有环境初始 HTTP Secrets 为空。仅为已记录且单独授权的测试需求添加凭据；API 可调用不代表具备执行操作的授权。
+所有环境声明通用可选个人 CLI 凭据请求，不自动填入值。初始不保存环境自有 HTTP Secret 值；其他凭据仅为已记录且单独授权的测试需求添加。API 可调用不代表具备执行操作的授权。
 
 | 候选 Key | Allowed domains | 适用范围 / 用途 |
 | --- | --- | --- |
 | CLOUDFLARE_EMAIL_ROUTING_READ_TOKEN | api.cloudflare.com | flaremail-dev，测试域邮件路由只读 |
 | RESEND_API_KEY | api.resend.com | flaremail-dev，隔离测试账号/域；真实发信另行授权 |
-| CLOUDFLARE_API_TOKEN | api.cloudflare.com | 独立测试资源，禁止生产及部署 Token |
+| CLOUDFLARE_API_TOKEN | api.cloudflare.com | 通用可选个人 CLI 请求，独立测试或授权只读资源，禁止生产及部署 Token |
 | OPENAI_API_KEY | api.openai.com | AI 应用接口测试可选，不是 Codex 认证 |
 | DEEPSEEK_API_KEY | api.deepseek.com | AI 应用接口测试可选 |
-| GH_TOKEN 或 GITHUB_TOKEN | api.github.com | 平台仓库授权不足且另行批准时才使用，优先最小授权 |
+| GH_TOKEN | api.github.com | 通用可选个人 CLI 请求，使用已批准的仓库范围权限 |
 
 以上为候选名，不是必填项，也不保证客户端兼容 HTTP Secret 替换。确认实际客户端 Key、目标地址及兼容性。公开文件中禁止广泛权限 PAT、真实 Telegram Token、Webhook/HMAC 签名秘密及私钥。需要在本地读取原始值进行签名或加密的凭据不适用 HTTP 替换；优先模拟，确需真实测试凭据时单独授权，使用限制范围的直接秘密且不持久化。禁止打印秘密、完整 env dump，以及将秘密写入日志、截图、PR、镜像或准备好的文件系统快照。
 

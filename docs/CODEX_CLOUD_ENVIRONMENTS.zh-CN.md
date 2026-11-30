@@ -2,7 +2,7 @@
 
 [English](CODEX_CLOUD_ENVIRONMENTS.md) | 简体中文
 
-状态：推荐公共基线 · 版本：1.2
+状态：推荐公共基线 · 版本：1.3
 
 本文定义可复用开发环境，不是常驻服务器，也不是 Codex 原生配置文件。Owner 在 ChatGPT 中创建并发布环境；本仓库维护目标规范和可复制提示词。任务分支、风险分级、测试、审查与发布门禁沿用 [AI 原生研发工作流](AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md)。初始化环境不等于授权修改仓库、合并或部署。
 
@@ -10,7 +10,7 @@
 
 | 环境 | 建议仓库 | 候选工具链 |
 | --- | --- | --- |
-| `web-dev` | PureTools、WebTweaks、singdeck、today-eat-what | Bun、按需 Node.js、Git；仅为实际使用的项目准备 Wrangler、Playwright 及浏览器依赖。 |
+| `web-dev` | PureTools、WebTweaks、singdeck、today-eat-what、Pinora（前端及可移植 Rust core） | Bun、Git、cf 所需通用 Node.js；按需 Wrangler、浏览器依赖；仅关联 Pinora 时增加固定 Rust/rustfmt/clippy。 |
 | `flaremail-dev` | 仅 FlareMail | Bun、兼容的 Node.js、项目本地 Wrangler/Miniflare、按需 SQLite 工具及浏览器测试。 |
 | `network-dev` | sing-box-vps、ProxyKit、SubMan、FlareTuner、reality-target-checker（核实实际仓库名称与归属） | 按需 Go、Python、Bun、ShellCheck、shfmt、Bats、jq、yq 及固定版本的 sing-box。 |
 | `general-dev` | Manifest 及明确选中的文档、工具仓库 | Git、Bash、jq；按需 Python、Bun、gh、Pandoc、yq、ShellCheck。 |
@@ -19,7 +19,7 @@
 
 ### web-dev
 
-Web 功能、响应式 UI、构建、Lint、类型检查、单元及浏览器测试。小程序仅验证可运行的构建，真机验收及上传在外部完成。
+Web 功能、响应式 UI、构建、Lint、类型检查、单元及浏览器测试。小程序仅验证可运行的构建，真机验收及上传在外部完成。Pinora 作为可选混合桌面项目接入：Cloud 负责 Web UI、模拟 IPC 及可移植 Rust core；Windows/macOS 原生行为及安装包由相应 runner/设备验收。参照 [web-dev 中的 Pinora 专项适配](../prompts/codex/cloud-environments/web-dev.md#pinora-adaptation--pinora-专项适配)。默认不安装 Linux GUI 打包依赖；仅在资源压力或新增原生项目确有必要时拆出桌面环境。
 
 ### flaremail-dev
 

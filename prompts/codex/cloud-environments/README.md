@@ -10,7 +10,7 @@ Variable settings / 变量配置: [English](../../../docs/CODEX_CLOUD_ENVIRONMEN
 
 | Profile | Prompt / 提示词 |
 | --- | --- |
-| `web-dev` | [Open / 打开](web-dev.md) |
+| `web-dev` | [Open / 打开](web-dev.md) · [Pinora adaptation / 专项适配](web-dev.md#pinora-adaptation--pinora-专项适配) |
 | `flaremail-dev` | [Open / 打开](flaremail-dev.md) |
 | `network-dev` | [Open / 打开](network-dev.md) |
 | `general-dev` | [Open / 打开](general-dev.md) |
@@ -24,3 +24,7 @@ Use reviewed main or an explicit reviewed commit; record the SHA. If the documen
 All profiles include official gh and cf CLI tools; optional personal authentication follows the variable guide above. For an existing web-dev environment, use the incremental update block in [web-dev](web-dev.md).
 
 四套环境统一安装官方 gh 与 cf，按上述变量规范配置可选个人认证。已有 web-dev 环境使用 [web-dev](web-dev.md) 中的增量更新提示词。
+
+Pinora may join web-dev for frontend and portable Rust development. Explicitly add the repository in the environment picker, then use the existing web-dev incremental update prompt. Native Windows/macOS acceptance remains separate.
+
+Pinora 可接入 web-dev 进行前端与公共 Rust 开发。在环境界面明确添加仓库后，使用 web-dev 增量更新提示词；Windows/macOS 原生验收独立完成。

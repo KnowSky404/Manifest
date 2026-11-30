@@ -2,7 +2,7 @@
 
 English | [简体中文](CODEX_CLOUD_ENVIRONMENT_VARIABLES.zh-CN.md)
 
-Status: recommended shared configuration · Version: 1.1
+Status: recommended shared configuration · Version: 1.2
 
 Companion to the [environment baseline](CODEX_CLOUD_ENVIRONMENTS.md). These are recommended settings, not native configuration files or a complete inventory of repository requirements. Never paste the entire document into a variable editor. Confirm the current project contracts, workspace restrictions and actual runtime first.
 
@@ -76,6 +76,16 @@ Read-only acceptance: check node --version, gh --version, cf --version (or cloud
 | PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD | unset | Follow project browser setup; do not suppress required browser installation |
 
 PureTools, WebTweaks and singdeck: no extra mandatory Cloud UI values identified in the sampled configuration; inspect actual code before declaring complete. Keep endpoint fixtures local and synthetic. Do not import WEAPP_PRIVATE_KEY_PATH or its signing/upload key into shared web-dev; preview/upload requiring real authorization remains external.
+
+Pinora (only when selected; see [adaptation](../prompts/codex/cloud-environments/web-dev.md#pinora-adaptation--pinora-专项适配)):
+
+| Key | Suggested value | Scope / purpose |
+| --- | --- | --- |
+| PINORA_DEV_HOST | unset locally; exact browser-facing hostname for remote preview | Pinora dev-server command only; no scheme, port, path or wildcard; verify the actual preview hostname |
+| CARGO_TARGET_DIR | default or task-private writable path | Pinora Cargo commands only; optional for disk management; do not share writable target across tasks |
+| TMPDIR, TMP, TEMP | default or task-private temporary directory | Scoped to Pinora checks if needed; avoid overriding the entire environment |
+
+No additional Pinora API token is needed for baseline development. Remote OCR and MicroBin upload credentials are native application settings managed by Windows Credential Manager/macOS Keychain; do not invent environment keys, import real credentials or screenshots, or call live endpoints. Use synthetic fixtures/mock IPC. Preserve the common optional CLI credentials only for authorized infrastructure operations and keep them out of build/test subprocesses; follow Pinora's sanitized PR verification script. Never add signing credentials to web-dev.
 
 ### flaremail-dev
 

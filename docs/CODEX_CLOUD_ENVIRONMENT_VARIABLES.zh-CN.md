@@ -2,7 +2,7 @@
 
 [English](CODEX_CLOUD_ENVIRONMENT_VARIABLES.md) | 简体中文
 
-状态：推荐公共配置 · 版本：1.1
+状态：推荐公共配置 · 版本：1.2
 
 本文配合 [Cloud 环境基线](CODEX_CLOUD_ENVIRONMENTS.zh-CN.md) 使用。以下是推荐值，而非 Codex 原生配置文件，也不是各仓库完整变量清单。不要将整篇文档粘贴至变量编辑器；先核实当前项目契约、工作区限制和实际运行环境。
 
@@ -76,6 +76,16 @@ gh 统一用 GH_TOKEN（优先于 GITHUB_TOKEN），保留平台已有 Git 认�
 | PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD | 不设置 | 遵循项目浏览器安装流程，不跳过必要下载 |
 
 抽查配置暂未发现 PureTools、WebTweaks、singdeck 必须额外填写的 Cloud UI 变量；仍需核实源码读取逻辑。接口测试使用本地合成数据。不要迁入 WEAPP_PRIVATE_KEY_PATH 或对应上传/签名私钥；需要真实授权的预览上传在外部完成。
+
+Pinora（仅关联时，见[专项适配](../prompts/codex/cloud-environments/web-dev.md#pinora-adaptation--pinora-专项适配)）：
+
+| Key | 建议值 | 位置 / 用途 |
+| --- | --- | --- |
+| PINORA_DEV_HOST | 本地留空；远程预览时填写浏览器实际访问的精确主机名 | 仅 Pinora 开发服务器命令，不含协议、端口、路径或通配符；核实真实预览主机名 |
+| CARGO_TARGET_DIR | 默认或任务独享可写路径 | 仅 Pinora Cargo 命令；按需管理磁盘，不跨任务共享可写 target |
+| TMPDIR、TMP、TEMP | 默认或任务独享临时目录 | 按需仅作用于 Pinora 验证，不覆盖全环境 |
+
+基础开发无需新增 Pinora API Token。远程 OCR 和 MicroBin 图床凭据是由 Windows 凭据管理器/macOS 钥匙串管理的原生应用设置；不得臆造环境变量、导入真实凭据或截图、调用真实服务。使用合成数据及模拟 IPC。通用 CLI 可选凭据仅用于授权基础设施操作，构建/测试子进程不接收这些凭据，沿用 Pinora 的脱敏 PR 验证脚本。签名凭据不得进入 web-dev。
 
 ### flaremail-dev
 

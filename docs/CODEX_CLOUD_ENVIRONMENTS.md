@@ -2,7 +2,7 @@
 
 English | [简体中文](CODEX_CLOUD_ENVIRONMENTS.zh-CN.md)
 
-Status: recommended shared baseline · Version: 1.2
+Status: recommended shared baseline · Version: 1.3
 
 This standard defines reusable development environments, not always-on hosts or a native Codex configuration format. The Owner creates and publishes environments in ChatGPT; this repository records desired policy and copyable prompts. Follow the [AI-Native Development Workflow](AI_NATIVE_DEVELOPMENT_WORKFLOW.md) for task branches, risk-based checks, review and release gates. Environment setup is not authorization to modify repositories, merge or deploy.
 
@@ -10,7 +10,7 @@ This standard defines reusable development environments, not always-on hosts or 
 
 | Environment | Suggested repositories | Candidate tooling |
 | --- | --- | --- |
-| `web-dev` | PureTools, WebTweaks, singdeck, today-eat-what | Bun, Node.js (when needed), Git; Wrangler and Playwright/browser dependencies only for projects that use them. |
+| `web-dev` | PureTools, WebTweaks, singdeck, today-eat-what, Pinora (frontend and portable Rust core) | Bun, Git, shared Node.js for cf; Wrangler and browser dependencies as needed; pinned Rust/rustfmt/clippy only when Pinora is selected. |
 | `flaremail-dev` | FlareMail only | Bun, compatible Node.js, project-local Wrangler/Miniflare, SQLite tooling and browser tests as required. |
 | `network-dev` | sing-box-vps, ProxyKit, SubMan, FlareTuner, reality-target-checker (verify canonical repository names/owners) | Go, Python, Bun, ShellCheck, shfmt, Bats, jq, yq and a pinned sing-box binary only as required. |
 | `general-dev` | Manifest and explicitly selected documentation/tooling repositories | Git, Bash, jq; Python, Bun, gh, Pandoc, yq and ShellCheck when needed. |
@@ -19,7 +19,7 @@ These are suggested assignments, not an audited inventory. Confirm repository ac
 
 ### web-dev
 
-Web development, UI and responsive layout, build/lint/type checks, unit and browser tests. WeChat builds where supported; device validation and upload remain external.
+Web development, UI and responsive layout, build/lint/type checks, unit and browser tests. WeChat builds where supported; device validation and upload remain external. Pinora is an optional hybrid desktop project: web UI, mock IPC and portable Rust core in Cloud; native Windows/macOS behavior and packages remain on appropriate runners/devices. Follow the [Pinora adaptation in web-dev](../prompts/codex/cloud-environments/web-dev.md#pinora-adaptation--pinora-专项适配). Do not provision Linux GUI packaging dependencies by default. Split into a dedicated desktop environment only if resource pressure or additional native projects justify it.
 
 ### flaremail-dev
 

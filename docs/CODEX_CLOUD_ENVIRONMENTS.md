@@ -2,7 +2,7 @@
 
 English | [简体中文](CODEX_CLOUD_ENVIRONMENTS.zh-CN.md)
 
-Status: recommended shared baseline · Version: 1.4
+Status: recommended shared baseline · Version: 1.5
 
 This standard defines reusable development environments, not always-on hosts or a native Codex configuration format. The Owner creates and publishes environments in ChatGPT; this repository records desired policy and copyable prompts. Follow the [AI-Native Development Workflow](AI_NATIVE_DEVELOPMENT_WORKFLOW.md) for task branches, risk-based checks, review and release gates. Environment setup is not authorization to modify repositories, merge or deploy.
 
@@ -12,7 +12,7 @@ This standard defines reusable development environments, not always-on hosts or 
 | --- | --- | --- |
 | `web-dev` | PureTools, WebTweaks, today-eat-what, Pinora (frontend and portable Rust core) | Bun, Git, shared Node.js for cf; Wrangler and browser dependencies as needed; pinned Rust/rustfmt/clippy only when Pinora is selected. |
 | `flaremail-dev` | FlareMail only | Bun, compatible Node.js, project-local Wrangler/Miniflare, SQLite tooling and browser tests as required. |
-| `network-dev` | SingDeck, sing-box-vps, ProxyKit, SubMan, FlareTuner, reality-target-checker (verify canonical repository names/owners) | Go, Python, Bun, ShellCheck, shfmt, Bats, jq, yq, pinned sing-box; SingDeck adds project-local frontend/Buf and browser tooling as needed. |
+| `network-dev` | SingDeck, sing-box-vps, ProxyKit, ProxyKit-Console, ProxyKit-Gateway, SubMan, FlareTuner, reality-target-checker (verify canonical repository names/owners) | Go, Python, Bun, ShellCheck, shfmt, Bats, jq, yq, pinned sing-box; SingDeck adds project-local frontend/Buf and browser tooling as needed. |
 | `general-dev` | Manifest and explicitly selected documentation/tooling repositories | Git, Bash, jq; Python, Bun, gh, Pandoc, yq and ShellCheck when needed. |
 
 These are suggested assignments, not an audited inventory. Confirm repository access and canonical names in the picker; attach only the selected repositories. Do not automatically grant access to additional repositories. Prefer shared environments for compatible stacks and separate environments for distinct credentials/trust boundaries. Start with these four; split desktop/native tooling later if justified. WeChat release remains outside Cloud under the current policy.
@@ -28,6 +28,8 @@ Workers local emulation, isolated D1/other bindings if applicable, fake mail pro
 ### network-dev
 
 Shell tests, configuration validation, rule generation, mock integrations, and network dashboard development. SingDeck belongs to network-dev by product ecosystem rather than frontend stack; see [SingDeck adaptation](../prompts/codex/cloud-environments/network-dev.md#singdeck-adaptation--singdeck-专项适配). Real TUN, routing, firewall, systemd and privileged networking acceptance belongs on an authorized VPS; no live proxy credentials.
+
+ProxyKit, ProxyKit-Console and ProxyKit-Gateway share existing gh and cf authentication; no additional personal token requests. Use repository-pinned local cf where declared and its supported Node runtime, not a forced CLI migration. Keep ProxyKit-Private and production Gateway runtime secrets outside this environment. Use synthetic fixtures for Gateway and a verified, project-scoped official rule compiler for ProxyKit. See [ProxyKit ecosystem adaptation](../prompts/codex/cloud-environments/network-dev.md#proxykit-ecosystem-adaptation--proxykit-生态专项适配).
 
 ### general-dev
 

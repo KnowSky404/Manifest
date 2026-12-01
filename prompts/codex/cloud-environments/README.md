@@ -12,7 +12,7 @@ Variable settings / 变量配置: [English](../../../docs/CODEX_CLOUD_ENVIRONMEN
 | --- | --- |
 | `web-dev` | [Open / 打开](web-dev.md) · [Pinora](web-dev.md#pinora-adaptation--pinora-专项适配) · [H5-only / 小程序边界](web-dev.md#today-eat-what-h5-only--小程序边界) |
 | `flaremail-dev` | [Open / 打开](flaremail-dev.md) |
-| `network-dev` | [Open / 打开](network-dev.md) · [SingDeck](network-dev.md#singdeck-adaptation--singdeck-专项适配) |
+| `network-dev` | [Open / 打开](network-dev.md) · [SingDeck](network-dev.md#singdeck-adaptation--singdeck-专项适配) · [ProxyKit ecosystem / 生态](network-dev.md#proxykit-ecosystem-adaptation--proxykit-生态专项适配) |
 | `general-dev` | [Open / 打开](general-dev.md) |
 
 Suggested first rollout / 建议首批顺序: general-dev → web-dev → flaremail-dev → network-dev.
@@ -32,3 +32,7 @@ Pinora 可接入 web-dev 进行前端与公共 Rust 开发。在环境界面明�
 Migration / 迁移：Add SingDeck to network-dev explicitly, validate and publish it, then remove its association from web-dev after preserving unfinished work. Use both profiles' incremental prompts. today-eat-what stays in web-dev for H5 only; WeChat-specific local commands and credentials stay on the fixed-egress VPS, with existing CI unchanged.
 
 先明确将 SingDeck 关联 network-dev，验收并发布，再确认未完成工作已保留后解除 web-dev 的关联。分别使用两套增量提示词。today-eat-what 保留 web-dev，仅做 H5；小程序专项本地命令及凭据留在固定出口 VPS，既有 CI 不变。
+
+ProxyKit, ProxyKit-Console and ProxyKit-Gateway belong to network-dev. Reuse existing gh/cf authentication; select only the three public repositories, not ProxyKit-Private. For existing environments, use the network-dev incremental prompt.
+
+ProxyKit、ProxyKit-Console、ProxyKit-Gateway 归属 network-dev，复用现有 gh/cf 认证；仅关联这三个公开仓库，不关联 ProxyKit-Private。已有环境使用 network-dev 增量更新提示词。

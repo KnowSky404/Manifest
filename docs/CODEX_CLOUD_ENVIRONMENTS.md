@@ -2,7 +2,7 @@
 
 English | [简体中文](CODEX_CLOUD_ENVIRONMENTS.zh-CN.md)
 
-Status: recommended shared baseline · Version: 1.3
+Status: recommended shared baseline · Version: 1.4
 
 This standard defines reusable development environments, not always-on hosts or a native Codex configuration format. The Owner creates and publishes environments in ChatGPT; this repository records desired policy and copyable prompts. Follow the [AI-Native Development Workflow](AI_NATIVE_DEVELOPMENT_WORKFLOW.md) for task branches, risk-based checks, review and release gates. Environment setup is not authorization to modify repositories, merge or deploy.
 
@@ -10,16 +10,16 @@ This standard defines reusable development environments, not always-on hosts or 
 
 | Environment | Suggested repositories | Candidate tooling |
 | --- | --- | --- |
-| `web-dev` | PureTools, WebTweaks, singdeck, today-eat-what, Pinora (frontend and portable Rust core) | Bun, Git, shared Node.js for cf; Wrangler and browser dependencies as needed; pinned Rust/rustfmt/clippy only when Pinora is selected. |
+| `web-dev` | PureTools, WebTweaks, today-eat-what, Pinora (frontend and portable Rust core) | Bun, Git, shared Node.js for cf; Wrangler and browser dependencies as needed; pinned Rust/rustfmt/clippy only when Pinora is selected. |
 | `flaremail-dev` | FlareMail only | Bun, compatible Node.js, project-local Wrangler/Miniflare, SQLite tooling and browser tests as required. |
-| `network-dev` | sing-box-vps, ProxyKit, SubMan, FlareTuner, reality-target-checker (verify canonical repository names/owners) | Go, Python, Bun, ShellCheck, shfmt, Bats, jq, yq and a pinned sing-box binary only as required. |
+| `network-dev` | SingDeck, sing-box-vps, ProxyKit, SubMan, FlareTuner, reality-target-checker (verify canonical repository names/owners) | Go, Python, Bun, ShellCheck, shfmt, Bats, jq, yq, pinned sing-box; SingDeck adds project-local frontend/Buf and browser tooling as needed. |
 | `general-dev` | Manifest and explicitly selected documentation/tooling repositories | Git, Bash, jq; Python, Bun, gh, Pandoc, yq and ShellCheck when needed. |
 
-These are suggested assignments, not an audited inventory. Confirm repository access and canonical names in the picker; attach only the selected repositories. Do not automatically grant access to additional repositories. Prefer shared environments for compatible stacks and separate environments for distinct credentials/trust boundaries. Start with these four; split desktop/native or WeChat tooling later if justified.
+These are suggested assignments, not an audited inventory. Confirm repository access and canonical names in the picker; attach only the selected repositories. Do not automatically grant access to additional repositories. Prefer shared environments for compatible stacks and separate environments for distinct credentials/trust boundaries. Start with these four; split desktop/native tooling later if justified. WeChat release remains outside Cloud under the current policy.
 
 ### web-dev
 
-Web development, UI and responsive layout, build/lint/type checks, unit and browser tests. WeChat builds where supported; device validation and upload remain external. Pinora is an optional hybrid desktop project: web UI, mock IPC and portable Rust core in Cloud; native Windows/macOS behavior and packages remain on appropriate runners/devices. Follow the [Pinora adaptation in web-dev](../prompts/codex/cloud-environments/web-dev.md#pinora-adaptation--pinora-专项适配). Do not provision Linux GUI packaging dependencies by default. Split into a dedicated desktop environment only if resource pressure or additional native projects justify it.
+Web development, UI and responsive layout, build/lint/type checks, unit and browser tests. For today-eat-what, Cloud handles shared source development, typecheck, unit tests and H5 builds/smoke only. All local mini-program-specific builds, watch, smoke, preview and upload are reserved for the Owner's authorized VPS with fixed whitelisted egress; keep existing secret-free GitHub Actions checks unchanged. No WeChat AppID, AppSecret or upload private key is requested or injected in web-dev. Do not run the aggregate bun run check (it includes build:weapp). See the [H5-only adaptation](../prompts/codex/cloud-environments/web-dev.md#today-eat-what-h5-only--小程序边界). Pinora is an optional hybrid desktop project: web UI, mock IPC and portable Rust core in Cloud; native Windows/macOS behavior and packages remain on appropriate runners/devices. Follow the [Pinora adaptation in web-dev](../prompts/codex/cloud-environments/web-dev.md#pinora-adaptation--pinora-专项适配). Do not provision Linux GUI packaging dependencies by default. Split into a dedicated desktop environment only if resource pressure or additional native projects justify it.
 
 ### flaremail-dev
 
@@ -27,7 +27,7 @@ Workers local emulation, isolated D1/other bindings if applicable, fake mail pro
 
 ### network-dev
 
-Shell tests, configuration validation, rule generation, mock integrations. Real TUN, routing, firewall, systemd and privileged networking acceptance belongs on an authorized VPS; no live proxy credentials.
+Shell tests, configuration validation, rule generation, mock integrations, and network dashboard development. SingDeck belongs to network-dev by product ecosystem rather than frontend stack; see [SingDeck adaptation](../prompts/codex/cloud-environments/network-dev.md#singdeck-adaptation--singdeck-专项适配). Real TUN, routing, firewall, systemd and privileged networking acceptance belongs on an authorized VPS; no live proxy credentials.
 
 ### general-dev
 

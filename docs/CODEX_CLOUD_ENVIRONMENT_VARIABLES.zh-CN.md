@@ -2,7 +2,7 @@
 
 [English](CODEX_CLOUD_ENVIRONMENT_VARIABLES.md) | 简体中文
 
-状态：推荐公共配置 · 版本：1.2
+状态：推荐公共配置 · 版本：1.3
 
 本文配合 [Cloud 环境基线](CODEX_CLOUD_ENVIRONMENTS.zh-CN.md) 使用。以下是推荐值，而非 Codex 原生配置文件，也不是各仓库完整变量清单。不要将整篇文档粘贴至变量编辑器；先核实当前项目契约、工作区限制和实际运行环境。
 
@@ -71,11 +71,13 @@ gh 统一用 GH_TOKEN（优先于 GITHUB_TOKEN），保留平台已有 Git 认�
 | --- | --- | --- |
 | WRANGLER_SEND_METRICS | false | 使用 Wrangler 时配置在环境级 |
 | PUBLIC_BASE_PATH | 本地开发为 / | 仅 today-eat-what，项目内配置；目标构建按实际路径调整 |
-| TARO_APP_ID | 初始留空 | 仅 today-eat-what，必要时由 Owner 提供授权 AppID |
-| WEAPP_DESC | 初始留空 | 可选版本备注，不影响普通开发 |
+| TARO_APP_ID | Cloud 留空 | 仅固定出口 VPS，由 Owner 提供授权 AppID |
+| WEAPP_DESC | Cloud 留空 | 仅 VPS 发布命令 |
+| WEAPP_PRIVATE_KEY_PATH | Cloud 留空 | 仅 VPS 使用仓库外绝对路径，私钥权限 0600 |
+| 微信 AppSecret / 上传私钥 / 编码后的私钥 | 不在 Cloud 配置 | 不作为普通变量、Personal vault 请求、HTTP Secret 或快照 |
 | PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD | 不设置 | 遵循项目浏览器安装流程，不跳过必要下载 |
 
-抽查配置暂未发现 PureTools、WebTweaks、singdeck 必须额外填写的 Cloud UI 变量；仍需核实源码读取逻辑。接口测试使用本地合成数据。不要迁入 WEAPP_PRIVATE_KEY_PATH 或对应上传/签名私钥；需要真实授权的预览上传在外部完成。
+抽查配置暂未发现 PureTools、WebTweaks 必须额外填写的 Cloud UI 变量；仍需核实源码读取逻辑。接口测试使用本地合成数据。today-eat-what 的 H5 不需要微信凭据；上传私钥须本地读取参与密码学运算，不适用 HTTP Secret 替换。实际密钥与白名单留在授权固定出口 VPS，不为 Cloud 关闭白名单。移除 web-dev 中遗留微信变量请求及环境自有值；若 Personal vault 条目同时供其他环境使用，仅移除此环境的访问范围，保留其他授权用途。需要 UI 操作时由 Owner 处理，不删除 VPS 文件、不吊销密钥、不输出值。参照[小程序发布清单](https://github.com/KnowSky404/today-eat-what/blob/main/docs/weapp-release-checklist.md)。
 
 Pinora（仅关联时，见[专项适配](../prompts/codex/cloud-environments/web-dev.md#pinora-adaptation--pinora-专项适配)）：
 
@@ -115,6 +117,15 @@ Pinora（仅关联时，见[专项适配](../prompts/codex/cloud-environments/we
 | SINGBOX_BINARY_113 | 实际验证路径或不设置 | 仅当前兼容性测试需要时使用 |
 
 按当前仓库测试与 CI 确认路径和版本，不假设宿主机路径；带版本后缀的变量是已观察到的示例，不保证永久不变。不导入真实代理订阅、节点凭据、SSH 私钥及生产 Cloudflare 绑定；特权网络测试留在授权测试主机。
+
+SingDeck（现仅归属 network-dev，见[专项适配](../prompts/codex/cloud-environments/network-dev.md#singdeck-adaptation--singdeck-专项适配)）：
+
+| Key | 建议值 | 位置 / 用途 |
+| --- | --- | --- |
+| SINGDECK_E2E_PORT | 默认 4173，仅端口冲突时指定空闲端口 | 仅 SingDeck Playwright 命令 |
+| SING_BOX_BINARY | 实际验证的官方 fixture 路径 | 仅 SingDeck 原生 API 集成测试命令，不与 sing-box-vps 的 SINGBOX_BINARY_114 混用 |
+
+不导入生产端点、API Token、真实代理订阅或私有配置。使用显式 mock 或隔离的官方 core 测试 fixture；常规浏览器/测试子进程不注入通用 CLI 凭据。无新增必填 Cloud UI 变量。
 
 ### general-dev
 

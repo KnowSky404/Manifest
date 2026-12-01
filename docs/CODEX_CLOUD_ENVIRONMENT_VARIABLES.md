@@ -2,7 +2,7 @@
 
 English | [简体中文](CODEX_CLOUD_ENVIRONMENT_VARIABLES.zh-CN.md)
 
-Status: recommended shared configuration · Version: 1.2
+Status: recommended shared configuration · Version: 1.3
 
 Companion to the [environment baseline](CODEX_CLOUD_ENVIRONMENTS.md). These are recommended settings, not native configuration files or a complete inventory of repository requirements. Never paste the entire document into a variable editor. Confirm the current project contracts, workspace restrictions and actual runtime first.
 
@@ -71,11 +71,13 @@ Read-only acceptance: check node --version, gh --version, cf --version (or cloud
 | --- | --- | --- |
 | WRANGLER_SEND_METRICS | false | Environment, when using Wrangler |
 | PUBLIC_BASE_PATH | / for local dev | today-eat-what only, project-local; use the correct path for a target build |
-| TARO_APP_ID | unset initially | today-eat-what only; Owner supplies authorized AppID when required |
-| WEAPP_DESC | unset initially | Optional local release note; not needed for ordinary development |
+| TARO_APP_ID | unset in Cloud | Fixed-egress VPS only; Owner supplies authorized AppID |
+| WEAPP_DESC | unset in Cloud | VPS release command only |
+| WEAPP_PRIVATE_KEY_PATH | unset in Cloud | VPS-only absolute path outside checkout; private key mode 0600 |
+| WeChat AppSecret / upload private key / encoded key | not configured in Cloud | No direct variable, Personal vault request, HTTP Secret or snapshot |
 | PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD | unset | Follow project browser setup; do not suppress required browser installation |
 
-PureTools, WebTweaks and singdeck: no extra mandatory Cloud UI values identified in the sampled configuration; inspect actual code before declaring complete. Keep endpoint fixtures local and synthetic. Do not import WEAPP_PRIVATE_KEY_PATH or its signing/upload key into shared web-dev; preview/upload requiring real authorization remains external.
+PureTools and WebTweaks: no extra mandatory Cloud UI values identified in the sampled configuration; inspect actual code before declaring complete. Keep endpoint fixtures local and synthetic. today-eat-what H5 needs no WeChat credentials. Upload private key is read locally for cryptographic operations and is incompatible with HTTP Secret substitution. Keep the actual key and whitelist on the authorized fixed-egress VPS; never disable the whitelist for Cloud. Remove obsolete WeChat requests and environment-owned values from web-dev; if personal vault entries are shared, remove only this environment's access, preserving other authorized scopes. Owner handles credential changes if UI access is required. Do not delete VPS files, revoke keys or output values. See [release checklist](https://github.com/KnowSky404/today-eat-what/blob/main/docs/weapp-release-checklist.md).
 
 Pinora (only when selected; see [adaptation](../prompts/codex/cloud-environments/web-dev.md#pinora-adaptation--pinora-专项适配)):
 
@@ -115,6 +117,15 @@ These are sample values from the repository, not an exhaustive contract. Verify 
 | SINGBOX_BINARY_113 | actual validated binary path or unset | Optional compatibility testing only if current test contract requires it |
 
 Resolve binary paths and versions from the current repository tests and CI, not from assumed host paths. Version-suffixed keys are observed examples, not permanent API guarantees. No live proxy subscriptions, node credentials, SSH private keys or production Cloudflare bindings. Real privileged networking remains on an authorized test host.
+
+SingDeck (now network-dev only; see [adaptation](../prompts/codex/cloud-environments/network-dev.md#singdeck-adaptation--singdeck-专项适配)):
+
+| Key | Suggested value | Scope / purpose |
+| --- | --- | --- |
+| SINGDECK_E2E_PORT | default 4173, override only to a free port | SingDeck Playwright command only |
+| SING_BOX_BINARY | actual validated official fixture path | SingDeck native integration commands only; not the sing-box-vps SINGBOX_BINARY_114 variable |
+
+No production endpoint, API token, live proxy subscription or private configuration. Use explicit mock mode or isolated official-core test fixtures. Keep CLI credentials out of ordinary browser/test processes. No new mandatory Cloud UI variables.
 
 ### general-dev
 

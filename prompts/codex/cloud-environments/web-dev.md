@@ -8,9 +8,9 @@ Paste one language block into the Cloud environment setup conversation. Select a
 Configure this Codex Cloud Environment as web-dev following the complete reviewed Manifest policy:
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_ENVIRONMENTS.md
 
-Suggested repositories: PureTools, WebTweaks, singdeck, today-eat-what, Pinora (frontend and portable Rust core). Work only with repositories I selected; report missing access rather than expanding it.
+Suggested repositories: PureTools, WebTweaks, today-eat-what, Pinora (frontend and portable Rust core). Work only with repositories I selected; report missing access rather than expanding it.
 Candidate tools: Bun, Git, shared Node.js for cf; Wrangler/browser dependencies only when needed; repository-pinned Rust, rustfmt and clippy if Pinora is selected.
-Scope: Web development, UI and responsive layout, build/lint/type checks, unit and browser tests. WeChat builds where supported; device validation and upload remain external.
+Scope: Web development, UI and responsive layout, build/lint/type checks, unit and browser tests. For today-eat-what, Cloud handles shared source development, typecheck, unit tests and H5 builds/smoke only. All local mini-program-specific builds, watch, smoke, preview and upload are reserved for the Owner's authorized VPS with fixed whitelisted egress; keep existing secret-free GitHub Actions checks unchanged. No WeChat AppID, AppSecret or upload private key is requested or injected in web-dev. Do not run the aggregate bun run check (it includes build:weapp).
 
 If Pinora is explicitly selected, follow the Pinora adaptation in this file: use the repository-pinned Bun and Rust with rustfmt/clippy, locked dependencies, and pinora-core-only Rust checks on Linux. Keep the Pinora Bun runtime separate from cf's supported Node.js. Use its Vite port 1420 and exact PINORA_DEV_HOST only if preview requires it. Do not install Linux GUI packaging dependencies by default, run native capture or real remote OCR/upload, or treat browser/mock tests as Windows/macOS acceptance.
 
@@ -30,9 +30,9 @@ Keep the environment private, restrict network access, use synthetic data, do no
 请将当前 Codex Cloud Environment 初始化为 web-dev，完整遵循已审阅的 Manifest 规范：
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_ENVIRONMENTS.zh-CN.md
 
-建议仓库：PureTools、WebTweaks、singdeck、today-eat-what、Pinora（前端与公共 Rust core）。仅处理我在界面中实际选中的仓库；权限缺失时报告，不擅自扩权。
+建议仓库：PureTools、WebTweaks、today-eat-what、Pinora（前端与公共 Rust core）。仅处理我在界面中实际选中的仓库；权限缺失时报告，不擅自扩权。
 候选工具链：Bun、Git、cf 所需通用 Node.js；按需 Wrangler、浏览器依赖；若关联 Pinora，增加仓库固定 Rust、rustfmt、clippy。
-环境职责：Web 功能、响应式 UI、构建、Lint、类型检查、单元及浏览器测试。小程序仅验证可运行的构建，真机验收及上传在外部完成。
+环境职责：Web 功能、响应式 UI、构建、Lint、类型检查、单元及浏览器测试。today-eat-what 在 Cloud 仅做公共源码开发、类型检查、单测、H5 构建及冒烟。小程序专项构建、监听、冒烟、预览及上传均留在 Owner 授权的固定白名单出口 VPS；保留 GitHub Actions 原有无密钥检查。web-dev 不请求或注入微信 AppID、AppSecret 或上传私钥。不执行包含 build:weapp 的聚合 bun run check。
 
 若已明确关联 Pinora，按本文 Pinora 专项适配执行：采用仓库固定的 Bun、Rust（含 rustfmt/clippy）及锁文件，在 Linux 验证前端和 pinora-core；Pinora 的 Bun 运行时与 cf 的受支持 Node.js 隔离。Vite 使用 1420 端口，远程预览确需时按实际主机名设置 PINORA_DEV_HOST。默认不安装 Linux GUI 打包依赖，不执行真实截图、远程 OCR/图床上传，不以浏览器或模拟测试替代 Windows/macOS 验收。
 
@@ -53,7 +53,7 @@ Update the existing web-dev Codex Cloud Environment using the same reviewed Mani
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_ENVIRONMENTS.md
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_ENVIRONMENT_VARIABLES.md
 
-Preserve selected repositories, existing compatible runtime versions, dependency caches, Start Skill, Wrangler and project workflows. If I explicitly add Pinora, integrate it without removing existing repositories. If Pinora is explicitly selected, follow the Pinora adaptation in this file: use the repository-pinned Bun and Rust with rustfmt/clippy, locked dependencies, and pinora-core-only Rust checks on Linux. Keep the Pinora Bun runtime separate from cf's supported Node.js. Use its Vite port 1420 and exact PINORA_DEV_HOST only if preview requires it. Do not install Linux GUI packaging dependencies by default, run native capture or real remote OCR/upload, or treat browser/mock tests as Windows/macOS acceptance. Add missing official gh and cf (npm package cf, supported Node.js runtime); pin verified versions in the idempotent Install script. Configure shared CLI preferences, optional personal GH_TOKEN and CLOUDFLARE_API_TOKEN as HTTP Secret requests, and CLOUDFLARE_ACCOUNT_ID as a personal direct variable. Restrict API hosts to api.github.com and api.cloudflare.com. Request missing values through Personal vault; do not ask for tokens in chat, persist values, add production credentials, or silently switch to raw tokens. Verify CLI versions, approved read-only authentication and representative web checks; report blockers and manual settings without secrets. No repository edits, migration, deployments or write tests. Save for Owner review and Republish; verify a fresh task afterward.
+Preserve all selected repositories except SingDeck, which moves to network-dev after Owner confirms its new environment and unfinished work is preserved. Remove only the old association and obsolete project-specific setup when safe; do not delete repository files, branches, task work or shared tooling. If picker edits are unavailable, report the manual step. For today-eat-what, Cloud handles shared source development, typecheck, unit tests and H5 builds/smoke only. All local mini-program-specific builds, watch, smoke, preview and upload are reserved for the Owner's authorized VPS with fixed whitelisted egress; keep existing secret-free GitHub Actions checks unchanged. No WeChat AppID, AppSecret or upload private key is requested or injected in web-dev. Do not run the aggregate bun run check (it includes build:weapp). Remove obsolete WeChat variable requests and values only from this environment; preserve other scopes and VPS credentials. Preserve existing compatible runtime versions, dependency caches, Start Skill, Wrangler and project workflows. If I explicitly add Pinora, integrate it without removing existing repositories. If Pinora is explicitly selected, follow the Pinora adaptation in this file: use the repository-pinned Bun and Rust with rustfmt/clippy, locked dependencies, and pinora-core-only Rust checks on Linux. Keep the Pinora Bun runtime separate from cf's supported Node.js. Use its Vite port 1420 and exact PINORA_DEV_HOST only if preview requires it. Do not install Linux GUI packaging dependencies by default, run native capture or real remote OCR/upload, or treat browser/mock tests as Windows/macOS acceptance. Add missing official gh and cf (npm package cf, supported Node.js runtime); pin verified versions in the idempotent Install script. Configure shared CLI preferences, optional personal GH_TOKEN and CLOUDFLARE_API_TOKEN as HTTP Secret requests, and CLOUDFLARE_ACCOUNT_ID as a personal direct variable. Restrict API hosts to api.github.com and api.cloudflare.com. Request missing values through Personal vault; do not ask for tokens in chat, persist values, add production credentials, or silently switch to raw tokens. Verify CLI versions, approved read-only authentication and representative web checks; report blockers and manual settings without secrets. No repository edits, migration, deployments or write tests. Save for Owner review and Republish; verify a fresh task afterward.
 ```
 
 ```text
@@ -61,7 +61,7 @@ Preserve selected repositories, existing compatible runtime versions, dependency
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_ENVIRONMENTS.zh-CN.md
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_ENVIRONMENT_VARIABLES.zh-CN.md
 
-保留已关联仓库、现有兼容运行时、依赖缓存、Start Skill、Wrangler 和项目流程。若我明确新增 Pinora 仓库，在不移除原仓库的前提下完成接入。若已明确关联 Pinora，按本文 Pinora 专项适配执行：采用仓库固定的 Bun、Rust（含 rustfmt/clippy）及锁文件，在 Linux 验证前端和 pinora-core；Pinora 的 Bun 运行时与 cf 的受支持 Node.js 隔离。Vite 使用 1420 端口，远程预览确需时按实际主机名设置 PINORA_DEV_HOST。默认不安装 Linux GUI 打包依赖，不执行真实截图、远程 OCR/图床上传，不以浏览器或模拟测试替代 Windows/macOS 验收。补齐官方 gh、cf（npm 包 cf，使用受支持的 Node.js 运行），在幂等 Install Script 固定验证版本。配置通用 CLI 偏好；声明可选个人 GH_TOKEN、CLOUDFLARE_API_TOKEN 为 HTTP Secret 请求，CLOUDFLARE_ACCOUNT_ID 为普通个人变量，API 域名限制 api.github.com、api.cloudflare.com。缺失值通过 Personal vault 由 Owner 提供，不在对话索取 Token，不持久化值、不导入生产凭据、不静默切换为原始 Token。验证 CLI 版本、已授权的只读认证及代表性 Web 检查；脱敏报告阻塞及人工配置步骤。不修改业务仓库、不迁移、不部署、不执行写操作测试。保存供 Owner 审阅后 Republish，并在新任务中复验。
+保留其他已关联仓库；SingDeck 在 Owner 确认 network-dev 已可用且未完成工作已保留后解除旧关联，安全移除过时专属初始化配置，不删除仓库文件、分支、任务工作及共享工具。无法修改仓库选择器时报告人工步骤。today-eat-what 在 Cloud 仅做公共源码开发、类型检查、单测、H5 构建及冒烟。小程序专项构建、监听、冒烟、预览及上传均留在 Owner 授权的固定白名单出口 VPS；保留 GitHub Actions 原有无密钥检查。web-dev 不请求或注入微信 AppID、AppSecret 或上传私钥。不执行包含 build:weapp 的聚合 bun run check。 仅清理本环境遗留微信变量请求和值，保留其他作用域及 VPS 凭据。保留现有兼容运行时、依赖缓存、Start Skill、Wrangler 和项目流程。若我明确新增 Pinora 仓库，在不移除原仓库的前提下完成接入。若已明确关联 Pinora，按本文 Pinora 专项适配执行：采用仓库固定的 Bun、Rust（含 rustfmt/clippy）及锁文件，在 Linux 验证前端和 pinora-core；Pinora 的 Bun 运行时与 cf 的受支持 Node.js 隔离。Vite 使用 1420 端口，远程预览确需时按实际主机名设置 PINORA_DEV_HOST。默认不安装 Linux GUI 打包依赖，不执行真实截图、远程 OCR/图床上传，不以浏览器或模拟测试替代 Windows/macOS 验收。补齐官方 gh、cf（npm 包 cf，使用受支持的 Node.js 运行），在幂等 Install Script 固定验证版本。配置通用 CLI 偏好；声明可选个人 GH_TOKEN、CLOUDFLARE_API_TOKEN 为 HTTP Secret 请求，CLOUDFLARE_ACCOUNT_ID 为普通个人变量，API 域名限制 api.github.com、api.cloudflare.com。缺失值通过 Personal vault 由 Owner 提供，不在对话索取 Token，不持久化值、不导入生产凭据、不静默切换为原始 Token。验证 CLI 版本、已授权的只读认证及代表性 Web 检查；脱敏报告阻塞及人工配置步骤。不修改业务仓库、不迁移、不部署、不执行写操作测试。保存供 Owner 审阅后 Republish，并在新任务中复验。
 ```
 
 ## Pinora adaptation / Pinora 专项适配
@@ -118,3 +118,26 @@ Native compilation, cross-compilation, package validation and real device accept
 
 原生编译、交叉编译、安装包校验和真机验收是不同证据，保留 Pinora 全部门禁；改动需要的原生检查缺失时仍为阻塞。初始化不执行远程 OCR/模型测试或 MicroBin 上传，不添加 API 秘密、签名材料、用户数据及真实截图，使用合成数据。逐项目报告实际版本、命令结果、磁盘、预览就绪、未覆盖平台能力与人工步骤；Owner 审阅后 Republish，再在新任务验证。
 
+
+## today-eat-what H5-only / 小程序边界
+
+Source / 依据: [package.json](https://github.com/KnowSky404/today-eat-what/blob/f2f6df9eff100661203ae32096584386ebb2acf8/package.json), [.env.example](https://github.com/KnowSky404/today-eat-what/blob/main/.env.example), [release checklist](https://github.com/KnowSky404/today-eat-what/blob/main/docs/weapp-release-checklist.md), [CI](https://github.com/KnowSky404/today-eat-what/blob/main/.github/workflows/ci.yml). Recheck current project contracts; observed Bun pin is 1.4.3.
+
+Cloud uses the repository's pinned Bun and locked root dependencies. Do not change the lockfile or strip shared Taro dependencies solely because mini-program builds are external. Do not install the separate tools/weapp release dependencies or WeChat DevTools. H5 startup uses current project dev:h5/build/preview commands as appropriate; verify actual listening port and HTTP readiness rather than assuming a Vite server. Scope PUBLIC_BASE_PATH to the selected H5 target. Keep browser dependencies and Chinese fonts as required by the existing smoke test; run applicable commands only.
+
+Cloud 使用仓库固定 Bun 及根目录锁定依赖，不因小程序构建外置而修改锁文件或剥离共享 Taro 依赖。不安装独立 tools/weapp 发布依赖及微信开发者工具。H5 启动遵循现有 dev:h5/build/preview 命令，核实真实监听端口与 HTTP 就绪，不假定为 Vite server。PUBLIC_BASE_PATH 按 H5 目标作用域配置；按现有冒烟测试需求保留浏览器依赖及中文字体，按范围执行检查。
+
+```sh
+bun ci
+bun run typecheck
+bun run test
+bun run build:h5
+# Select the actual target and applicable smoke test:
+bun run build:workers
+bun run build:pages
+bun run smoke:h5
+```
+
+Do not run all equivalent builds mechanically; follow the H5 smoke script's expected build input. The aggregate bun run check includes build:weapp and is not a Cloud setup command. Worker dry-run is optional if safe and required; never deploy. On the authorized fixed-egress VPS, perform dev:weapp, build:weapp, smoke:weapp, preview:weapp, upload:weapp and device acceptance as applicable; real upload remains explicitly authorized. Keep AppID, absolute external private-key path and release notes on the VPS. No AppSecret or raw/encoded upload key in Cloud. Existing GitHub Actions secret-free mini-program build/smoke checks remain mandatory when applicable; this environment split is not permission to skip, disable or alter CI. Handoff exact branch/SHA, commands, results, remaining checks and blockers. No release or repository edits during setup.
+
+不机械重复所有等价构建；以 H5 smoke 脚本所需产物为准。聚合 bun run check 包含 build:weapp，不作为 Cloud 初始化命令。Worker dry-run 仅安全且有必要时执行，禁止部署。授权固定出口 VPS 按需完成 dev:weapp、build:weapp、smoke:weapp、preview:weapp、upload:weapp 及真机验收，真实上传另行授权。AppID、仓库外私钥绝对路径及发布说明留在 VPS，Cloud 不配置 AppSecret 或原始/编码上传私钥。现有 GitHub Actions 无密钥小程序构建及冒烟门禁仍按适用范围执行，不因环境分工跳过、禁用或修改 CI。交接准确分支/SHA、命令、结果、剩余检查及阻塞；初始化不发布、不修改业务仓库。

@@ -2,7 +2,7 @@
 
 [English](CODEX_CLOUD_ENVIRONMENTS.md) | 简体中文
 
-状态：推荐公共基线 · 版本：1.3
+状态：推荐公共基线 · 版本：1.4
 
 本文定义可复用开发环境，不是常驻服务器，也不是 Codex 原生配置文件。Owner 在 ChatGPT 中创建并发布环境；本仓库维护目标规范和可复制提示词。任务分支、风险分级、测试、审查与发布门禁沿用 [AI 原生研发工作流](AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md)。初始化环境不等于授权修改仓库、合并或部署。
 
@@ -10,16 +10,16 @@
 
 | 环境 | 建议仓库 | 候选工具链 |
 | --- | --- | --- |
-| `web-dev` | PureTools、WebTweaks、singdeck、today-eat-what、Pinora（前端及可移植 Rust core） | Bun、Git、cf 所需通用 Node.js；按需 Wrangler、浏览器依赖；仅关联 Pinora 时增加固定 Rust/rustfmt/clippy。 |
+| `web-dev` | PureTools、WebTweaks、today-eat-what、Pinora（前端及可移植 Rust core） | Bun、Git、cf 所需通用 Node.js；按需 Wrangler、浏览器依赖；仅关联 Pinora 时增加固定 Rust/rustfmt/clippy。 |
 | `flaremail-dev` | 仅 FlareMail | Bun、兼容的 Node.js、项目本地 Wrangler/Miniflare、按需 SQLite 工具及浏览器测试。 |
-| `network-dev` | sing-box-vps、ProxyKit、SubMan、FlareTuner、reality-target-checker（核实实际仓库名称与归属） | 按需 Go、Python、Bun、ShellCheck、shfmt、Bats、jq、yq 及固定版本的 sing-box。 |
+| `network-dev` | SingDeck、sing-box-vps、ProxyKit、SubMan、FlareTuner、reality-target-checker（核实实际仓库名称与归属） | 按需 Go、Python、Bun、ShellCheck、shfmt、Bats、jq、yq、固定 sing-box；SingDeck 按需增加项目本地前端/Buf 及浏览器工具。 |
 | `general-dev` | Manifest 及明确选中的文档、工具仓库 | Git、Bash、jq；按需 Python、Bun、gh、Pandoc、yq、ShellCheck。 |
 
-以上为规划而非实际依赖审计。创建时在仓库选择器核实名称、归属和权限，仅关联明确选中的仓库，不自动扩权。相同技术栈可复用环境，不同凭据或信任边界应隔离。先创建四个环境；桌面原生及小程序专用环境后续按需拆分。
+以上为规划而非实际依赖审计。创建时在仓库选择器核实名称、归属和权限，仅关联明确选中的仓库，不自动扩权。相同技术栈可复用环境，不同凭据或信任边界应隔离。先创建四个环境；桌面原生环境后续按需拆分；现行策略下微信小程序发布不进入 Cloud。
 
 ### web-dev
 
-Web 功能、响应式 UI、构建、Lint、类型检查、单元及浏览器测试。小程序仅验证可运行的构建，真机验收及上传在外部完成。Pinora 作为可选混合桌面项目接入：Cloud 负责 Web UI、模拟 IPC 及可移植 Rust core；Windows/macOS 原生行为及安装包由相应 runner/设备验收。参照 [web-dev 中的 Pinora 专项适配](../prompts/codex/cloud-environments/web-dev.md#pinora-adaptation--pinora-专项适配)。默认不安装 Linux GUI 打包依赖；仅在资源压力或新增原生项目确有必要时拆出桌面环境。
+Web 功能、响应式 UI、构建、Lint、类型检查、单元及浏览器测试。today-eat-what 在 Cloud 仅做公共源码开发、类型检查、单测、H5 构建及冒烟。小程序专项构建、监听、冒烟、预览及上传均留在 Owner 授权的固定白名单出口 VPS；保留 GitHub Actions 原有无密钥检查。web-dev 不请求或注入微信 AppID、AppSecret 或上传私钥。不执行包含 build:weapp 的聚合 bun run check。 参照 [H5 专项适配](../prompts/codex/cloud-environments/web-dev.md#today-eat-what-h5-only--小程序边界)。Pinora 作为可选混合桌面项目接入：Cloud 负责 Web UI、模拟 IPC 及可移植 Rust core；Windows/macOS 原生行为及安装包由相应 runner/设备验收。参照 [web-dev 中的 Pinora 专项适配](../prompts/codex/cloud-environments/web-dev.md#pinora-adaptation--pinora-专项适配)。默认不安装 Linux GUI 打包依赖；仅在资源压力或新增原生项目确有必要时拆出桌面环境。
 
 ### flaremail-dev
 
@@ -27,7 +27,7 @@ Workers 本地模拟、按实际配置隔离 D1 等绑定、模拟邮件提供�
 
 ### network-dev
 
-Shell 测试、配置校验、规则生成、模拟集成。真实 TUN、路由、防火墙、systemd 及特权网络验收转至授权 VPS；不配置真实代理凭据。
+Shell 测试、配置校验、规则生成、模拟集成及网络 Dashboard 开发。SingDeck 按项目生态而非前端技术栈归属 network-dev，参照 [SingDeck 专项适配](../prompts/codex/cloud-environments/network-dev.md#singdeck-adaptation--singdeck-专项适配)。真实 TUN、路由、防火墙、systemd 及特权网络验收转至授权 VPS；不配置真实代理凭据。
 
 ### general-dev
 

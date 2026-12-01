@@ -2,7 +2,7 @@
 
 English | [简体中文](CODEX_CLOUD_ENVIRONMENT_VARIABLES.zh-CN.md)
 
-Status: recommended shared configuration · Version: 1.3
+Status: recommended shared configuration · Version: 1.4
 
 Companion to the [environment baseline](CODEX_CLOUD_ENVIRONMENTS.md). These are recommended settings, not native configuration files or a complete inventory of repository requirements. Never paste the entire document into a variable editor. Confirm the current project contracts, workspace restrictions and actual runtime first.
 
@@ -126,6 +126,16 @@ SingDeck (now network-dev only; see [adaptation](../prompts/codex/cloud-environm
 | SING_BOX_BINARY | actual validated official fixture path | SingDeck native integration commands only; not the sing-box-vps SINGBOX_BINARY_114 variable |
 
 No production endpoint, API token, live proxy subscription or private configuration. Use explicit mock mode or isolated official-core test fixtures. Keep CLI credentials out of ordinary browser/test processes. No new mandatory Cloud UI variables.
+
+ProxyKit ecosystem (ProxyKit, ProxyKit-Console, ProxyKit-Gateway):
+
+| Key | Suggested value | Scope / purpose |
+| --- | --- | --- |
+| GH_TOKEN, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID | existing approved values | Reuse shared CLI configuration; no extra personal credential requests or broadened scopes |
+| SING_BOX_BIN | validated official compiler path | ProxyKit rule commands only; observed CI uses 1.14.4, distinct from SingDeck's SING_BOX_BINARY (1.14.0) |
+| GITHUB_READ_TOKEN, DEVICE_AUTH | synthetic fixture values only when needed | Gateway local test bindings only; no real values in Cloud UI, Personal vault, HTTP Secrets or prepared snapshot |
+
+Console public V1 needs no application secrets. Do not put credentials in VITE_* or bundles. Gateway production runtime Secrets are separate from gh/cf credentials; never alias GH_TOKEN to GITHUB_READ_TOKEN or reuse real DEVICE_AUTH. Keep private repositories, real subscription URLs and private data out of this profile. Generate ignored local test configuration only if required by the reviewed repository, use test-only fixtures and avoid actual upstream private access. See [ecosystem adaptation](../prompts/codex/cloud-environments/network-dev.md#proxykit-ecosystem-adaptation--proxykit-生态专项适配).
 
 ### general-dev
 

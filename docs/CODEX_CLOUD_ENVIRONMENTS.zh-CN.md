@@ -2,7 +2,7 @@
 
 [English](CODEX_CLOUD_ENVIRONMENTS.md) | 简体中文
 
-状态：推荐公共基线 · 版本：1.4
+状态：推荐公共基线 · 版本：1.5
 
 本文定义可复用开发环境，不是常驻服务器，也不是 Codex 原生配置文件。Owner 在 ChatGPT 中创建并发布环境；本仓库维护目标规范和可复制提示词。任务分支、风险分级、测试、审查与发布门禁沿用 [AI 原生研发工作流](AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md)。初始化环境不等于授权修改仓库、合并或部署。
 
@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | `web-dev` | PureTools、WebTweaks、today-eat-what、Pinora（前端及可移植 Rust core） | Bun、Git、cf 所需通用 Node.js；按需 Wrangler、浏览器依赖；仅关联 Pinora 时增加固定 Rust/rustfmt/clippy。 |
 | `flaremail-dev` | 仅 FlareMail | Bun、兼容的 Node.js、项目本地 Wrangler/Miniflare、按需 SQLite 工具及浏览器测试。 |
-| `network-dev` | SingDeck、sing-box-vps、ProxyKit、SubMan、FlareTuner、reality-target-checker（核实实际仓库名称与归属） | 按需 Go、Python、Bun、ShellCheck、shfmt、Bats、jq、yq、固定 sing-box；SingDeck 按需增加项目本地前端/Buf 及浏览器工具。 |
+| `network-dev` | SingDeck、sing-box-vps、ProxyKit、ProxyKit-Console、ProxyKit-Gateway、SubMan、FlareTuner、reality-target-checker（核实实际仓库名称与归属） | 按需 Go、Python、Bun、ShellCheck、shfmt、Bats、jq、yq、固定 sing-box；SingDeck 按需增加项目本地前端/Buf 及浏览器工具。 |
 | `general-dev` | Manifest 及明确选中的文档、工具仓库 | Git、Bash、jq；按需 Python、Bun、gh、Pandoc、yq、ShellCheck。 |
 
 以上为规划而非实际依赖审计。创建时在仓库选择器核实名称、归属和权限，仅关联明确选中的仓库，不自动扩权。相同技术栈可复用环境，不同凭据或信任边界应隔离。先创建四个环境；桌面原生环境后续按需拆分；现行策略下微信小程序发布不进入 Cloud。
@@ -28,6 +28,8 @@ Workers 本地模拟、按实际配置隔离 D1 等绑定、模拟邮件提供�
 ### network-dev
 
 Shell 测试、配置校验、规则生成、模拟集成及网络 Dashboard 开发。SingDeck 按项目生态而非前端技术栈归属 network-dev，参照 [SingDeck 专项适配](../prompts/codex/cloud-environments/network-dev.md#singdeck-adaptation--singdeck-专项适配)。真实 TUN、路由、防火墙、systemd 及特权网络验收转至授权 VPS；不配置真实代理凭据。
+
+ProxyKit、ProxyKit-Console、ProxyKit-Gateway 复用现有 gh、cf 认证，不新增个人 Token 请求。项目声明本地 cf 时使用锁定版本及其支持的 Node 运行时，不强制迁移 CLI。ProxyKit-Private 与 Gateway 生产运行时 Secrets 不进入本环境；Gateway 使用合成 fixture，ProxyKit 使用已校验的项目级官方规则编译器。 参照 [ProxyKit 生态专项适配](../prompts/codex/cloud-environments/network-dev.md#proxykit-ecosystem-adaptation--proxykit-生态专项适配)。
 
 ### general-dev
 

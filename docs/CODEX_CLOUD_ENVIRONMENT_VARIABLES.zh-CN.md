@@ -2,7 +2,7 @@
 
 [English](CODEX_CLOUD_ENVIRONMENT_VARIABLES.md) | 简体中文
 
-状态：推荐公共配置 · 版本：1.3
+状态：推荐公共配置 · 版本：1.4
 
 本文配合 [Cloud 环境基线](CODEX_CLOUD_ENVIRONMENTS.zh-CN.md) 使用。以下是推荐值，而非 Codex 原生配置文件，也不是各仓库完整变量清单。不要将整篇文档粘贴至变量编辑器；先核实当前项目契约、工作区限制和实际运行环境。
 
@@ -126,6 +126,16 @@ SingDeck（现仅归属 network-dev，见[专项适配](../prompts/codex/cloud-e
 | SING_BOX_BINARY | 实际验证的官方 fixture 路径 | 仅 SingDeck 原生 API 集成测试命令，不与 sing-box-vps 的 SINGBOX_BINARY_114 混用 |
 
 不导入生产端点、API Token、真实代理订阅或私有配置。使用显式 mock 或隔离的官方 core 测试 fixture；常规浏览器/测试子进程不注入通用 CLI 凭据。无新增必填 Cloud UI 变量。
+
+ProxyKit 生态（ProxyKit、ProxyKit-Console、ProxyKit-Gateway）：
+
+| Key | 建议值 | 位置 / 用途 |
+| --- | --- | --- |
+| GH_TOKEN、CLOUDFLARE_API_TOKEN、CLOUDFLARE_ACCOUNT_ID | 已授权的现有值 | 复用通用 CLI 配置，不新增个人凭据请求或扩大权限 |
+| SING_BOX_BIN | 已校验的官方编译器路径 | 仅 ProxyKit 规则命令；当前 CI 为 1.14.4，与 SingDeck 的 SING_BOX_BINARY（1.14.0）隔离 |
+| GITHUB_READ_TOKEN、DEVICE_AUTH | 必要时仅使用合成 fixture | 仅 Gateway 本地测试绑定，不在 Cloud UI、Personal vault、HTTP Secrets 或准备快照存放真实值 |
+
+Console 公共 V1 无需应用 Secrets，不将凭据写入 VITE_* 或前端产物。Gateway 生产运行时 Secrets 独立于 gh/cf 认证，不将 GH_TOKEN 转作 GITHUB_READ_TOKEN，不复用真实 DEVICE_AUTH。本环境不接入私人仓库、真实订阅 URL 或私人数据。仅在已审阅仓库需要时生成忽略的本地测试配置，使用合成 fixture，不请求真实私人上游。见[生态专项适配](../prompts/codex/cloud-environments/network-dev.md#proxykit-ecosystem-adaptation--proxykit-生态专项适配)。
 
 ### general-dev
 

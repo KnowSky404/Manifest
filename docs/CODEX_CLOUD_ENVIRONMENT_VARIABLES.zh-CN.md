@@ -2,7 +2,7 @@
 
 [English](CODEX_CLOUD_ENVIRONMENT_VARIABLES.md) | 简体中文
 
-状态：推荐公共配置 · 版本：1.4
+状态：推荐公共配置 · 版本：1.5
 
 本文配合 [Cloud 环境基线](CODEX_CLOUD_ENVIRONMENTS.zh-CN.md) 使用。以下是推荐值，而非 Codex 原生配置文件，也不是各仓库完整变量清单。不要将整篇文档粘贴至变量编辑器；先核实当前项目契约、工作区限制和实际运行环境。
 
@@ -18,7 +18,7 @@
 
 Personal vault 仅向请求对应 Key 的环境注入值，指定环境的个人值优先于个人通用值。除明确记录的覆盖关系外，不重复定义同一 Key；实际 dotenv 优先级按项目验证，不作统一假设。直接变量与 HTTP Secret 不得使用相同 Key。
 
-## 四套环境通用变量
+## 所有环境通用变量
 
 建议设置为普通变量，或使用环境已请求的 Personal vault 值。保留平台管理的配置；项目及测试明确要求优先。
 
@@ -34,7 +34,7 @@ Personal vault 仅向请求对应 Key 的环境注入值，指定环境的个人
 
 Cloud UI 最小推荐项为 TZ 和系统支持的 LANG，其余偏好无需全量设置。不要全局覆盖 CI=true、NODE_ENV、LC_ALL、PATH、CODEX_HOME、HTTP_PROXY、HTTPS_PROXY、ALL_PROXY 或 NO_PROXY；确有需要按命令配置且不得绕过网络控制。Codex 自身无需 OPENAI_API_KEY。
 
-## 通用 CLI 变量及认证（四套环境）
+## 通用 CLI 变量及认证（所有环境）
 
 所有环境配置以下非敏感进程变量（保留已明确批准的覆盖值）：
 
@@ -49,7 +49,7 @@ Cloud UI 最小推荐项为 TZ 和系统支持的 LANG，其余偏好无需全�
 
 参考 [gh 环境变量](https://cli.github.com/manual/gh_help_environment)及 [cf 环境变量](https://developers.cloudflare.com/cf/environment-variables/)。不为抑制提示全局设置 CI，采用非交互命令及明确授权的账户/Zone 上下文；不覆盖 API 端点、自定义认证请求头或开启 HTTP 调试。
 
-web-dev、flaremail-dev、network-dev、general-dev 均声明以下可选个人配置：
+web-dev、flaremail-dev、network-dev、general-dev、distribution-dev 均声明以下可选个人配置：
 
 | Key | 配置位置 / 类型 | 允许目标 / 用途 |
 | --- | --- | --- |
@@ -140,6 +140,19 @@ Console 公共 V1 无需应用 Secrets，不将凭据写入 VITE_* 或前端产�
 ### general-dev
 
 按需使用通用变量，无额外必填的项目专属 Cloud UI 变量。验证 Dotfiles 时按测试设置临时 HOME/XDG 路径，不全局覆盖 Cloud 管理的 HOME 或改变真实主机配置。无额外专属 HTTP Secrets。
+
+### distribution-dev
+
+| Key | 建议值 | 位置 / 用途 |
+| --- | --- | --- |
+| GH_TOKEN | 已授权现有值 | 复用通用 CLI 认证，仅核实选中仓库权限，不扩权 |
+| CLOUDFLARE_API_TOKEN、CLOUDFLARE_ACCOUNT_ID | 现有可选值 | 通用 CLI 配置，包校验不依赖 |
+| HOMEBREW_NO_AUTO_UPDATE | 1，可选 | 仅用于可复现 Brew 检查，必要时显式刷新经审阅输入 |
+| HOMEBREW_NO_ANALYTICS | 1，可选 | Brew 进程偏好 |
+| SCOOP_HOME | 实际隔离 Scoop core checkout | 仅适用测试子进程，遵循 bucket CI，不代表 Linux 安装了 Windows Scoop |
+| PSModulePath | 实际隔离测试模块路径加适用已有路径 | 仅测试命令作用域，不全局覆盖 |
+
+不新增个人 Token 请求。公开 Release 下载不携带凭据；按需开放官方资产下载域名，不扩大秘密适用域名。仓库 Actions 以自身最小权限 GITHUB_TOKEN 执行获授权的更新 PR。不导入签名私钥、公证凭据、生产 PAT 或安装器秘密，无额外必填环境级变量。见[分发工程规范](SOFTWARE_DISTRIBUTION.zh-CN.md)及 [Homebrew 环境变量](https://docs.brew.sh/Manpage)。
 
 ## 凭据与网络策略
 

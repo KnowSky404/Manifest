@@ -14,8 +14,9 @@ Variable settings / 变量配置: [English](../../../docs/CODEX_CLOUD_ENVIRONMEN
 | `flaremail-dev` | [Open / 打开](flaremail-dev.md) |
 | `network-dev` | [Open / 打开](network-dev.md) · [SingDeck](network-dev.md#singdeck-adaptation--singdeck-专项适配) · [ProxyKit ecosystem / 生态](network-dev.md#proxykit-ecosystem-adaptation--proxykit-生态专项适配) |
 | `general-dev` | [Open / 打开](general-dev.md) |
+| `distribution-dev` | [Open / 打开](distribution-dev.md) |
 
-Suggested first rollout / 建议首批顺序: general-dev → web-dev → flaremail-dev → network-dev.
+Suggested first rollout / 建议首批顺序: general-dev → web-dev → flaremail-dev → network-dev → distribution-dev.
 
 Use reviewed main or an explicit reviewed commit; record the SHA. If the document is inaccessible, attach its contents manually. Do not grant broader permissions just to fetch it.
 
@@ -23,7 +24,7 @@ Use reviewed main or an explicit reviewed commit; record the SHA. If the documen
 
 All profiles include official gh and cf CLI tools; optional personal authentication follows the variable guide above. For an existing web-dev environment, use the incremental update block in [web-dev](web-dev.md).
 
-四套环境统一安装官方 gh 与 cf，按上述变量规范配置可选个人认证。已有 web-dev 环境使用 [web-dev](web-dev.md) 中的增量更新提示词。
+所有环境统一安装官方 gh 与 cf，按上述变量规范配置可选个人认证。已有 web-dev 环境使用 [web-dev](web-dev.md) 中的增量更新提示词。
 
 Pinora may join web-dev for frontend and portable Rust development. Explicitly add the repository in the environment picker, then use the existing web-dev incremental update prompt. Native Windows/macOS acceptance remains separate.
 
@@ -36,3 +37,5 @@ Migration / 迁移：Add SingDeck to network-dev explicitly, validate and publis
 ProxyKit, ProxyKit-Console and ProxyKit-Gateway belong to network-dev. Reuse existing gh/cf authentication; select only the three public repositories, not ProxyKit-Private. For existing environments, use the network-dev incremental prompt.
 
 ProxyKit、ProxyKit-Console、ProxyKit-Gateway 归属 network-dev，复用现有 gh/cf 认证；仅关联这三个公开仓库，不关联 ProxyKit-Private。已有环境使用 network-dev 增量更新提示词。
+
+Distribution / 软件分发: associate homebrew-tap and scoop-bucket in distribution-dev; keep Pinora source in web-dev. See [English standard](../../../docs/SOFTWARE_DISTRIBUTION.md) · [中文规范](../../../docs/SOFTWARE_DISTRIBUTION.zh-CN.md). Native installers are built and verified outside Linux Cloud; use the incremental prompt when adding future package channels.

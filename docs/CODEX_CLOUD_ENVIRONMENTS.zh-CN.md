@@ -2,7 +2,7 @@
 
 [English](CODEX_CLOUD_ENVIRONMENTS.md) | 简体中文
 
-状态：推荐公共基线 · 版本：1.5
+状态：推荐公共基线 · 版本：1.6
 
 本文定义可复用开发环境，不是常驻服务器，也不是 Codex 原生配置文件。Owner 在 ChatGPT 中创建并发布环境；本仓库维护目标规范和可复制提示词。任务分支、风险分级、测试、审查与发布门禁沿用 [AI 原生研发工作流](AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md)。初始化环境不等于授权修改仓库、合并或部署。
 
@@ -14,8 +14,9 @@
 | `flaremail-dev` | 仅 FlareMail | Bun、兼容的 Node.js、项目本地 Wrangler/Miniflare、按需 SQLite 工具及浏览器测试。 |
 | `network-dev` | SingDeck、sing-box-vps、ProxyKit、ProxyKit-Console、ProxyKit-Gateway、SubMan、FlareTuner、reality-target-checker（核实实际仓库名称与归属） | 按需 Go、Python、Bun、ShellCheck、shfmt、Bats、jq、yq、固定 sing-box；SingDeck 按需增加项目本地前端/Buf 及浏览器工具。 |
 | `general-dev` | Manifest 及明确选中的文档、工具仓库 | Git、Bash、jq；按需 Python、Bun、gh、Pandoc、yq、ShellCheck。 |
+| `distribution-dev` | homebrew-tap、scoop-bucket | 通用 Git/gh/cf/Node.js；按需 Bash、jq、Python/Bun、PowerShell Core、Ruby、归档及 SHA-256 工具。 |
 
-以上为规划而非实际依赖审计。创建时在仓库选择器核实名称、归属和权限，仅关联明确选中的仓库，不自动扩权。相同技术栈可复用环境，不同凭据或信任边界应隔离。先创建四个环境；桌面原生环境后续按需拆分；现行策略下微信小程序发布不进入 Cloud。
+以上为规划而非实际依赖审计。创建时在仓库选择器核实名称、归属和权限，仅关联明确选中的仓库，不自动扩权。相同技术栈可复用环境，不同凭据或信任边界应隔离。采用五套环境；桌面原生环境后续按需拆分；现行策略下微信小程序发布不进入 Cloud。
 
 ### web-dev
 
@@ -35,7 +36,11 @@ ProxyKit、ProxyKit-Console、ProxyKit-Gateway 复用现有 gh、cf 认证，不
 
 Markdown 与链接检查、脚本、Skills、工作流、临时 HOME 下的 Dotfiles 验证。不得执行真实多主机同步、SSH 部署、生产凭证访问或全局配置改动。
 
-## 通用 CLI 工具链（四套环境）
+### distribution-dev
+
+负责软件包清单、Release 产物完整性、稳定版本选择及经审阅的更新 PR。关联 homebrew-tap、scoop-bucket；默认不重复关联 Pinora 源码，Pinora 保留 web-dev，公开 Release 可通过 gh 查询。遵循[软件分发工程规范](SOFTWARE_DISTRIBUTION.zh-CN.md)和[初始化提示词](../prompts/codex/cloud-environments/distribution-dev.md)。Linux Cloud 可做静态检查及归档分析，不能证明 Windows/macOS 安装、升级、卸载、签名及 Gatekeeper 验收通过；原生构建与验收留在授权平台 runner/设备。初始化不部署、不发布。
+
+## 通用 CLI 工具链（所有环境）
 
 所有环境统一具备 Git、GitHub 官方 CLI（gh）、Cloudflare 官方 CLI（cf，npm 包 cf）及 cf 支持的 Node.js 运行时，再按环境安装专属工具。优先复用兼容版本，否则从官方渠道安装，在 Install Script 固定经过审阅的版本，并在初始化及发布后新任务验证二进制身份、PATH 和版本。gh 参考[官方安装说明](https://cli.github.com/)，cf 参考[官方安装说明](https://developers.cloudflare.com/cf/get-started/)。cf 优先使用受支持的 Node.js 与 npm 安装（如 npm install --global cf@<reviewed-version>，替换版本占位符）；Bun 可安装包但不是 cf 支持的运行时。确认 cf 不误指 Cloud Foundry 等其他工具；无法无损解决冲突时使用官方 cloudflare 别名。cf 目前为 RC，审阅并固定版本，不静默升级。保留项目本地 Wrangler 和已有命令，不自动执行 cf init、迁移或部署。
 

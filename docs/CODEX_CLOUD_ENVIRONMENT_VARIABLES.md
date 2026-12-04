@@ -2,7 +2,7 @@
 
 English | [简体中文](CODEX_CLOUD_ENVIRONMENT_VARIABLES.zh-CN.md)
 
-Status: recommended shared configuration · Version: 1.4
+Status: recommended shared configuration · Version: 1.5
 
 Companion to the [environment baseline](CODEX_CLOUD_ENVIRONMENTS.md). These are recommended settings, not native configuration files or a complete inventory of repository requirements. Never paste the entire document into a variable editor. Confirm the current project contracts, workspace restrictions and actual runtime first.
 
@@ -18,7 +18,7 @@ Companion to the [environment baseline](CODEX_CLOUD_ENVIRONMENTS.md). These are 
 
 Personal values are injected only when requested by the environment. An environment-specific personal value overrides its general personal default. Avoid defining one key in multiple scopes unless a documented override is intended; verify application-specific dotenv precedence rather than assuming it. Do not use the same key for a direct variable and an HTTP secret.
 
-## Common values for all four environments
+## Common values for all five environments
 
 Suggested direct variables (or requested Personal vault values). Preserve platform-managed settings. Explicit project/test requirements take precedence.
 
@@ -49,7 +49,7 @@ Apply these non-sensitive process variables in each profile (preserve explicitly
 
 Use [gh environment reference](https://cli.github.com/manual/gh_help_environment) and [cf environment reference](https://developers.cloudflare.com/cf/environment-variables/). Do not set global CI merely to suppress prompts; use non-interactive command execution and explicit authorized account/zone context. Do not override API endpoints, custom auth headers or enable verbose HTTP debug.
 
-Declare these optional personal requests in web-dev, flaremail-dev, network-dev and general-dev:
+Declare these optional personal requests in web-dev, flaremail-dev, network-dev, general-dev and distribution-dev:
 
 | Key | Storage / type | Allowed destination / use |
 | --- | --- | --- |
@@ -140,6 +140,19 @@ Console public V1 needs no application secrets. Do not put credentials in VITE_*
 ### general-dev
 
 Use only the common values, as applicable. No mandatory project-specific Cloud UI variables. Use temporary HOME/XDG paths per test when validating dotfiles; never globally replace Cloud-managed HOME or alter real host configuration. No additional profile-specific HTTP secrets.
+
+### distribution-dev
+
+| Key | Suggested value | Scope / purpose |
+| --- | --- | --- |
+| GH_TOKEN | existing approved value | Reuse shared CLI auth; check access to selected repositories without broadening permissions |
+| CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID | existing optional values | Shared CLI configuration only; not required for package checks |
+| HOMEBREW_NO_AUTO_UPDATE | 1, optional | Scoped reproducible Brew checks; explicitly refresh reviewed inputs when necessary |
+| HOMEBREW_NO_ANALYTICS | 1, optional | Brew process preference |
+| SCOOP_HOME | actual isolated Scoop core checkout | Only for compatible test subprocesses, following bucket CI; not a Windows installation on Linux |
+| PSModulePath | actual isolated test module path plus appropriate existing paths | Test-command scope only; do not globally override |
+
+No additional personal token requests. Public release downloads should be credential-free; allow only required official artifact hosts, not broader secret destinations. Repository-local Actions use their own least-privilege GITHUB_TOKEN for authorized update PRs. Do not import signing keys, notarization credentials, production PATs or installer secrets. No new mandatory environment-wide variables. See [software distribution standard](SOFTWARE_DISTRIBUTION.md) and [Homebrew environment reference](https://docs.brew.sh/Manpage).
 
 ## Secrets and network policy
 

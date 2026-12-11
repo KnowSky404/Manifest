@@ -14,7 +14,7 @@ Variable settings / 变量配置: [English](../../../docs/CODEX_CLOUD_ENVIRONMEN
 | `flaremail-dev` | [Open / 打开](flaremail-dev.md) |
 | `network-dev` | [Open / 打开](network-dev.md) · [SingDeck](network-dev.md#singdeck-adaptation--singdeck-专项适配) · [ProxyKit ecosystem / 生态](network-dev.md#proxykit-ecosystem-adaptation--proxykit-生态专项适配) · [Wayvex](network-dev.md#wayvex-adaptation--wayvex-专项适配) |
 | `general-dev` | [Open / 打开](general-dev.md) |
-| `native-dev` | [Open / 打开](native-dev.md) |
+| `native-dev` | [Open / 打开](native-dev.md) · [FlareMail-Apple](native-dev.md#flaremail-apple-adaptation--flaremail-apple-专项适配) |
 | `distribution-dev` | [Open / 打开](distribution-dev.md) |
 
 Suggested first rollout / 建议首批顺序: general-dev → web-dev → flaremail-dev → network-dev → native-dev → distribution-dev.
@@ -27,9 +27,9 @@ All profiles include official gh and cf CLI tools; optional personal authenticat
 
 所有环境统一安装官方 gh 与 cf，按上述变量规范配置可选个人认证。已有 web-dev 环境使用 [web-dev](web-dev.md) 中的增量更新提示词。
 
-Pinora has retired Tauri development. Create native-dev with Pinora only; select `next/native` until the Owner changes the active baseline. Validate, publish and verify a fresh task, then remove Pinora from web-dev using its incremental cleanup checklist. Preserve unfinished work and historical releases.
+Pinora has retired Tauri development. Create native-dev with Pinora (`next/native` until the Owner changes the active baseline) and FlareMail-Apple (`main`). If already created, use its incremental update to add FlareMail-Apple and verify Swift readiness. Validate, publish and verify a fresh task, then remove Pinora from web-dev using its incremental cleanup checklist. Preserve unfinished work and historical releases.
 
-Pinora 已停止 Tauri 开发。新建 native-dev，首批仅关联 Pinora；在 Owner 切换前使用 `next/native`。验收、发布、新任务复验后使用 web-dev 增量清理清单解除旧关联，保留未完成工作及历史发布。
+Pinora 已停止 Tauri 开发。新建 native-dev，首批关联 Pinora（Owner 切换前使用 `next/native`）与 FlareMail-Apple（`main`）；若环境已创建，使用 native-dev 增量提示词接入 FlareMail-Apple 并验证 Swift 工具链。验收、发布、新任务复验后使用 web-dev 增量清理清单解除旧关联，保留未完成工作及历史发布。
 
 Migration / 迁移：Add SingDeck to network-dev explicitly, validate and publish it, then remove its association from web-dev after preserving unfinished work. Use both profiles' incremental prompts. today-eat-what stays in web-dev for H5 only; WeChat-specific local commands and credentials stay on the fixed-egress VPS, with existing CI unchanged.
 

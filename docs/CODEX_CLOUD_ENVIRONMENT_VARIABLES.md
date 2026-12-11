@@ -2,7 +2,7 @@
 
 English | [简体中文](CODEX_CLOUD_ENVIRONMENT_VARIABLES.zh-CN.md)
 
-Status: recommended shared configuration · Version: 1.6
+Status: recommended shared configuration · Version: 1.7
 
 Companion to the [environment baseline](CODEX_CLOUD_ENVIRONMENTS.md). These are recommended settings, not native configuration files or a complete inventory of repository requirements. Never paste the entire document into a variable editor. Confirm the current project contracts, workspace restrictions and actual runtime first.
 
@@ -137,7 +137,7 @@ Use only the common values, as applicable. No mandatory project-specific Cloud U
 
 ### native-dev
 
-No mandatory Pinora-specific Cloud UI variables or new credentials. Apply common optional gh/cf personal requests without widening scope. Read the active branch's global.json and lockfiles; use task-scoped DOTNET_ROOT/PATH only if needed for a pinned SDK, NUGET_PACKAGES only for isolated dependency caching, and temporary directory overrides only per task. DOTNET_CLI_TELEMETRY_OPTOUT=1 and DOTNET_NOLOGO=1 are optional non-sensitive preferences. Do not globally change HOME, PATH or package sources. Exclude CLI secrets from builds/tests; use synthetic fixtures and no live OCR/upload. Do not import Apple signing certificates/private keys, App Store Connect API keys, notarization credentials or Windows signing material; keep them in authorized platform release systems. No Xcode/Apple SDK claim in Linux. Allow only necessary official SDK/NuGet hosts after reviewing actual requirements.
+No mandatory Pinora- or FlareMail-Apple-specific Cloud UI variables or new credentials. Apply common optional gh/cf personal requests without widening scope. Read the active branch's global.json and lockfiles; use task-scoped DOTNET_ROOT/PATH only if needed for a pinned SDK, NUGET_PACKAGES only for isolated dependency caching, and temporary directory overrides only per task. DOTNET_CLI_TELEMETRY_OPTOUT=1 and DOTNET_NOLOGO=1 are optional non-sensitive preferences. Do not globally change HOME, PATH or package sources. Exclude CLI secrets from builds/tests; use synthetic fixtures and no live OCR/upload. Do not import Apple signing certificates/private keys, App Store Connect API keys, notarization credentials or Windows signing material; keep them in authorized platform release systems. No Xcode/Apple SDK claim in Linux. Allow only necessary official SDK/NuGet/Swift and approved package hosts after reviewing actual requirements. Scope Swift toolchain paths and SwiftPM scratch/cache directories to the project/task; do not override shared PATH or HOME. FlareMail-Apple uses synthetic mail and mock endpoints only during setup; no real instance URL, login/session token, Cloudflare Access credential, Resend/APNs/provider key, personal mail or attachments. Do not derive application credentials from shared CLI tokens. Keychain, Apple signing and production integrations remain on authorized platforms.
 
 ### distribution-dev
 

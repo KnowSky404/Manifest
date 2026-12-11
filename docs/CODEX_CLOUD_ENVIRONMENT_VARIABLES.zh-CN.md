@@ -2,7 +2,7 @@
 
 [English](CODEX_CLOUD_ENVIRONMENT_VARIABLES.md) | 简体中文
 
-状态：推荐公共配置 · 版本：1.6
+状态：推荐公共配置 · 版本：1.7
 
 本文配合 [Cloud 环境基线](CODEX_CLOUD_ENVIRONMENTS.zh-CN.md) 使用。以下是推荐值，而非 Codex 原生配置文件，也不是各仓库完整变量清单。不要将整篇文档粘贴至变量编辑器；先核实当前项目契约、工作区限制和实际运行环境。
 
@@ -137,7 +137,7 @@ Wayvex 不新增必填环境变量或个人凭据。RUSTUP_TOOLCHAIN、CARGO_HOM
 
 ### native-dev
 
-Pinora 不新增必填 Cloud UI 变量或凭据。沿用通用可选 gh/cf 个人配置，不扩大权限。读取原生分支 global.json 与锁文件；固定 SDK 如需 DOTNET_ROOT/PATH 则仅在任务作用域设置，NUGET_PACKAGES 仅按需用于隔离依赖缓存，临时目录覆盖仅限任务。DOTNET_CLI_TELEMETRY_OPTOUT=1 与 DOTNET_NOLOGO=1 为可选非敏感偏好。不全局改写 HOME、PATH 或包源。构建及测试子进程排除 CLI 凭据，使用合成数据，不调用真实 OCR/上传服务。Apple 签名证书/私钥、App Store Connect API Key、公证凭据及 Windows 签名材料保留在授权平台发布系统，不导入 Cloud。Linux 不宣称具备 Xcode/Apple SDK 能力。按实际需求审阅并仅允许必要官方 SDK/NuGet 下载域名。
+Pinora、FlareMail-Apple 均不新增必填 Cloud UI 变量或凭据。沿用通用可选 gh/cf 个人配置，不扩大权限。读取原生分支 global.json 与锁文件；固定 SDK 如需 DOTNET_ROOT/PATH 则仅在任务作用域设置，NUGET_PACKAGES 仅按需用于隔离依赖缓存，临时目录覆盖仅限任务。DOTNET_CLI_TELEMETRY_OPTOUT=1 与 DOTNET_NOLOGO=1 为可选非敏感偏好。不全局改写 HOME、PATH 或包源。构建及测试子进程排除 CLI 凭据，使用合成数据，不调用真实 OCR/上传服务。Apple 签名证书/私钥、App Store Connect API Key、公证凭据及 Windows 签名材料保留在授权平台发布系统，不导入 Cloud。Linux 不宣称具备 Xcode/Apple SDK 能力。按实际需求审阅并仅允许必要官方 SDK/NuGet/Swift 及授权包下载域名。Swift 工具链路径及 SwiftPM 临时/缓存目录仅作用于项目或任务，不覆盖共享 PATH/HOME。FlareMail-Apple 初始化仅用合成邮件和 mock 端点，不配置真实实例 URL、登录/会话 Token、Cloudflare Access 凭据、Resend/APNs/邮件提供商密钥、真实邮件及附件，不从通用 CLI Token 派生应用凭据。Keychain、Apple 签名及生产集成留在授权平台。
 
 ### distribution-dev
 

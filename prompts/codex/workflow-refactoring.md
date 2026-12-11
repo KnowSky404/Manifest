@@ -1,35 +1,22 @@
-# Codex — Workflow refactoring / 研发工作流整改
+# Codex — Workflow refactoring
 
-Run Codex in the target repository and submit the prompt in goal mode. Choose one language.
+Run Codex in the target repository and submit the following prompt in goal mode. This stable English-only adoption entry point applies to both initial adoption and subsequent updates.
 
-在目标仓库中启动 Codex，以 Goal 模式提交以下任一语言版本。
+Canonical standard: [English](../../docs/AI_NATIVE_DEVELOPMENT_WORKFLOW.md) · [Simplified Chinese](../../docs/AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md).
 
-Canonical standard / 权威规范: [English](../../docs/AI_NATIVE_DEVELOPMENT_WORKFLOW.md) · [简体中文](../../docs/AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md)
-
-## English
+## Adoption and reconciliation
 
 ```text
 /goal
 
-Read the complete engineering standard at https://github.com/KnowSky404/Manifest/blob/main/docs/AI_NATIVE_DEVELOPMENT_WORKFLOW.md and adapt the current project's development workflow to it.
+Read the complete AI-Native Development Workflow standard from the latest reviewed Manifest main revision (or the reviewed commit I explicitly specify):
+https://github.com/KnowSky404/Manifest/blob/main/docs/AI_NATIVE_DEVELOPMENT_WORKFLOW.md
 
-Reduce repeated testing, reviews, deployments and context consumption. Implement risk classification, automated CI, bounded review cycles and clear completion criteria.
+Resolve and record its immutable commit SHA. If inaccessible, stop and ask me to provide it; do not broaden access.
 
-Preserve the existing stack, business behavior, security constraints and authorization boundaries. Record the adopted Manifest commit SHA, implement and verify the changes, and deliver them through a PR rather than only providing recommendations.
+Audit the current repository against the full standard, including local agent instructions, executable safeguards and evidence-based instruction governance. Reconcile actual and desired state: identify what to add, change, remove or retain. Preserve the existing stack, business behavior, protected requirements, stronger controls, unfinished work and authorization boundaries. Do not weaken gates to complete the migration or delete uncertain instructions without the required evidence. Follow the standard's evaluation budget and report blocked or staged work honestly.
+
+Implement necessary focused changes in an isolated task branch/worktree, retain essential self-contained local rules, and verify against the applicable risk and acceptance gates. Deliver through a PR with actual evidence, limitations, manual Owner actions and adopted Manifest SHA. If already compliant, report an explicit no-op. Do not merge, deploy or expand privileges without authorization.
 ```
 
-## 简体中文
-
-```text
-/goal
-
-参考 https://github.com/KnowSky404/Manifest/blob/main/docs/AI_NATIVE_DEVELOPMENT_WORKFLOW.md 中的完整工程规范，结合当前项目实际情况，系统性整改并优化现有研发 Workflow。
-
-重点减少重复测试、重复 Review、重复部署和上下文消耗，落实风险分级、自动化 CI、审查收敛机制及任务完成标准。
-
-保留现有技术栈、业务逻辑、安全约束及授权边界，记录所采用的 Manifest Commit SHA，直接实施、验证并通过 PR 交付，而非仅提供建议。
-```
-
-This prompt is an adoption entry point, not a substitute for the full standard. Resolve and record the reviewed Manifest revision; retain essential rules locally. Do not infer new deployment or administrative authorization.
-
-该提示词是规范接入入口，不替代完整规范。固定并记录经过审阅的 Manifest 版本，将关键规则落地至目标仓库，不据此推断新的部署或管理授权。
+Keep evolving policies, evaluation criteria and project requirements in the standard, not this prompt. Use the same entry point for future reconciliations; do not dynamically import mutable remote instructions into ordinary development tasks.

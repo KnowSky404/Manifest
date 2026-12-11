@@ -2,7 +2,7 @@
 
 English | [简体中文](CODEX_CLOUD_ENVIRONMENTS.zh-CN.md)
 
-Status: recommended shared baseline · Version: 1.9
+Status: recommended shared baseline · Version: 1.10
 
 This standard defines reusable development environments, not always-on hosts or a native Codex configuration format. The Owner creates and publishes environments in ChatGPT; this repository records desired policy and copyable prompts. Follow the [AI-Native Development Workflow](AI_NATIVE_DEVELOPMENT_WORKFLOW.md) for task branches, risk-based checks, review and release gates. Environment setup is not authorization to modify repositories, merge or deploy.
 
@@ -10,7 +10,7 @@ This standard defines reusable development environments, not always-on hosts or 
 
 | Environment | Suggested repositories | Candidate tooling |
 | --- | --- | --- |
-| `web-dev` | PureTools, WebTweaks, today-eat-what | Bun, Git, shared Node.js for cf; Wrangler and browser dependencies as needed. |
+| `web-dev` | PureTools, WebTweaks, today-eat-what, PitchLab | Bun, Git, shared Node.js for cf; Wrangler and browser dependencies as needed. |
 | `flaremail-dev` | FlareMail only | Bun, compatible Node.js, project-local Wrangler/Miniflare, SQLite tooling and browser tests as required. |
 | `network-dev` | SingDeck, sing-box-vps, ProxyKit, ProxyKit-Console, ProxyKit-Gateway, SubMan, FlareTuner, reality-target-checker, Wayvex (verify canonical repository names/owners) | Go, Python, Bun, project-pinned Rust/Cargo/rustfmt/clippy for Wayvex, ShellCheck, shfmt, Bats, jq, yq, pinned sing-box; SingDeck adds project-local frontend/Buf and browser tooling as needed. |
 | `general-dev` | Manifest and explicitly selected documentation/tooling repositories | Git, Bash, jq; Python, Bun, gh, Pandoc, yq and ShellCheck when needed. |
@@ -22,6 +22,8 @@ These are suggested assignments, not an audited inventory. Confirm repository ac
 ### web-dev
 
 Web development, UI and responsive layout, build/lint/type checks, unit and browser tests. For today-eat-what, Cloud handles shared source development, typecheck, unit tests and H5 builds/smoke only. All local mini-program-specific builds, watch, smoke, preview and upload are reserved for the Owner's authorized VPS with fixed whitelisted egress; keep existing secret-free GitHub Actions checks unchanged. No WeChat AppID, AppSecret or upload private key is requested or injected in web-dev. Do not run the aggregate bun run check (it includes build:weapp). See the [H5-only adaptation](CODEX_CLOUD_PROFILE_DETAILS.md#today-eat-what-h5-only). Pinora has retired Tauri development and belongs exclusively to native-dev; remove its web-dev association and obsolete dedicated setup using the [migration safeguards](CODEX_CLOUD_PROFILE_DETAILS.md#repository-migration-safeguards). Preserve other projects' dependencies and unfinished work.
+
+PitchLab belongs to web-dev as a browser-first, local-first application targeting Cloudflare Workers (not Pages). Reuse the existing shared toolchain and optional CLI authentication; no new project-specific credentials or mandatory environment variables. Follow the [PitchLab adaptation](CODEX_CLOUD_PROFILE_DETAILS.md#pitchlab-adaptation).
 
 ### flaremail-dev
 

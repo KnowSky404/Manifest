@@ -2,7 +2,7 @@
 
 English | [简体中文](CODEX_CLOUD_ENVIRONMENT_VARIABLES.zh-CN.md)
 
-Status: recommended shared configuration · Version: 1.7
+Status: recommended shared configuration · Version: 1.8
 
 Companion to the [environment baseline](CODEX_CLOUD_ENVIRONMENTS.md). These are recommended settings, not native configuration files or a complete inventory of repository requirements. Never paste the entire document into a variable editor. Confirm the current project contracts, workspace restrictions and actual runtime first.
 
@@ -10,17 +10,21 @@ Companion to the [environment baseline](CODEX_CLOUD_ENVIRONMENTS.md). These are 
 
 | Scope | Purpose |
 | --- | --- |
-| Environment variables | Non-sensitive values required by programs across the selected environment |
-| Personal vault | Personal values requested by an environment; use All environments only for harmless common preferences, otherwise Selected environments |
+| Environment variables | Environment-specific non-sensitive settings and explicit personal key requests |
+| Personal vault | Preferred source for shared personal defaults; All environments for applicable common preferences and explicitly approved shared CLI tokens; Selected environments for narrower values |
 | Project-local configuration | Repository-specific ignored .env/.dev.vars or command-scoped variables, generated from the reviewed example |
 | HTTP secrets | Approved test-only HTTPS credentials, with narrowly scoped allowed hosts |
 | GitHub Actions / authorized release system | Production credentials and release configuration; not imported to Cloud DEV |
 
 Personal values are injected only when requested by the environment. An environment-specific personal value overrides its general personal default. Avoid defining one key in multiple scopes unless a documented override is intended; verify application-specific dotenv precedence rather than assuming it. Do not use the same key for a direct variable and an HTTP secret.
 
+## Vault-first reconciliation
+
+Personal vault first; Environment declares only applicable keys; Project overrides locally; Release credentials remain isolated. The 13 common preference candidates below are not mandatory entries. Avoid duplicating shared values in environment-owned variables or secrets. Preserve approved local overrides. During migration, inventory key/type/scope and consumers without reading or printing values; request Owner to create approved shared entries, configure explicit environment requests and allowed hosts, validate read-only CLI access and local operation without optional credentials, then remove redundant environment-specific entries only after the shared replacement works. Remove unused account ID requests after verifying consumers and account discovery where applicable; preserve required overrides and other scopes. Do not delete, revoke or rotate Owner vault entries automatically; list exact manual UI actions. Republish and verify a fresh task.
+
 ## Common values for all six environments
 
-Suggested direct variables (or requested Personal vault values). Preserve platform-managed settings. Explicit project/test requirements take precedence.
+Prefer Personal vault / All environments for shared defaults, with explicit requests only where applicable. Preserve platform-managed settings. Explicit project/test requirements take precedence.
 
 | Key | Suggested value | Condition |
 | --- | --- | --- |
@@ -36,7 +40,7 @@ Minimum recommended UI entries: TZ and LANG if supported. Optional preferences n
 
 ## Common CLI variables and authentication (all profiles)
 
-Apply these non-sensitive process variables in each profile (preserve explicitly approved overrides):
+Prefer Personal vault / All environments for these non-sensitive CLI preferences; request only where applicable and preserve approved overrides:
 
 | Key | Value | Purpose |
 | --- | --- | --- |
@@ -49,15 +53,14 @@ Apply these non-sensitive process variables in each profile (preserve explicitly
 
 Use [gh environment reference](https://cli.github.com/manual/gh_help_environment) and [cf environment reference](https://developers.cloudflare.com/cf/environment-variables/). Do not set global CI merely to suppress prompts; use non-interactive command execution and explicit authorized account/zone context. Do not override API endpoints, custom auth headers or enable verbose HTTP debug.
 
-Declare these optional personal requests in web-dev, flaremail-dev, network-dev, general-dev, native-dev and distribution-dev:
+The following two optional CLI authentication keys are candidates for Personal vault / All environments, only after Owner approval of their permissions. Each of the six profiles requests them only when needed:
 
 | Key | Storage / type | Allowed destination / use |
 | --- | --- | --- |
 | GH_TOKEN | Personal vault / Network secret (HTTP Secrets request) | api.github.com; approved repository-scoped GitHub API operations |
 | CLOUDFLARE_API_TOKEN | Personal vault / Network secret (HTTP Secrets request) | api.cloudflare.com; approved test resources or least-privilege read-only access |
-| CLOUDFLARE_ACCOUNT_ID | Personal vault / Environment variable | Owner-supplied account context, only if needed; never invent or publish actual ID |
 
-Use GH_TOKEN as the canonical gh key (higher precedence than GITHUB_TOKEN); retain existing platform Git auth and do not override it for clone/push. Never configure both aliases with conflicting values. cf and Wrangler can consume the same Cloudflare token/account variables, but their saved login profiles are not interchangeable. Prefer environment-specific personal values when permissions differ; All environments is acceptable only for an explicitly approved token with suitable scope for every requesting environment. No actual token or account ID in Manifest. Missing optional values must not prevent local work. No production/deployment token or broad PAT; choose the minimum repository, account, zone and action permissions. Do not infer permission to mutate resources from credentials.
+Use GH_TOKEN as the canonical gh key (higher precedence than GITHUB_TOKEN); retain existing platform Git auth and do not override it for clone/push. Never configure both aliases with conflicting values. cf and Wrangler can consume the same Cloudflare token/account variables, but their saved login profiles are not interchangeable. Use Selected environments when permissions differ; a shared token must have suitable minimum permissions for every requesting environment. CLOUDFLARE_ACCOUNT_ID is not a default request: prefer CLI account discovery when supported; configure a non-sensitive explicit account identifier only for a demonstrated API/client or multi-account requirement, scoped to the consumer. Do not assume discovery works with every client or token. No actual token or account ID in Manifest. Missing optional values must not prevent local work. No production/deployment token or broad PAT; choose the minimum repository, account, zone and action permissions. Do not infer permission to mutate resources from credentials.
 
 In Personal vault add a matching Key and Type, select the appropriate environments, and save. The environment must request that Key; configure allowed domains on the environment (personal values do not automatically add them). Start with the two API hosts only; add official installation/download hosts separately as needed, and do not broaden secret destinations for downloads. HTTP secret substitution requires a compatible proxied HTTPS request; validate gh and cf separately. Git HTTPS, release uploads, other hosts and clients bypassing the proxy are not guaranteed. Do not bypass TLS/proxy restrictions, log headers, persist auth profiles, or silently switch to raw tokens. If HTTP substitution fails, report the reason; a narrowly scoped direct personal variable is an Owner-approved fallback only, replacing (not duplicating) the HTTP secret request. Never expose the raw value.
 
@@ -69,7 +72,7 @@ Read-only acceptance: check node --version, gh --version, cf --version (or cloud
 
 | Key | Suggested value | Scope / purpose |
 | --- | --- | --- |
-| WRANGLER_SEND_METRICS | false | Environment, when using Wrangler |
+| WRANGLER_SEND_METRICS | false | Request shared preference when using Wrangler |
 | PUBLIC_BASE_PATH | / for local dev | today-eat-what only, project-local; use the correct path for a target build |
 | TARO_APP_ID | unset in Cloud | Fixed-egress VPS only; Owner supplies authorized AppID |
 | WEAPP_DESC | unset in Cloud | VPS release command only |
@@ -83,7 +86,7 @@ Pinora has moved to native-dev. Remove legacy PINORA_DEV_HOST and other Pinora-o
 
 ### flaremail-dev
 
-Set WRANGLER_SEND_METRICS=false at environment scope if Wrangler is used. Prefer a Git-ignored, task-local .dev.vars derived from FlareMail's [.dev.vars.example](https://github.com/KnowSky404/FlareMail/blob/main/.dev.vars.example), not a second global copy in Cloud UI. Inspect current runtime config and local auth bootstrap first; no real account or remote bindings.
+Request the shared WRANGLER_SEND_METRICS preference if Wrangler is used. Prefer a Git-ignored, task-local .dev.vars derived from FlareMail's [.dev.vars.example](https://github.com/KnowSky404/FlareMail/blob/main/.dev.vars.example), not a second global copy in Cloud UI. Inspect current runtime config and local auth bootstrap first; no real account or remote bindings.
 
 | Key | Sample local value | Purpose |
 | --- | --- | --- |
@@ -102,7 +105,7 @@ These are sample values from the repository, not an exhaustive contract. Verify 
 
 | Key | Suggested value | Scope / purpose |
 | --- | --- | --- |
-| WRANGLER_SEND_METRICS | false | Environment if SubMan or other Wrangler projects are selected |
+| WRANGLER_SEND_METRICS | false | Request shared preference if SubMan or other Wrangler projects are selected |
 | GOTOOLCHAIN | project/default | Do not override globally; follow go.mod and CI |
 | GOPROXY | default | Do not hardcode a mirror without need |
 | SINGBOX_BINARY_114 | actual validated binary path | sing-box-vps scoped test variable, if current test contract requires it |
@@ -110,7 +113,7 @@ These are sample values from the repository, not an exhaustive contract. Verify 
 
 Resolve binary paths and versions from the current repository tests and CI, not from assumed host paths. Version-suffixed keys are observed examples, not permanent API guarantees. No live proxy subscriptions, node credentials, SSH private keys or production Cloudflare bindings. Real privileged networking remains on an authorized test host.
 
-SingDeck (now network-dev only; see [adaptation](../prompts/codex/cloud-environments/network-dev.md#singdeck-adaptation--singdeck-专项适配)):
+SingDeck (now network-dev only; see [adaptation](CODEX_CLOUD_PROFILE_DETAILS.md#singdeck-adaptation)):
 
 | Key | Suggested value | Scope / purpose |
 | --- | --- | --- |
@@ -123,13 +126,13 @@ ProxyKit ecosystem (ProxyKit, ProxyKit-Console, ProxyKit-Gateway):
 
 | Key | Suggested value | Scope / purpose |
 | --- | --- | --- |
-| GH_TOKEN, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID | existing approved values | Reuse shared CLI configuration; no extra personal credential requests or broadened scopes |
+| GH_TOKEN, CLOUDFLARE_API_TOKEN | existing approved values | Reuse shared CLI configuration; no extra personal credential requests or broadened scopes |
 | SING_BOX_BIN | validated official compiler path | ProxyKit rule commands only; observed CI uses 1.14.4, distinct from SingDeck's SING_BOX_BINARY (1.14.0) |
 | GITHUB_READ_TOKEN, DEVICE_AUTH | synthetic fixture values only when needed | Gateway local test bindings only; no real values in Cloud UI, Personal vault, HTTP Secrets or prepared snapshot |
 
-Console public V1 needs no application secrets. Do not put credentials in VITE_* or bundles. Gateway production runtime Secrets are separate from gh/cf credentials; never alias GH_TOKEN to GITHUB_READ_TOKEN or reuse real DEVICE_AUTH. Keep private repositories, real subscription URLs and private data out of this profile. Generate ignored local test configuration only if required by the reviewed repository, use test-only fixtures and avoid actual upstream private access. See [ecosystem adaptation](../prompts/codex/cloud-environments/network-dev.md#proxykit-ecosystem-adaptation--proxykit-生态专项适配).
+Console public V1 needs no application secrets. Do not put credentials in VITE_* or bundles. Gateway production runtime Secrets are separate from gh/cf credentials; never alias GH_TOKEN to GITHUB_READ_TOKEN or reuse real DEVICE_AUTH. Keep private repositories, real subscription URLs and private data out of this profile. Generate ignored local test configuration only if required by the reviewed repository, use test-only fixtures and avoid actual upstream private access. See [ecosystem adaptation](CODEX_CLOUD_PROFILE_DETAILS.md#proxykit-ecosystem-adaptation).
 
-Wayvex: no new mandatory environment variables or personal credentials. Keep RUSTUP_TOOLCHAIN, CARGO_HOME and CARGO_TARGET_DIR at project/default or task scope; do not override other projects or share writable build outputs across tasks. Prefer the repository's eventual toolchain pin and lockfile. Do not configure live node credentials, subscription URLs, private keys, privileged networking or production endpoints; use synthetic loopback fixtures and allow only required official Rust/crates.io sources. See [Wayvex adaptation](../prompts/codex/cloud-environments/network-dev.md#wayvex-adaptation--wayvex-专项适配).
+Wayvex: no new mandatory environment variables or personal credentials. Keep RUSTUP_TOOLCHAIN, CARGO_HOME and CARGO_TARGET_DIR at project/default or task scope; do not override other projects or share writable build outputs across tasks. Prefer the repository's eventual toolchain pin and lockfile. Do not configure live node credentials, subscription URLs, private keys, privileged networking or production endpoints; use synthetic loopback fixtures and allow only required official Rust/crates.io sources. See [Wayvex adaptation](CODEX_CLOUD_PROFILE_DETAILS.md#wayvex-adaptation).
 
 ### general-dev
 
@@ -144,7 +147,7 @@ No mandatory Pinora- or FlareMail-Apple-specific Cloud UI variables or new crede
 | Key | Suggested value | Scope / purpose |
 | --- | --- | --- |
 | GH_TOKEN | existing approved value | Reuse shared CLI auth; check access to selected repositories without broadening permissions |
-| CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID | existing optional values | Shared CLI configuration only; not required for package checks |
+| CLOUDFLARE_API_TOKEN | existing optional value | Shared CLI configuration only; not required for package checks |
 | HOMEBREW_NO_AUTO_UPDATE | 1, optional | Scoped reproducible Brew checks; explicitly refresh reviewed inputs when necessary |
 | HOMEBREW_NO_ANALYTICS | 1, optional | Brew process preference |
 | SCOOP_HOME | actual isolated Scoop core checkout | Only for compatible test subprocesses, following bucket CI; not a Windows installation on Linux |
@@ -154,7 +157,7 @@ No additional personal token requests. Public release downloads should be creden
 
 ## Secrets and network policy
 
-Declare the common optional personal CLI secret requests without supplying values automatically. Start with no environment-owned HTTP secret values; other credentials require a documented, separately authorized test requirement. A credential's ability to call an API is not authorization to perform actions.
+Declare applicable common optional personal CLI secret requests without supplying values automatically. Start with no environment-owned HTTP secret values; other credentials require a documented, separately authorized test requirement. A credential's ability to call an API is not authorization to perform actions.
 
 | Candidate key | Allowed host | Scope / purpose |
 | --- | --- | --- |

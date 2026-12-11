@@ -9,7 +9,7 @@ Reusable prompts for authorized AI-assisted tasks. Each prompt has a dedicated f
 | Prompt / 提示词 | Purpose / 用途 |
 | --- | --- |
 | [Workflow refactoring / 研发工作流整改](codex/workflow-refactoring.md) | Adopt the shared engineering standard in an existing repository / 将统一工程规范接入现有项目 |
-| [Cloud environment setup / 云端环境初始化](codex/cloud-environments/README.md) | Initialize six reusable profiles including native-dev and distribution-dev / 初始化六类可复用环境，包括 native-dev 和 distribution-dev |
+| [Cloud environment setup and reconciliation (English prompts) / 云端环境初始化与整改（英文提示词）](codex/cloud-environments/README.md) | Stable initialization and update entry points for all six profiles / 六类环境的固定初始化与更新入口 |
 
 Add future prompts by tool or task category. Keep this index focused on navigation; do not duplicate full prompt bodies here.
 

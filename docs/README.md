@@ -9,6 +9,7 @@ Formal, versioned engineering policies. Adopt a reviewed commit and keep essenti
 | AI-Native Development Workflow | [Read](AI_NATIVE_DEVELOPMENT_WORKFLOW.md) | [阅读](AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md) |
 | Codex Cloud Environment Baseline | [Read](CODEX_CLOUD_ENVIRONMENTS.md) | [阅读](CODEX_CLOUD_ENVIRONMENTS.zh-CN.md) |
 | Codex Cloud Environment Variables | [Read](CODEX_CLOUD_ENVIRONMENT_VARIABLES.md) | [阅读](CODEX_CLOUD_ENVIRONMENT_VARIABLES.zh-CN.md) |
+| [Cloud profile details / 云端环境技术附录](CODEX_CLOUD_PROFILE_DETAILS.md) | Project-specific checks and migration safeguards / 专项验收与迁移安全规范 |
 | Software Distribution | [Read](SOFTWARE_DISTRIBUTION.md) | [阅读](SOFTWARE_DISTRIBUTION.zh-CN.md) |
 
 For copyable adoption prompts, see the [prompt library](../prompts/README.md).

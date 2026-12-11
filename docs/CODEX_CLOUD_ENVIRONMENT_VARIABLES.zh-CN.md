@@ -2,7 +2,7 @@
 
 [English](CODEX_CLOUD_ENVIRONMENT_VARIABLES.md) | 简体中文
 
-状态：推荐公共配置 · 版本：1.5
+状态：推荐公共配置 · 版本：1.6
 
 本文配合 [Cloud 环境基线](CODEX_CLOUD_ENVIRONMENTS.zh-CN.md) 使用。以下是推荐值，而非 Codex 原生配置文件，也不是各仓库完整变量清单。不要将整篇文档粘贴至变量编辑器；先核实当前项目契约、工作区限制和实际运行环境。
 
@@ -49,7 +49,7 @@ Cloud UI 最小推荐项为 TZ 和系统支持的 LANG，其余偏好无需全�
 
 参考 [gh 环境变量](https://cli.github.com/manual/gh_help_environment)及 [cf 环境变量](https://developers.cloudflare.com/cf/environment-variables/)。不为抑制提示全局设置 CI，采用非交互命令及明确授权的账户/Zone 上下文；不覆盖 API 端点、自定义认证请求头或开启 HTTP 调试。
 
-web-dev、flaremail-dev、network-dev、general-dev、distribution-dev 均声明以下可选个人配置：
+web-dev、flaremail-dev、network-dev、general-dev、native-dev、distribution-dev 均声明以下可选个人配置：
 
 | Key | 配置位置 / 类型 | 允许目标 / 用途 |
 | --- | --- | --- |
@@ -79,15 +79,7 @@ gh 统一用 GH_TOKEN（优先于 GITHUB_TOKEN），保留平台已有 Git 认�
 
 抽查配置暂未发现 PureTools、WebTweaks 必须额外填写的 Cloud UI 变量；仍需核实源码读取逻辑。接口测试使用本地合成数据。today-eat-what 的 H5 不需要微信凭据；上传私钥须本地读取参与密码学运算，不适用 HTTP Secret 替换。实际密钥与白名单留在授权固定出口 VPS，不为 Cloud 关闭白名单。移除 web-dev 中遗留微信变量请求及环境自有值；若 Personal vault 条目同时供其他环境使用，仅移除此环境的访问范围，保留其他授权用途。需要 UI 操作时由 Owner 处理，不删除 VPS 文件、不吊销密钥、不输出值。参照[小程序发布清单](https://github.com/KnowSky404/today-eat-what/blob/main/docs/weapp-release-checklist.md)。
 
-Pinora（仅关联时，见[专项适配](../prompts/codex/cloud-environments/web-dev.md#pinora-adaptation--pinora-专项适配)）：
-
-| Key | 建议值 | 位置 / 用途 |
-| --- | --- | --- |
-| PINORA_DEV_HOST | 本地留空；远程预览时填写浏览器实际访问的精确主机名 | 仅 Pinora 开发服务器命令，不含协议、端口、路径或通配符；核实真实预览主机名 |
-| CARGO_TARGET_DIR | 默认或任务独享可写路径 | 仅 Pinora Cargo 命令；按需管理磁盘，不跨任务共享可写 target |
-| TMPDIR、TMP、TEMP | 默认或任务独享临时目录 | 按需仅作用于 Pinora 验证，不覆盖全环境 |
-
-基础开发无需新增 Pinora API Token。远程 OCR 和 MicroBin 图床凭据是由 Windows 凭据管理器/macOS 钥匙串管理的原生应用设置；不得臆造环境变量、导入真实凭据或截图、调用真实服务。使用合成数据及模拟 IPC。通用 CLI 可选凭据仅用于授权基础设施操作，构建/测试子进程不接收这些凭据，沿用 Pinora 的脱敏 PR 验证脚本。签名凭据不得进入 web-dev。
+Pinora 已迁移至 native-dev。清理 web-dev 中遗留 PINORA_DEV_HOST 及其他 Pinora 专属变量请求和值。仅在确认 CARGO_TARGET_DIR 或临时目录覆盖为旧 Pinora 独占时移除，保留共享作用域与其他项目配置；不吊销或输出凭据。
 
 ### flaremail-dev
 
@@ -140,6 +132,10 @@ Console 公共 V1 无需应用 Secrets，不将凭据写入 VITE_* 或前端产�
 ### general-dev
 
 按需使用通用变量，无额外必填的项目专属 Cloud UI 变量。验证 Dotfiles 时按测试设置临时 HOME/XDG 路径，不全局覆盖 Cloud 管理的 HOME 或改变真实主机配置。无额外专属 HTTP Secrets。
+
+### native-dev
+
+Pinora 不新增必填 Cloud UI 变量或凭据。沿用通用可选 gh/cf 个人配置，不扩大权限。读取原生分支 global.json 与锁文件；固定 SDK 如需 DOTNET_ROOT/PATH 则仅在任务作用域设置，NUGET_PACKAGES 仅按需用于隔离依赖缓存，临时目录覆盖仅限任务。DOTNET_CLI_TELEMETRY_OPTOUT=1 与 DOTNET_NOLOGO=1 为可选非敏感偏好。不全局改写 HOME、PATH 或包源。构建及测试子进程排除 CLI 凭据，使用合成数据，不调用真实 OCR/上传服务。Apple 签名证书/私钥、App Store Connect API Key、公证凭据及 Windows 签名材料保留在授权平台发布系统，不导入 Cloud。Linux 不宣称具备 Xcode/Apple SDK 能力。按实际需求审阅并仅允许必要官方 SDK/NuGet 下载域名。
 
 ### distribution-dev
 

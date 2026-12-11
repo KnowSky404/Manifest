@@ -2,7 +2,7 @@
 
 [English](CODEX_CLOUD_ENVIRONMENTS.md) | 简体中文
 
-状态：推荐公共基线 · 版本：1.6
+状态：推荐公共基线 · 版本：1.7
 
 本文定义可复用开发环境，不是常驻服务器，也不是 Codex 原生配置文件。Owner 在 ChatGPT 中创建并发布环境；本仓库维护目标规范和可复制提示词。任务分支、风险分级、测试、审查与发布门禁沿用 [AI 原生研发工作流](AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md)。初始化环境不等于授权修改仓库、合并或部署。
 
@@ -10,17 +10,18 @@
 
 | 环境 | 建议仓库 | 候选工具链 |
 | --- | --- | --- |
-| `web-dev` | PureTools、WebTweaks、today-eat-what、Pinora（前端及可移植 Rust core） | Bun、Git、cf 所需通用 Node.js；按需 Wrangler、浏览器依赖；仅关联 Pinora 时增加固定 Rust/rustfmt/clippy。 |
+| `web-dev` | PureTools、WebTweaks、today-eat-what | Bun、Git、cf 所需通用 Node.js；按需 Wrangler、浏览器依赖。 |
 | `flaremail-dev` | 仅 FlareMail | Bun、兼容的 Node.js、项目本地 Wrangler/Miniflare、按需 SQLite 工具及浏览器测试。 |
 | `network-dev` | SingDeck、sing-box-vps、ProxyKit、ProxyKit-Console、ProxyKit-Gateway、SubMan、FlareTuner、reality-target-checker（核实实际仓库名称与归属） | 按需 Go、Python、Bun、ShellCheck、shfmt、Bats、jq、yq、固定 sing-box；SingDeck 按需增加项目本地前端/Buf 及浏览器工具。 |
 | `general-dev` | Manifest 及明确选中的文档、工具仓库 | Git、Bash、jq；按需 Python、Bun、gh、Pandoc、yq、ShellCheck。 |
+| `native-dev` | Pinora（原生开发分支，初期为 `next/native`） | 仓库固定 .NET SDK、NuGet、Python；按需 PowerShell Core；其他原生工具链按实际关联项目引入。 |
 | `distribution-dev` | homebrew-tap、scoop-bucket | 通用 Git/gh/cf/Node.js；按需 Bash、jq、Python/Bun、PowerShell Core、Ruby、归档及 SHA-256 工具。 |
 
-以上为规划而非实际依赖审计。创建时在仓库选择器核实名称、归属和权限，仅关联明确选中的仓库，不自动扩权。相同技术栈可复用环境，不同凭据或信任边界应隔离。采用五套环境；桌面原生环境后续按需拆分；现行策略下微信小程序发布不进入 Cloud。
+以上为规划而非实际依赖审计。创建时在仓库选择器核实名称、归属和权限，仅关联明确选中的仓库，不自动扩权。相同技术栈可复用环境，不同凭据或信任边界应隔离。采用六套环境；按实际开发技术栈而非历史默认分支划分环境，已停研技术路线不再占用共享环境专属依赖；现行策略下微信小程序发布不进入 Cloud。
 
 ### web-dev
 
-Web 功能、响应式 UI、构建、Lint、类型检查、单元及浏览器测试。today-eat-what 在 Cloud 仅做公共源码开发、类型检查、单测、H5 构建及冒烟。小程序专项构建、监听、冒烟、预览及上传均留在 Owner 授权的固定白名单出口 VPS；保留 GitHub Actions 原有无密钥检查。web-dev 不请求或注入微信 AppID、AppSecret 或上传私钥。不执行包含 build:weapp 的聚合 bun run check。 参照 [H5 专项适配](../prompts/codex/cloud-environments/web-dev.md#today-eat-what-h5-only--小程序边界)。Pinora 作为可选混合桌面项目接入：Cloud 负责 Web UI、模拟 IPC 及可移植 Rust core；Windows/macOS 原生行为及安装包由相应 runner/设备验收。参照 [web-dev 中的 Pinora 专项适配](../prompts/codex/cloud-environments/web-dev.md#pinora-adaptation--pinora-专项适配)。默认不安装 Linux GUI 打包依赖；仅在资源压力或新增原生项目确有必要时拆出桌面环境。
+Web 功能、响应式 UI、构建、Lint、类型检查、单元及浏览器测试。today-eat-what 在 Cloud 仅做公共源码开发、类型检查、单测、H5 构建及冒烟。小程序专项构建、监听、冒烟、预览及上传均留在 Owner 授权的固定白名单出口 VPS；保留 GitHub Actions 原有无密钥检查。web-dev 不请求或注入微信 AppID、AppSecret 或上传私钥。不执行包含 build:weapp 的聚合 bun run check。 参照 [H5 专项适配](../prompts/codex/cloud-environments/web-dev.md#today-eat-what-h5-only--小程序边界)。Pinora 已停止 Tauri 开发，仅归属 native-dev；使用 [增量清理提示词](../prompts/codex/cloud-environments/web-dev.md#existing-web-dev--incremental-update--已有环境增量更新) 解除 web-dev 关联、移除过时专属配置，保留其他项目依赖及未完成工作。
 
 ### flaremail-dev
 
@@ -38,7 +39,11 @@ Markdown 与链接检查、脚本、Skills、工作流、临时 HOME 下的 Dotf
 
 ### distribution-dev
 
-负责软件包清单、Release 产物完整性、稳定版本选择及经审阅的更新 PR。关联 homebrew-tap、scoop-bucket；默认不重复关联 Pinora 源码，Pinora 保留 web-dev，公开 Release 可通过 gh 查询。遵循[软件分发工程规范](SOFTWARE_DISTRIBUTION.zh-CN.md)和[初始化提示词](../prompts/codex/cloud-environments/distribution-dev.md)。Linux Cloud 可做静态检查及归档分析，不能证明 Windows/macOS 安装、升级、卸载、签名及 Gatekeeper 验收通过；原生构建与验收留在授权平台 runner/设备。初始化不部署、不发布。
+负责软件包清单、Release 产物完整性、稳定版本选择及经审阅的更新 PR。关联 homebrew-tap、scoop-bucket；默认不重复关联 Pinora 源码，Pinora 归属 native-dev，公开 Release 可通过 gh 查询。遵循[软件分发工程规范](SOFTWARE_DISTRIBUTION.zh-CN.md)和[初始化提示词](../prompts/codex/cloud-environments/distribution-dev.md)。Linux Cloud 可做静态检查及归档分析，不能证明 Windows/macOS 安装、升级、卸载、签名及 Gatekeeper 验收通过；原生构建与验收留在授权平台 runner/设备。初始化不部署、不发布。
+
+### native-dev
+
+原生桌面及移动项目共享 Linux Cloud 开发环境，首批仅 Pinora。Pinora 已停止 Tauri 开发，main 可能仍为历史实现；在 Owner 明确切换前，选择并验证 `next/native` 为当前开发基线。任务分支与 PR 目标基于原生开发分支；初始化不得合并至 main。读取原生分支 AGENTS.md、global.json、锁文件与 CI。抽查固定 .NET 10 SDK 10.0.405（禁止 rollForward）、WPF、Windows 11 x64 24H2 / Build 26100 起。使用固定 SDK、NuGet 锁定还原、Linux Windows targeting 交叉编译、公共 Core 单测及 Python 分发规则测试，不在 Linux 运行 WPF 或验收原生安装包。Windows Server 2025 CI 与 Windows 11 真机负责平台验证。macOS/iOS 项目与 Swift 工具链后续明确按需接入；Apple SDK/Xcode 构建、签名、公证及真机验收留在授权 Apple 平台 runner/设备。Cloud 不导入签名材料或生产凭据。参见 [native-dev 初始化](../prompts/codex/cloud-environments/native-dev.md)。
 
 ## 通用 CLI 工具链（所有环境）
 

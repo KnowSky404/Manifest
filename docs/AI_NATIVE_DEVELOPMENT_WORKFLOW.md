@@ -2,7 +2,7 @@
 
 English | [简体中文](AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md)
 
-Status: recommended shared baseline · Version: 1.0
+Status: recommended shared baseline · Version: 1.1
 
 ## 1. Purpose and adoption
 
@@ -112,6 +112,51 @@ Before implementing, record objective, original requirement, in-scope/non-goals,
 
 At milestones (implementation, test, review batch, candidate, handoff), record current head, stage, completed/remaining work, checks and results, review cycle/dispositions, blockers, candidate evidence and next action. After context compression, session restart or agent handoff, reread task state and local project instructions, reconcile against Git and current checks before acting. Keep original goals stable; request Owner decision before material scope change. Never persist secrets, personal/customer data or private config in public artifacts.
 
+### 7.1 Agent instruction governance and empirical pruning
+
+Treat agent-facing instructions as versioned engineering assets with context and maintenance costs. Prefer executable invariants to repeated natural-language reminders. Audit at workflow adoption, after material repository/model/harness changes, or when repeated failures or instruction bloat justify it; do not run a full evaluation for every ordinary task.
+
+#### Step 1 — Inventory and classify
+
+Inventory applicable root and nested AGENTS.md, skills, Cursor rules, hooks, and agent-facing architecture/specification Markdown and equivalents for other agents. Record each file's path, byte size, scope, loading/discovery behavior, consumers, conflicts and estimated context cost where measurable. Distinguish automatically injected text from on-demand references. Classify individual claims, not merely whole files:
+
+| Class | Disposition |
+| --- | --- |
+| Restates code, types or existing checks | Remove redundancy after confirming equivalent coverage and no independent documentation purpose |
+| Mechanically enforceable | Convert into the simplest suitable architecture, schema, typed API, compiler check, lint, test or trusted CI gate before removing redundant prose |
+| Irreducible domain knowledge or judgment | Candidate to retain only when concise, scoped and demonstrably useful |
+| Protected governance or contract | Preserve essential discoverable requirements and enforceable gates; exclude from automatic pruning |
+
+Protected requirements include security/privacy, authorization, legal obligations, business invariants not otherwise covered, destructive operations, review/release gates and recovery requirements. Preserve authoritative specifications, ADRs, necessary human documentation and provenance. Do not delete a canonical contract merely because it also serves agents.
+
+#### Step 2 — Enforce before pruning
+
+Reuse existing tooling. Demonstrate that each replacement rejects a representative violation and accepts compliant inputs, including negative/regression tests and a real required CI gate where integration must be blocked. Preserve equivalent or stronger coverage, scope and failure behavior. Record the mapping from retired claims to enforcement. Keep necessary discoverable commands, concise explanations and essential local governance in AGENTS.md; move optional detail to scoped/on-demand references. Do not change product behavior, weaken gates or create a custom framework solely to reduce prose. Turn recurring agent failure modes into tests or lints where feasible, not additional global reminders by default.
+
+#### Step 3 — Blinded ablation evaluation
+
+Before retaining uncertain optional instructions or skills after pruning, evaluate their marginal value when isolated execution and resources are available. Select one or two representative real repository tasks with objective acceptance criteria, automated probes, stress/negative tests and an explicit critical-failure rubric. Pre-register the tasks, rubric, decision rule, model/harness settings, and maximum runs/time/token or monetary budget before any trial. Example decision rule: discard the larger optional text set unless its median score on a defined 10-point rubric exceeds the smaller set by at least 2 points. Choose the threshold for the actual rubric; do not change it after results. Obtain Owner approval for material cost or additional services.
+
+Run three independent fresh replicates per task and condition (9–18 runs for one or two tasks):
+
+| Condition | Optional instruction set |
+| --- | --- |
+| A | Full current instructions and skills |
+| B | Domain-only instructions |
+| C | Minimal root instructions only; no optional skills or extra agent-facing documents injected or exposed as instructions |
+
+Keep protected requirements, deterministic enforcement and authoritative task contracts identical in all conditions. Use clean isolated worktrees or equivalent snapshots of the same baseline, with the same task brief, model, harness, tools, permissions, code, tests and resource limits. The only experimental difference is the optional text/skill exposure. No shared session memory, cross-run artifacts, real credentials, deployment or live external effects. Audit available transcripts and harness metadata for what was injected, actually opened or read, and leakage between conditions; distinguish unavailable evidence from confirmed non-use. Mark contaminated or invalid runs and disclose them. A skill that confers additional tools or permissions cannot be treated as a text-only comparison unless these capabilities are held constant.
+
+Grade anonymized diffs and built artifacts using predetermined automated probes and an independent blinded judge model for semantic judgments. Strip variant labels, branch names, SHAs and identifying notes from judge inputs; do not let the implementation agent grade its own output. Keep probe tests independent of the agent's changes. If artifacts, separate judging or isolation are unavailable, report the experiment as incomplete; do not fabricate scores. Smaller exploratory samples may guide a follow-up but cannot substitute for the specified completed evaluation.
+
+#### Step 4 — Report, decide and maintain
+
+Report per-run and per-condition scores, median and dispersion, critical failures, automated probe results, observed time/token/cost, instruction exposure, documents/skills never opened (where observable), invalid runs, and where additional text helped or hurt. Apply the pre-registered prune rule to eligible optional text only: remove or consolidate text that fails it when the smaller condition meets all critical criteria and shows no material protected/domain-critical regression. Retain uncertain material if evidence is inconclusive or a rare high-impact failure cannot be adequately evaluated. A document not opened is not by itself evidence that it is unnecessary. Do not trade safety or authorization for aggregate score or token savings. Record the rationale and rollback path. Convert recurring failures to executable safeguards where feasible and re-evaluate when material changes invalidate the evidence.
+
+In the adoption PR or a linked sanitized project artifact, provide the inventory, claim-to-enforcement mapping, retained/removed/relocated items, validation evidence, evaluation plan and scorecard (or explicit not-run reason, blockers and proposed follow-up). No universal line count, token quota or new evaluation platform is required. Staged adoption is acceptable; a blocked evaluation is not a pass and must not silently justify deleting uncertain text. Risk-classify changes to policy and gates under Section 3 and preserve existing requirements throughout migration.
+
+Source of inspiration: [@poteto's agent-facing text audit and blinded ablation prompt](https://x.com/poteto/status/2128595523787431957). Adapted into a risk-aware engineering standard, not a verbatim instruction to delete all text.
+
 ## 8. Completion and operational boundaries
 
 A task is ready to merge when acceptance criteria are met, necessary checks and reviews completed on valid inputs, blockers resolved, deferrals recorded, required PRE/equivalent acceptance and rollback evidence available, and authorized merge conditions met. Stop unnecessary review and unrelated optimization once done.
@@ -121,7 +166,7 @@ Report distinct states: implementation complete, ready for merge, merged, ready 
 ## 9. Adoption checklist and metrics
 
 In the migration PR:
-- Audit and consolidate existing rules; implement project-local risk matrix, scoped verification, review guidelines, stop conditions and release workflow.
+- Audit and consolidate existing rules; implement project-local risk matrix, scoped verification, review guidelines, stop conditions and release workflow. Apply Section 7.1 instruction inventory, enforcement-first pruning and bounded empirical evaluation; report incomplete stages explicitly.
 - Add or repair PR CI, required gate behavior, appropriate E2E/security checks, and a compact PR template (objective, scope, risk, acceptance, tests, reviews, blockers/deferrals, PRE, migration/rollback, limitations).
 - Verify sample docs, low-risk UI/local change, normal feature, security/migration change, review-budget exhaustion, unavailable checks, candidate invalidation by runtime/base changes, safe evidence reuse and session recovery. Use simulations where real deployment is unnecessary.
 - Verify actual CI runs when accessible and provide precise manual configuration steps for settings that cannot be changed. List unverified capabilities and blockers; do not claim simulated or planned work was executed in real environments.

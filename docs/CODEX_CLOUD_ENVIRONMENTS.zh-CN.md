@@ -2,7 +2,7 @@
 
 [English](CODEX_CLOUD_ENVIRONMENTS.md) | 简体中文
 
-状态：推荐公共基线 · 版本：1.8
+状态：推荐公共基线 · 版本：1.9
 
 本文定义可复用开发环境，不是常驻服务器，也不是 Codex 原生配置文件。Owner 在 ChatGPT 中创建并发布环境；本仓库维护目标规范和可复制提示词。任务分支、风险分级、测试、审查与发布门禁沿用 [AI 原生研发工作流](AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md)。初始化环境不等于授权修改仓库、合并或部署。
 
@@ -21,7 +21,7 @@
 
 ### web-dev
 
-Web 功能、响应式 UI、构建、Lint、类型检查、单元及浏览器测试。today-eat-what 在 Cloud 仅做公共源码开发、类型检查、单测、H5 构建及冒烟。小程序专项构建、监听、冒烟、预览及上传均留在 Owner 授权的固定白名单出口 VPS；保留 GitHub Actions 原有无密钥检查。web-dev 不请求或注入微信 AppID、AppSecret 或上传私钥。不执行包含 build:weapp 的聚合 bun run check。 参照 [H5 专项适配](../prompts/codex/cloud-environments/web-dev.md#today-eat-what-h5-only--小程序边界)。Pinora 已停止 Tauri 开发，仅归属 native-dev；使用 [增量清理提示词](../prompts/codex/cloud-environments/web-dev.md#existing-web-dev--incremental-update--已有环境增量更新) 解除 web-dev 关联、移除过时专属配置，保留其他项目依赖及未完成工作。
+Web 功能、响应式 UI、构建、Lint、类型检查、单元及浏览器测试。today-eat-what 在 Cloud 仅做公共源码开发、类型检查、单测、H5 构建及冒烟。小程序专项构建、监听、冒烟、预览及上传均留在 Owner 授权的固定白名单出口 VPS；保留 GitHub Actions 原有无密钥检查。web-dev 不请求或注入微信 AppID、AppSecret 或上传私钥。不执行包含 build:weapp 的聚合 bun run check。 参照 [H5 专项适配](CODEX_CLOUD_PROFILE_DETAILS.md#today-eat-what-h5-only)。Pinora 已停止 Tauri 开发，仅归属 native-dev；使用 [迁移安全规范](CODEX_CLOUD_PROFILE_DETAILS.md#repository-migration-safeguards) 解除 web-dev 关联、移除过时专属配置，保留其他项目依赖及未完成工作。
 
 ### flaremail-dev
 
@@ -29,11 +29,11 @@ Workers 本地模拟、按实际配置隔离 D1 等绑定、模拟邮件提供�
 
 ### network-dev
 
-Shell 测试、配置校验、规则生成、模拟集成及网络 Dashboard 开发。SingDeck 按项目生态而非前端技术栈归属 network-dev，参照 [SingDeck 专项适配](../prompts/codex/cloud-environments/network-dev.md#singdeck-adaptation--singdeck-专项适配)。真实 TUN、路由、防火墙、systemd 及特权网络验收转至授权 VPS；不配置真实代理凭据。
+Shell 测试、配置校验、规则生成、模拟集成及网络 Dashboard 开发。SingDeck 按项目生态而非前端技术栈归属 network-dev，参照 [SingDeck 专项适配](CODEX_CLOUD_PROFILE_DETAILS.md#singdeck-adaptation)。真实 TUN、路由、防火墙、systemd 及特权网络验收转至授权 VPS；不配置真实代理凭据。
 
-ProxyKit、ProxyKit-Console、ProxyKit-Gateway 复用现有 gh、cf 认证，不新增个人 Token 请求。项目声明本地 cf 时使用锁定版本及其支持的 Node 运行时，不强制迁移 CLI。ProxyKit-Private 与 Gateway 生产运行时 Secrets 不进入本环境；Gateway 使用合成 fixture，ProxyKit 使用已校验的项目级官方规则编译器。 参照 [ProxyKit 生态专项适配](../prompts/codex/cloud-environments/network-dev.md#proxykit-ecosystem-adaptation--proxykit-生态专项适配)。
+ProxyKit、ProxyKit-Console、ProxyKit-Gateway 复用现有 gh、cf 认证，不新增个人 Token 请求。项目声明本地 cf 时使用锁定版本及其支持的 Node 运行时，不强制迁移 CLI。ProxyKit-Private 与 Gateway 生产运行时 Secrets 不进入本环境；Gateway 使用合成 fixture，ProxyKit 使用已校验的项目级官方规则编译器。 参照 [ProxyKit 生态专项适配](CODEX_CLOUD_PROFILE_DETAILS.md#proxykit-ecosystem-adaptation)。
 
-Wayvex 按网络内核职责归属 network-dev。当前仓库已声明 Rust 路线，但尚无 Cargo manifest、锁文件或固定工具链；暂采用经审阅的稳定 Rust 工具链（Cargo、rustfmt、Clippy），记录精确版本，待仓库建立固定工具链及实际 feature/测试契约后遵循其定义。初始化不虚构测试、不执行 Cargo 项目初始化。无特权合成网络测试可在 Cloud 执行，真实 TUN、路由及特权集成留在授权 runner/VPS。见 [Wayvex 专项适配](../prompts/codex/cloud-environments/network-dev.md#wayvex-adaptation--wayvex-专项适配)。
+Wayvex 按网络内核职责归属 network-dev。当前仓库已声明 Rust 路线，但尚无 Cargo manifest、锁文件或固定工具链；暂采用经审阅的稳定 Rust 工具链（Cargo、rustfmt、Clippy），记录精确版本，待仓库建立固定工具链及实际 feature/测试契约后遵循其定义。初始化不虚构测试、不执行 Cargo 项目初始化。无特权合成网络测试可在 Cloud 执行，真实 TUN、路由及特权集成留在授权 runner/VPS。见 [Wayvex 专项适配](CODEX_CLOUD_PROFILE_DETAILS.md#wayvex-adaptation)。
 
 ### general-dev
 
@@ -51,7 +51,11 @@ Markdown 与链接检查、脚本、Skills、工作流、临时 HOME 下的 Dotf
 
 所有环境统一具备 Git、GitHub 官方 CLI（gh）、Cloudflare 官方 CLI（cf，npm 包 cf）及 cf 支持的 Node.js 运行时，再按环境安装专属工具。优先复用兼容版本，否则从官方渠道安装，在 Install Script 固定经过审阅的版本，并在初始化及发布后新任务验证二进制身份、PATH 和版本。gh 参考[官方安装说明](https://cli.github.com/)，cf 参考[官方安装说明](https://developers.cloudflare.com/cf/get-started/)。cf 优先使用受支持的 Node.js 与 npm 安装（如 npm install --global cf@<reviewed-version>，替换版本占位符）；Bun 可安装包但不是 cf 支持的运行时。确认 cf 不误指 Cloud Foundry 等其他工具；无法无损解决冲突时使用官方 cloudflare 别名。cf 目前为 RC，审阅并固定版本，不静默升级。保留项目本地 Wrangler 和已有命令，不自动执行 cf init、迁移或部署。
 
-依照[变量规范](CODEX_CLOUD_ENVIRONMENT_VARIABLES.zh-CN.md)声明可选个人 GH_TOKEN、CLOUDFLARE_API_TOKEN 及 CLOUDFLARE_ACCOUNT_ID 上下文。工具安装必需，凭据值由 Owner 控制；无凭据也须验证版本，提供授权值后仅执行只读认证验证。缺失或不兼容的 Token 仅阻塞依赖该凭据的操作，不阻塞无关本地开发。不得将凭据固化到准备好的文件系统。
+依照[变量规范](CODEX_CLOUD_ENVIRONMENT_VARIABLES.zh-CN.md)声明可选个人 GH_TOKEN、CLOUDFLARE_API_TOKEN；仅在明确使用方需要账户上下文时配置 CLOUDFLARE_ACCOUNT_ID。工具安装必需，凭据值由 Owner 控制；无凭据也须验证版本，提供授权值后仅执行只读认证验证。缺失或不兼容的 Token 仅阻塞依赖该凭据的操作，不阻塞无关本地开发。不得将凭据固化到准备好的文件系统。
+
+## 固定提示词与期望状态整改
+
+[英文固定提示词入口](../prompts/codex/cloud-environments/README.md) 不随环境内容变更；项目归属、工具链、配置、迁移与验收维护在正式规范及[专项技术附录（英文）](CODEX_CLOUD_PROFILE_DETAILS.md)。读取最新已审阅 main 或明确指定的已审阅提交，所有规范及关联标准固定同一 SHA。更新时盘点真实环境，对仓库、工具、脚本/Skill、变量及密钥请求、网络规则和验收列出新增、修改、移除、保留项；仅应用必要安全变更，保留已批准例外及未完成工作，新增关联或扩权须明确授权，清理前证明资产不再被共享使用且满足迁移前置条件。报告人工 UI 步骤，复验受影响项目，已符合规范则报告无需变更。保存待 Owner 审阅后 Republish，发布后新任务复验。不维护版本专属更新提示词。
 
 ## 公共初始化与可复现性
 

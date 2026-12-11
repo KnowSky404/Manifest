@@ -2,7 +2,7 @@
 
 [English](CODEX_CLOUD_ENVIRONMENT_VARIABLES.md) | 简体中文
 
-状态：推荐公共配置 · 版本：1.7
+状态：推荐公共配置 · 版本：1.8
 
 本文配合 [Cloud 环境基线](CODEX_CLOUD_ENVIRONMENTS.zh-CN.md) 使用。以下是推荐值，而非 Codex 原生配置文件，也不是各仓库完整变量清单。不要将整篇文档粘贴至变量编辑器；先核实当前项目契约、工作区限制和实际运行环境。
 
@@ -10,17 +10,21 @@
 
 | 位置 | 用途 |
 | --- | --- |
-| Environment variables | 当前环境中程序直接读取的非敏感配置 |
-| Personal vault | 环境声明请求的个人值；无害通用偏好可选 All environments，其余使用 Selected environments |
+| Environment variables | 环境专属非敏感配置及明确的个人 Key 请求 |
+| Personal vault | 共享个人默认值的优先来源；通用偏好及明确批准的共享 CLI Token 使用 All environments，较窄权限使用 Selected environments |
 | 项目本地配置 | 由已审阅示例生成 Git 忽略的 .env/.dev.vars，或命令级变量 |
 | HTTP Secrets | 单独授权的测试 HTTPS 凭据，限定目标域名 |
 | GitHub Actions / 授权发布系统 | 生产凭据和发布配置，不迁入 Cloud DEV |
 
 Personal vault 仅向请求对应 Key 的环境注入值，指定环境的个人值优先于个人通用值。除明确记录的覆盖关系外，不重复定义同一 Key；实际 dotenv 优先级按项目验证，不作统一假设。直接变量与 HTTP Secret 不得使用相同 Key。
 
+## Vault 优先与增量整改
+
+Personal vault 优先、Environment 按需声明、Project 局部覆盖、Release 凭据隔离。下列 13 项通用偏好均为候选，不要求全量填写。避免在环境自有变量或密钥中重复维护共享值，保留已批准的局部覆盖。迁移时盘点 Key、类型、作用域和使用方，不读取或输出秘密值；由 Owner 创建获准共享条目，环境声明请求和允许域名，验证只读 CLI 及无可选凭据时的本地工作，确认共享替代生效后才移除冗余环境专属条目。核实使用方与适用的账户自动识别后移除无用 Account ID 请求，保留必要覆盖及其他作用域。不自动删除、吊销或轮换 Owner Vault 条目；报告准确人工 UI 步骤，Republish 后新任务复验。
+
 ## 所有环境通用变量
 
-建议设置为普通变量，或使用环境已请求的 Personal vault 值。保留平台管理的配置；项目及测试明确要求优先。
+通用默认值优先使用 Personal vault / All environments，仅在适用环境声明请求。保留平台管理的配置；项目及测试明确要求优先。
 
 | Key | 建议值 | 条件 |
 | --- | --- | --- |
@@ -36,7 +40,7 @@ Cloud UI 最小推荐项为 TZ 和系统支持的 LANG，其余偏好无需全�
 
 ## 通用 CLI 变量及认证（所有环境）
 
-所有环境配置以下非敏感进程变量（保留已明确批准的覆盖值）：
+以下非敏感 CLI 偏好优先使用 Personal vault / All environments，按需声明请求并保留已批准覆盖值：
 
 | Key | Value | 用途 |
 | --- | --- | --- |
@@ -49,15 +53,14 @@ Cloud UI 最小推荐项为 TZ 和系统支持的 LANG，其余偏好无需全�
 
 参考 [gh 环境变量](https://cli.github.com/manual/gh_help_environment)及 [cf 环境变量](https://developers.cloudflare.com/cf/environment-variables/)。不为抑制提示全局设置 CI，采用非交互命令及明确授权的账户/Zone 上下文；不覆盖 API 端点、自定义认证请求头或开启 HTTP 调试。
 
-web-dev、flaremail-dev、network-dev、general-dev、native-dev、distribution-dev 均声明以下可选个人配置：
+以下两个可选 CLI 认证 Key 是 Personal vault / All environments 的候选；须经 Owner 审核权限后批准，六个环境按需声明：
 
 | Key | 配置位置 / 类型 | 允许目标 / 用途 |
 | --- | --- | --- |
 | GH_TOKEN | Personal vault / Network secret（HTTP Secrets 请求） | api.github.com；授权仓库范围内的 GitHub API 操作 |
 | CLOUDFLARE_API_TOKEN | Personal vault / Network secret（HTTP Secrets 请求） | api.cloudflare.com；授权测试资源或最小权限只读访问 |
-| CLOUDFLARE_ACCOUNT_ID | Personal vault / Environment variable | 按需由 Owner 提供账户上下文；不臆造或公开实际 ID |
 
-gh 统一用 GH_TOKEN（优先于 GITHUB_TOKEN），保留平台已有 Git 认证，不覆盖 clone/push 机制；避免两个别名配置冲突。cf 与 Wrangler 可共用 Cloudflare Token 和 Account ID 环境变量，但本地登录 Profile 不互通。权限不同时优先使用环境专属个人值；只有 Owner 明确批准且权限适用于全部请求环境时才使用 All environments。Manifest 不记录真实 Token 或 Account ID。缺少可选值不阻塞本地开发。禁止生产/部署 Token 或广泛权限 PAT，按仓库、账户、Zone 和操作最小授权；有凭据不等于授权修改资源。
+gh 统一用 GH_TOKEN（优先于 GITHUB_TOKEN），保留平台已有 Git 认证，不覆盖 clone/push 机制；避免两个别名配置冲突。cf 与 Wrangler 可共用 Cloudflare Token 和 Account ID 环境变量，但本地登录 Profile 不互通。权限不同时使用 Selected environments；共享 Token 必须满足所有请求环境的最小权限要求。CLOUDFLARE_ACCOUNT_ID 不再默认请求：支持时优先 CLI 自动识别账户；仅在明确 API/客户端或多账户场景需要时按使用方配置非敏感账户标识。不假设所有客户端及 Token 都支持自动发现。Manifest 不记录真实 Token 或 Account ID。缺少可选值不阻塞本地开发。禁止生产/部署 Token 或广泛权限 PAT，按仓库、账户、Zone 和操作最小授权；有凭据不等于授权修改资源。
 
 在 Personal vault 新增对应 Key 和 Type，选择适用环境并保存；环境须声明请求该 Key，并在环境中配置允许域名（个人值不会自动开放域名）。初始仅允许两个 API 主机，安装下载域名按需独立开放，不扩大秘密适用域名。HTTP Secret 替换要求兼容的代理 HTTPS 请求，分别验证 gh、cf；Git HTTPS、Release 上传、其他域名及绕过代理的客户端不保证可用。不绕过 TLS/代理限制、不打印请求头、不持久化认证 Profile，不自动改用原始 Token。若 HTTP 替换失败，报告原因；只有 Owner 单独批准后才能以最小权限直接个人变量替代 HTTP Secret 请求（不重复定义），不得暴露原值。
 
@@ -69,7 +72,7 @@ gh 统一用 GH_TOKEN（优先于 GITHUB_TOKEN），保留平台已有 Git 认�
 
 | Key | 建议值 | 位置 / 用途 |
 | --- | --- | --- |
-| WRANGLER_SEND_METRICS | false | 使用 Wrangler 时配置在环境级 |
+| WRANGLER_SEND_METRICS | false | 使用 Wrangler 时配置在共享偏好请求 |
 | PUBLIC_BASE_PATH | 本地开发为 / | 仅 today-eat-what，项目内配置；目标构建按实际路径调整 |
 | TARO_APP_ID | Cloud 留空 | 仅固定出口 VPS，由 Owner 提供授权 AppID |
 | WEAPP_DESC | Cloud 留空 | 仅 VPS 发布命令 |
@@ -83,7 +86,7 @@ Pinora 已迁移至 native-dev。清理 web-dev 中遗留 PINORA_DEV_HOST 及其
 
 ### flaremail-dev
 
-使用 Wrangler 时环境级设置 WRANGLER_SEND_METRICS=false。优先根据 FlareMail 的 [.dev.vars.example](https://github.com/KnowSky404/FlareMail/blob/main/.dev.vars.example) 生成 Git 忽略的任务本地 .dev.vars，而非在 Cloud UI 重复配置。先核实实际运行时及本地认证初始化逻辑，不接入真实账户及远程绑定。
+使用 Wrangler 时共享偏好请求设置 WRANGLER_SEND_METRICS=false。优先根据 FlareMail 的 [.dev.vars.example](https://github.com/KnowSky404/FlareMail/blob/main/.dev.vars.example) 生成 Git 忽略的任务本地 .dev.vars，而非在 Cloud UI 重复配置。先核实实际运行时及本地认证初始化逻辑，不接入真实账户及远程绑定。
 
 | Key | 本地示例值 | 用途 |
 | --- | --- | --- |
@@ -102,7 +105,7 @@ Pinora 已迁移至 native-dev。清理 web-dev 中遗留 PINORA_DEV_HOST 及其
 
 | Key | 建议值 | 位置 / 用途 |
 | --- | --- | --- |
-| WRANGLER_SEND_METRICS | false | 关联 SubMan 等 Wrangler 项目时环境级配置 |
+| WRANGLER_SEND_METRICS | false | 关联 SubMan 等 Wrangler 项目时共享偏好请求配置 |
 | GOTOOLCHAIN | 项目声明或默认 | 遵循 go.mod 与 CI，不全局覆盖 |
 | GOPROXY | 默认 | 无明确需要不硬编码镜像 |
 | SINGBOX_BINARY_114 | 实际验证的二进制路径 | 当前测试契约需要时，仅 sing-box-vps 测试命令 |
@@ -110,7 +113,7 @@ Pinora 已迁移至 native-dev。清理 web-dev 中遗留 PINORA_DEV_HOST 及其
 
 按当前仓库测试与 CI 确认路径和版本，不假设宿主机路径；带版本后缀的变量是已观察到的示例，不保证永久不变。不导入真实代理订阅、节点凭据、SSH 私钥及生产 Cloudflare 绑定；特权网络测试留在授权测试主机。
 
-SingDeck（现仅归属 network-dev，见[专项适配](../prompts/codex/cloud-environments/network-dev.md#singdeck-adaptation--singdeck-专项适配)）：
+SingDeck（现仅归属 network-dev，见[专项适配](CODEX_CLOUD_PROFILE_DETAILS.md#singdeck-adaptation)）：
 
 | Key | 建议值 | 位置 / 用途 |
 | --- | --- | --- |
@@ -123,13 +126,13 @@ ProxyKit 生态（ProxyKit、ProxyKit-Console、ProxyKit-Gateway）：
 
 | Key | 建议值 | 位置 / 用途 |
 | --- | --- | --- |
-| GH_TOKEN、CLOUDFLARE_API_TOKEN、CLOUDFLARE_ACCOUNT_ID | 已授权的现有值 | 复用通用 CLI 配置，不新增个人凭据请求或扩大权限 |
+| GH_TOKEN、CLOUDFLARE_API_TOKEN | 已授权的现有值 | 复用通用 CLI 配置，不新增个人凭据请求或扩大权限 |
 | SING_BOX_BIN | 已校验的官方编译器路径 | 仅 ProxyKit 规则命令；当前 CI 为 1.14.4，与 SingDeck 的 SING_BOX_BINARY（1.14.0）隔离 |
 | GITHUB_READ_TOKEN、DEVICE_AUTH | 必要时仅使用合成 fixture | 仅 Gateway 本地测试绑定，不在 Cloud UI、Personal vault、HTTP Secrets 或准备快照存放真实值 |
 
-Console 公共 V1 无需应用 Secrets，不将凭据写入 VITE_* 或前端产物。Gateway 生产运行时 Secrets 独立于 gh/cf 认证，不将 GH_TOKEN 转作 GITHUB_READ_TOKEN，不复用真实 DEVICE_AUTH。本环境不接入私人仓库、真实订阅 URL 或私人数据。仅在已审阅仓库需要时生成忽略的本地测试配置，使用合成 fixture，不请求真实私人上游。见[生态专项适配](../prompts/codex/cloud-environments/network-dev.md#proxykit-ecosystem-adaptation--proxykit-生态专项适配)。
+Console 公共 V1 无需应用 Secrets，不将凭据写入 VITE_* 或前端产物。Gateway 生产运行时 Secrets 独立于 gh/cf 认证，不将 GH_TOKEN 转作 GITHUB_READ_TOKEN，不复用真实 DEVICE_AUTH。本环境不接入私人仓库、真实订阅 URL 或私人数据。仅在已审阅仓库需要时生成忽略的本地测试配置，使用合成 fixture，不请求真实私人上游。见[生态专项适配](CODEX_CLOUD_PROFILE_DETAILS.md#proxykit-ecosystem-adaptation)。
 
-Wayvex 不新增必填环境变量或个人凭据。RUSTUP_TOOLCHAIN、CARGO_HOME、CARGO_TARGET_DIR 保持项目默认或任务作用域，不覆盖其他项目、不跨任务共享可写构建产物。遵循后续仓库固定工具链与锁文件。不配置真实节点凭据、订阅链接、私钥、特权网络或生产端点；使用合成 loopback fixture，仅允许必要官方 Rust/crates.io 来源。见 [Wayvex 专项适配](../prompts/codex/cloud-environments/network-dev.md#wayvex-adaptation--wayvex-专项适配)。
+Wayvex 不新增必填环境变量或个人凭据。RUSTUP_TOOLCHAIN、CARGO_HOME、CARGO_TARGET_DIR 保持项目默认或任务作用域，不覆盖其他项目、不跨任务共享可写构建产物。遵循后续仓库固定工具链与锁文件。不配置真实节点凭据、订阅链接、私钥、特权网络或生产端点；使用合成 loopback fixture，仅允许必要官方 Rust/crates.io 来源。见 [Wayvex 专项适配](CODEX_CLOUD_PROFILE_DETAILS.md#wayvex-adaptation)。
 
 ### general-dev
 
@@ -144,7 +147,7 @@ Pinora、FlareMail-Apple 均不新增必填 Cloud UI 变量或凭据。沿用通
 | Key | 建议值 | 位置 / 用途 |
 | --- | --- | --- |
 | GH_TOKEN | 已授权现有值 | 复用通用 CLI 认证，仅核实选中仓库权限，不扩权 |
-| CLOUDFLARE_API_TOKEN、CLOUDFLARE_ACCOUNT_ID | 现有可选值 | 通用 CLI 配置，包校验不依赖 |
+| CLOUDFLARE_API_TOKEN | 现有可选值 | 通用 CLI 配置，包校验不依赖 |
 | HOMEBREW_NO_AUTO_UPDATE | 1，可选 | 仅用于可复现 Brew 检查，必要时显式刷新经审阅输入 |
 | HOMEBREW_NO_ANALYTICS | 1，可选 | Brew 进程偏好 |
 | SCOOP_HOME | 实际隔离 Scoop core checkout | 仅适用测试子进程，遵循 bucket CI，不代表 Linux 安装了 Windows Scoop |

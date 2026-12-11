@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | `web-dev` | PureTools、WebTweaks、today-eat-what | Bun、Git、cf 所需通用 Node.js；按需 Wrangler、浏览器依赖。 |
 | `flaremail-dev` | 仅 FlareMail | Bun、兼容的 Node.js、项目本地 Wrangler/Miniflare、按需 SQLite 工具及浏览器测试。 |
-| `network-dev` | SingDeck、sing-box-vps、ProxyKit、ProxyKit-Console、ProxyKit-Gateway、SubMan、FlareTuner、reality-target-checker（核实实际仓库名称与归属） | 按需 Go、Python、Bun、ShellCheck、shfmt、Bats、jq、yq、固定 sing-box；SingDeck 按需增加项目本地前端/Buf 及浏览器工具。 |
+| `network-dev` | SingDeck、sing-box-vps、ProxyKit、ProxyKit-Console、ProxyKit-Gateway、SubMan、FlareTuner、reality-target-checker、Wayvex（核实实际仓库名称与归属） | 按需 Go、Python、Bun、Wayvex 项目固定 Rust/Cargo/rustfmt/clippy、ShellCheck、shfmt、Bats、jq、yq、固定 sing-box；SingDeck 按需增加项目本地前端/Buf 及浏览器工具。 |
 | `general-dev` | Manifest 及明确选中的文档、工具仓库 | Git、Bash、jq；按需 Python、Bun、gh、Pandoc、yq、ShellCheck。 |
 | `native-dev` | Pinora（原生开发分支，初期为 `next/native`） | 仓库固定 .NET SDK、NuGet、Python；按需 PowerShell Core；其他原生工具链按实际关联项目引入。 |
 | `distribution-dev` | homebrew-tap、scoop-bucket | 通用 Git/gh/cf/Node.js；按需 Bash、jq、Python/Bun、PowerShell Core、Ruby、归档及 SHA-256 工具。 |
@@ -32,6 +32,8 @@ Workers 本地模拟、按实际配置隔离 D1 等绑定、模拟邮件提供�
 Shell 测试、配置校验、规则生成、模拟集成及网络 Dashboard 开发。SingDeck 按项目生态而非前端技术栈归属 network-dev，参照 [SingDeck 专项适配](../prompts/codex/cloud-environments/network-dev.md#singdeck-adaptation--singdeck-专项适配)。真实 TUN、路由、防火墙、systemd 及特权网络验收转至授权 VPS；不配置真实代理凭据。
 
 ProxyKit、ProxyKit-Console、ProxyKit-Gateway 复用现有 gh、cf 认证，不新增个人 Token 请求。项目声明本地 cf 时使用锁定版本及其支持的 Node 运行时，不强制迁移 CLI。ProxyKit-Private 与 Gateway 生产运行时 Secrets 不进入本环境；Gateway 使用合成 fixture，ProxyKit 使用已校验的项目级官方规则编译器。 参照 [ProxyKit 生态专项适配](../prompts/codex/cloud-environments/network-dev.md#proxykit-ecosystem-adaptation--proxykit-生态专项适配)。
+
+Wayvex 按网络内核职责归属 network-dev。当前仓库已声明 Rust 路线，但尚无 Cargo manifest、锁文件或固定工具链；暂采用经审阅的稳定 Rust 工具链（Cargo、rustfmt、Clippy），记录精确版本，待仓库建立固定工具链及实际 feature/测试契约后遵循其定义。初始化不虚构测试、不执行 Cargo 项目初始化。无特权合成网络测试可在 Cloud 执行，真实 TUN、路由及特权集成留在授权 runner/VPS。见 [Wayvex 专项适配](../prompts/codex/cloud-environments/network-dev.md#wayvex-adaptation--wayvex-专项适配)。
 
 ### general-dev
 

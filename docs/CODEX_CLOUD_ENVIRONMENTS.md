@@ -12,7 +12,7 @@ This standard defines reusable development environments, not always-on hosts or 
 | --- | --- | --- |
 | `web-dev` | PureTools, WebTweaks, today-eat-what | Bun, Git, shared Node.js for cf; Wrangler and browser dependencies as needed. |
 | `flaremail-dev` | FlareMail only | Bun, compatible Node.js, project-local Wrangler/Miniflare, SQLite tooling and browser tests as required. |
-| `network-dev` | SingDeck, sing-box-vps, ProxyKit, ProxyKit-Console, ProxyKit-Gateway, SubMan, FlareTuner, reality-target-checker (verify canonical repository names/owners) | Go, Python, Bun, ShellCheck, shfmt, Bats, jq, yq, pinned sing-box; SingDeck adds project-local frontend/Buf and browser tooling as needed. |
+| `network-dev` | SingDeck, sing-box-vps, ProxyKit, ProxyKit-Console, ProxyKit-Gateway, SubMan, FlareTuner, reality-target-checker, Wayvex (verify canonical repository names/owners) | Go, Python, Bun, project-pinned Rust/Cargo/rustfmt/clippy for Wayvex, ShellCheck, shfmt, Bats, jq, yq, pinned sing-box; SingDeck adds project-local frontend/Buf and browser tooling as needed. |
 | `general-dev` | Manifest and explicitly selected documentation/tooling repositories | Git, Bash, jq; Python, Bun, gh, Pandoc, yq and ShellCheck when needed. |
 | `native-dev` | Pinora (active native branch; initially `next/native`) | Repository-pinned .NET SDK, NuGet, Python; PowerShell Core as needed; other native toolchains only for selected projects. |
 | `distribution-dev` | homebrew-tap, scoop-bucket | Shared Git/gh/cf/Node.js; Bash, jq, Python/Bun, PowerShell Core, Ruby, archive and SHA-256 tools as needed. |
@@ -32,6 +32,8 @@ Workers local emulation, isolated D1/other bindings if applicable, fake mail pro
 Shell tests, configuration validation, rule generation, mock integrations, and network dashboard development. SingDeck belongs to network-dev by product ecosystem rather than frontend stack; see [SingDeck adaptation](../prompts/codex/cloud-environments/network-dev.md#singdeck-adaptation--singdeck-专项适配). Real TUN, routing, firewall, systemd and privileged networking acceptance belongs on an authorized VPS; no live proxy credentials.
 
 ProxyKit, ProxyKit-Console and ProxyKit-Gateway share existing gh and cf authentication; no additional personal token requests. Use repository-pinned local cf where declared and its supported Node runtime, not a forced CLI migration. Keep ProxyKit-Private and production Gateway runtime secrets outside this environment. Use synthetic fixtures for Gateway and a verified, project-scoped official rule compiler for ProxyKit. See [ProxyKit ecosystem adaptation](../prompts/codex/cloud-environments/network-dev.md#proxykit-ecosystem-adaptation--proxykit-生态专项适配).
+
+Wayvex belongs to network-dev by core functionality. Its repository currently declares Rust but has no Cargo manifest, lockfile or pinned toolchain; provision a reviewed stable Rust toolchain with Cargo, rustfmt and Clippy as a provisional baseline and record the exact version. Follow the repository's pinned toolchain and actual feature/test contract once present. No invented tests or Cargo initialization during environment setup. Unprivileged synthetic network tests may run in Cloud; real TUN, routing and privileged integration remain on authorized runners/VPS. See [Wayvex adaptation](../prompts/codex/cloud-environments/network-dev.md#wayvex-adaptation--wayvex-专项适配).
 
 ### general-dev
 

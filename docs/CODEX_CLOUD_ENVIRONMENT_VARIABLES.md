@@ -129,6 +129,8 @@ ProxyKit ecosystem (ProxyKit, ProxyKit-Console, ProxyKit-Gateway):
 
 Console public V1 needs no application secrets. Do not put credentials in VITE_* or bundles. Gateway production runtime Secrets are separate from gh/cf credentials; never alias GH_TOKEN to GITHUB_READ_TOKEN or reuse real DEVICE_AUTH. Keep private repositories, real subscription URLs and private data out of this profile. Generate ignored local test configuration only if required by the reviewed repository, use test-only fixtures and avoid actual upstream private access. See [ecosystem adaptation](../prompts/codex/cloud-environments/network-dev.md#proxykit-ecosystem-adaptation--proxykit-生态专项适配).
 
+Wayvex: no new mandatory environment variables or personal credentials. Keep RUSTUP_TOOLCHAIN, CARGO_HOME and CARGO_TARGET_DIR at project/default or task scope; do not override other projects or share writable build outputs across tasks. Prefer the repository's eventual toolchain pin and lockfile. Do not configure live node credentials, subscription URLs, private keys, privileged networking or production endpoints; use synthetic loopback fixtures and allow only required official Rust/crates.io sources. See [Wayvex adaptation](../prompts/codex/cloud-environments/network-dev.md#wayvex-adaptation--wayvex-专项适配).
+
 ### general-dev
 
 Use only the common values, as applicable. No mandatory project-specific Cloud UI variables. Use temporary HOME/XDG paths per test when validating dotfiles; never globally replace Cloud-managed HOME or alter real host configuration. No additional profile-specific HTTP secrets.

@@ -129,6 +129,8 @@ ProxyKit 生态（ProxyKit、ProxyKit-Console、ProxyKit-Gateway）：
 
 Console 公共 V1 无需应用 Secrets，不将凭据写入 VITE_* 或前端产物。Gateway 生产运行时 Secrets 独立于 gh/cf 认证，不将 GH_TOKEN 转作 GITHUB_READ_TOKEN，不复用真实 DEVICE_AUTH。本环境不接入私人仓库、真实订阅 URL 或私人数据。仅在已审阅仓库需要时生成忽略的本地测试配置，使用合成 fixture，不请求真实私人上游。见[生态专项适配](../prompts/codex/cloud-environments/network-dev.md#proxykit-ecosystem-adaptation--proxykit-生态专项适配)。
 
+Wayvex 不新增必填环境变量或个人凭据。RUSTUP_TOOLCHAIN、CARGO_HOME、CARGO_TARGET_DIR 保持项目默认或任务作用域，不覆盖其他项目、不跨任务共享可写构建产物。遵循后续仓库固定工具链与锁文件。不配置真实节点凭据、订阅链接、私钥、特权网络或生产端点；使用合成 loopback fixture，仅允许必要官方 Rust/crates.io 来源。见 [Wayvex 专项适配](../prompts/codex/cloud-environments/network-dev.md#wayvex-adaptation--wayvex-专项适配)。
+
 ### general-dev
 
 按需使用通用变量，无额外必填的项目专属 Cloud UI 变量。验证 Dotfiles 时按测试设置临时 HOME/XDG 路径，不全局覆盖 Cloud 管理的 HOME 或改变真实主机配置。无额外专属 HTTP Secrets。

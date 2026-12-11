@@ -12,7 +12,7 @@ Variable settings / 变量配置: [English](../../../docs/CODEX_CLOUD_ENVIRONMEN
 | --- | --- |
 | `web-dev` | [Open / 打开](web-dev.md) · [Pinora cleanup / 迁移清理](web-dev.md#retired-pinora-migration--pinora-迁移清理) · [H5-only / 小程序边界](web-dev.md#today-eat-what-h5-only--小程序边界) |
 | `flaremail-dev` | [Open / 打开](flaremail-dev.md) |
-| `network-dev` | [Open / 打开](network-dev.md) · [SingDeck](network-dev.md#singdeck-adaptation--singdeck-专项适配) · [ProxyKit ecosystem / 生态](network-dev.md#proxykit-ecosystem-adaptation--proxykit-生态专项适配) |
+| `network-dev` | [Open / 打开](network-dev.md) · [SingDeck](network-dev.md#singdeck-adaptation--singdeck-专项适配) · [ProxyKit ecosystem / 生态](network-dev.md#proxykit-ecosystem-adaptation--proxykit-生态专项适配) · [Wayvex](network-dev.md#wayvex-adaptation--wayvex-专项适配) |
 | `general-dev` | [Open / 打开](general-dev.md) |
 | `native-dev` | [Open / 打开](native-dev.md) |
 | `distribution-dev` | [Open / 打开](distribution-dev.md) |
@@ -38,5 +38,7 @@ Migration / 迁移：Add SingDeck to network-dev explicitly, validate and publis
 ProxyKit, ProxyKit-Console and ProxyKit-Gateway belong to network-dev. Reuse existing gh/cf authentication; select only the three public repositories, not ProxyKit-Private. For existing environments, use the network-dev incremental prompt.
 
 ProxyKit、ProxyKit-Console、ProxyKit-Gateway 归属 network-dev，复用现有 gh/cf 认证；仅关联这三个公开仓库，不关联 ProxyKit-Private。已有环境使用 network-dev 增量更新提示词。
+
+Wayvex belongs to network-dev; add the explicitly selected repository and reviewed Rust toolchain through its incremental update. No Cargo project tests until a real project exists. / Wayvex 归属 network-dev，明确关联仓库后使用增量提示词补齐经审阅的 Rust 工具链；真实 Cargo 工程建立前不宣称项目测试通过。
 
 Distribution / 软件分发: associate homebrew-tap and scoop-bucket in distribution-dev; keep Pinora source in native-dev. See [English standard](../../../docs/SOFTWARE_DISTRIBUTION.md) · [中文规范](../../../docs/SOFTWARE_DISTRIBUTION.zh-CN.md). Native installers are built and verified outside Linux Cloud; use the incremental prompt when adding future package channels.

@@ -2,7 +2,7 @@
 
 English | [简体中文](CODEX_CLOUD_ENVIRONMENT_VARIABLES.zh-CN.md)
 
-Status: recommended shared configuration · Version: 1.5
+Status: recommended shared configuration · Version: 1.6
 
 Companion to the [environment baseline](CODEX_CLOUD_ENVIRONMENTS.md). These are recommended settings, not native configuration files or a complete inventory of repository requirements. Never paste the entire document into a variable editor. Confirm the current project contracts, workspace restrictions and actual runtime first.
 
@@ -18,7 +18,7 @@ Companion to the [environment baseline](CODEX_CLOUD_ENVIRONMENTS.md). These are 
 
 Personal values are injected only when requested by the environment. An environment-specific personal value overrides its general personal default. Avoid defining one key in multiple scopes unless a documented override is intended; verify application-specific dotenv precedence rather than assuming it. Do not use the same key for a direct variable and an HTTP secret.
 
-## Common values for all five environments
+## Common values for all six environments
 
 Suggested direct variables (or requested Personal vault values). Preserve platform-managed settings. Explicit project/test requirements take precedence.
 
@@ -49,7 +49,7 @@ Apply these non-sensitive process variables in each profile (preserve explicitly
 
 Use [gh environment reference](https://cli.github.com/manual/gh_help_environment) and [cf environment reference](https://developers.cloudflare.com/cf/environment-variables/). Do not set global CI merely to suppress prompts; use non-interactive command execution and explicit authorized account/zone context. Do not override API endpoints, custom auth headers or enable verbose HTTP debug.
 
-Declare these optional personal requests in web-dev, flaremail-dev, network-dev, general-dev and distribution-dev:
+Declare these optional personal requests in web-dev, flaremail-dev, network-dev, general-dev, native-dev and distribution-dev:
 
 | Key | Storage / type | Allowed destination / use |
 | --- | --- | --- |
@@ -79,15 +79,7 @@ Read-only acceptance: check node --version, gh --version, cf --version (or cloud
 
 PureTools and WebTweaks: no extra mandatory Cloud UI values identified in the sampled configuration; inspect actual code before declaring complete. Keep endpoint fixtures local and synthetic. today-eat-what H5 needs no WeChat credentials. Upload private key is read locally for cryptographic operations and is incompatible with HTTP Secret substitution. Keep the actual key and whitelist on the authorized fixed-egress VPS; never disable the whitelist for Cloud. Remove obsolete WeChat requests and environment-owned values from web-dev; if personal vault entries are shared, remove only this environment's access, preserving other authorized scopes. Owner handles credential changes if UI access is required. Do not delete VPS files, revoke keys or output values. See [release checklist](https://github.com/KnowSky404/today-eat-what/blob/main/docs/weapp-release-checklist.md).
 
-Pinora (only when selected; see [adaptation](../prompts/codex/cloud-environments/web-dev.md#pinora-adaptation--pinora-专项适配)):
-
-| Key | Suggested value | Scope / purpose |
-| --- | --- | --- |
-| PINORA_DEV_HOST | unset locally; exact browser-facing hostname for remote preview | Pinora dev-server command only; no scheme, port, path or wildcard; verify the actual preview hostname |
-| CARGO_TARGET_DIR | default or task-private writable path | Pinora Cargo commands only; optional for disk management; do not share writable target across tasks |
-| TMPDIR, TMP, TEMP | default or task-private temporary directory | Scoped to Pinora checks if needed; avoid overriding the entire environment |
-
-No additional Pinora API token is needed for baseline development. Remote OCR and MicroBin upload credentials are native application settings managed by Windows Credential Manager/macOS Keychain; do not invent environment keys, import real credentials or screenshots, or call live endpoints. Use synthetic fixtures/mock IPC. Preserve the common optional CLI credentials only for authorized infrastructure operations and keep them out of build/test subprocesses; follow Pinora's sanitized PR verification script. Never add signing credentials to web-dev.
+Pinora has moved to native-dev. Remove legacy PINORA_DEV_HOST and other Pinora-only variable requests/values from web-dev. Remove CARGO_TARGET_DIR or temporary-directory overrides only when proven exclusive to retired Pinora setup; preserve shared scopes and other projects' values. Do not revoke or print credentials.
 
 ### flaremail-dev
 
@@ -140,6 +132,10 @@ Console public V1 needs no application secrets. Do not put credentials in VITE_*
 ### general-dev
 
 Use only the common values, as applicable. No mandatory project-specific Cloud UI variables. Use temporary HOME/XDG paths per test when validating dotfiles; never globally replace Cloud-managed HOME or alter real host configuration. No additional profile-specific HTTP secrets.
+
+### native-dev
+
+No mandatory Pinora-specific Cloud UI variables or new credentials. Apply common optional gh/cf personal requests without widening scope. Read the active branch's global.json and lockfiles; use task-scoped DOTNET_ROOT/PATH only if needed for a pinned SDK, NUGET_PACKAGES only for isolated dependency caching, and temporary directory overrides only per task. DOTNET_CLI_TELEMETRY_OPTOUT=1 and DOTNET_NOLOGO=1 are optional non-sensitive preferences. Do not globally change HOME, PATH or package sources. Exclude CLI secrets from builds/tests; use synthetic fixtures and no live OCR/upload. Do not import Apple signing certificates/private keys, App Store Connect API keys, notarization credentials or Windows signing material; keep them in authorized platform release systems. No Xcode/Apple SDK claim in Linux. Allow only necessary official SDK/NuGet hosts after reviewing actual requirements.
 
 ### distribution-dev
 

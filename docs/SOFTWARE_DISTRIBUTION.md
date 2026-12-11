@@ -2,13 +2,13 @@
 
 English | [简体中文](SOFTWARE_DISTRIBUTION.zh-CN.md)
 
-Status: recommended shared standard · Version: 1.0
+Status: recommended shared standard · Version: 1.1
 
 ## Responsibilities
 
 Application repositories own source, version tags, release artifacts and platform builds. Native CI/device acceptance owns platform execution, signing/notarization, install, upgrade, uninstall and migration evidence. distribution-dev owns package recipes, public release verification, update detection and reviewed distribution PRs. Follow the [engineering workflow](AI_NATIVE_DEVELOPMENT_WORKFLOW.md) and the repository's stronger rules. Setup is not authorization to change packages, dispatch workflows or release.
 
-Initial channels: [scoop-bucket](https://github.com/KnowSky404/scoop-bucket) for Windows; [homebrew-tap](https://github.com/KnowSky404/homebrew-tap) for macOS. Pinora stays in web-dev. Additional channels (WinGet, npm, Cargo) are future explicit extensions, not default dependencies.
+Initial channels: [scoop-bucket](https://github.com/KnowSky404/scoop-bucket) for Windows; [homebrew-tap](https://github.com/KnowSky404/homebrew-tap) for macOS. Pinora source development belongs to native-dev; retired Tauri releases remain historical and are not republished. Additional channels (WinGet, npm, Cargo) are future explicit extensions, not default dependencies.
 
 ## Release input and integrity
 
@@ -31,4 +31,6 @@ Use [Cask Cookbook](https://docs.brew.sh/Cask-Cookbook) for desktop .app/DMG dis
 
 ## Initial Pinora adaptation
 
-Reviewed release metadata at planning: stable v0.6.3 published 2026-12-01 with Windows x64 NSIS EXE, macOS ARM64 DMG and SHA256SUMS; v0.6.4-pre.4 is Windows-only preview. Re-query actual stable release at implementation; these are historical observations, not hardcoded pins. No Intel asset in the observed stable release. Current release workflow describes unsigned installers; verify actual signature/notarization status before public onboarding. Evaluate supported portable ZIP as a separate upstream enhancement if NSIS lifecycle is unsuitable. Target paths bucket/pinora.json and Casks/pinora.rb are proposals, not existing files or installation proof. Do not edit Pinora, its release workflow or either distribution repository during environment initialization.
+Reviewed release metadata at planning: stable v0.6.3 published 2026-12-01 with Windows x64 NSIS EXE, macOS ARM64 DMG and SHA256SUMS; v0.6.4-pre.4 is Windows-only preview. Re-query actual stable release at implementation; these are historical observations, not hardcoded pins. No Intel asset in the observed stable release. The historical Tauri release workflow described unsigned installers; verify actual signature/notarization status before public onboarding. Evaluate supported portable ZIP as a separate upstream enhancement if NSIS lifecycle is unsuitable. Target paths bucket/pinora.json and Casks/pinora.rb are proposals, not existing files or installation proof. Do not edit Pinora, its release workflow or either distribution repository during environment initialization.
+
+Native transition: the active baseline is `next/native` until the Owner changes it. Windows native release acceptance is independent of macOS assets; follow the active branch's distribution contract. Do not overwrite legacy Release assets or update Scoop/Homebrew before the corresponding native stable release and platform acceptance are approved. macOS native distribution is a later phase.

@@ -2,13 +2,13 @@
 
 [English](SOFTWARE_DISTRIBUTION.md) | 简体中文
 
-状态：推荐公共规范 · 版本：1.0
+状态：推荐公共规范 · 版本：1.1
 
 ## 职责划分
 
 应用仓库负责源码、版本标签、Release 产物及原生平台构建；原生 CI/设备负责平台执行、签名/公证、安装、升级、卸载及迁移验收；distribution-dev 负责包清单、公开 Release 校验、版本检测及经审阅的分发 PR。遵守[研发工作流](AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md)与仓库更严格门禁。初始化不授权改包、触发工作流或发布。
 
-首批渠道：[scoop-bucket](https://github.com/KnowSky404/scoop-bucket)（Windows）、[homebrew-tap](https://github.com/KnowSky404/homebrew-tap)（macOS）。Pinora 保留 web-dev；WinGet、npm、Cargo 等后续按明确需求扩展，不默认安装对应工具。
+首批渠道：[scoop-bucket](https://github.com/KnowSky404/scoop-bucket)（Windows）、[homebrew-tap](https://github.com/KnowSky404/homebrew-tap)（macOS）。Pinora 源码开发归属 native-dev，停研 Tauri 版本保留历史发布而不重新发布；WinGet、npm、Cargo 等后续按明确需求扩展，不默认安装对应工具。
 
 ## Release 输入与完整性
 
@@ -31,4 +31,6 @@
 
 ## Pinora 首批适配
 
-规划时抽查：稳定版 v0.6.3（2026-12-01 发布）包含 Windows x64 NSIS EXE、macOS ARM64 DMG、SHA256SUMS；v0.6.4-pre.4 为仅 Windows 的预览版。实施时重新查询实际稳定版，这些是历史观察而非固定版本。抽查稳定版无 Intel 资产。当前发布工作流说明安装包未签名，公开接入前核实实际签名/公证状态。若 NSIS 生命周期不适合 Scoop，将支持的便携 ZIP 作为独立上游改进评估。目标路径 bucket/pinora.json、Casks/pinora.rb 为规划，并非已有文件或安装通过证据。环境初始化不修改 Pinora、其发布工作流及两个分发仓库。
+规划时抽查：稳定版 v0.6.3（2026-12-01 发布）包含 Windows x64 NSIS EXE、macOS ARM64 DMG、SHA256SUMS；v0.6.4-pre.4 为仅 Windows 的预览版。实施时重新查询实际稳定版，这些是历史观察而非固定版本。抽查稳定版无 Intel 资产。历史 Tauri 发布工作流说明安装包未签名，公开接入前核实实际签名/公证状态。若 NSIS 生命周期不适合 Scoop，将支持的便携 ZIP 作为独立上游改进评估。目标路径 bucket/pinora.json、Casks/pinora.rb 为规划，并非已有文件或安装通过证据。环境初始化不修改 Pinora、其发布工作流及两个分发仓库。
+
+原生迁移：在 Owner 明确切换前以 `next/native` 为当前开发基线。Windows 原生发布独立于 macOS 产物验收，遵循原生分支分发契约；相应原生稳定版与平台验收获批准前，不覆盖历史 Release 资产、不更新 Scoop/Homebrew。macOS 原生分发为后续阶段。

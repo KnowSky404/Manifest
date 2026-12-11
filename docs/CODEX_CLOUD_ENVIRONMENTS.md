@@ -2,7 +2,7 @@
 
 English | [简体中文](CODEX_CLOUD_ENVIRONMENTS.zh-CN.md)
 
-Status: recommended shared baseline · Version: 1.6
+Status: recommended shared baseline · Version: 1.7
 
 This standard defines reusable development environments, not always-on hosts or a native Codex configuration format. The Owner creates and publishes environments in ChatGPT; this repository records desired policy and copyable prompts. Follow the [AI-Native Development Workflow](AI_NATIVE_DEVELOPMENT_WORKFLOW.md) for task branches, risk-based checks, review and release gates. Environment setup is not authorization to modify repositories, merge or deploy.
 
@@ -10,17 +10,18 @@ This standard defines reusable development environments, not always-on hosts or 
 
 | Environment | Suggested repositories | Candidate tooling |
 | --- | --- | --- |
-| `web-dev` | PureTools, WebTweaks, today-eat-what, Pinora (frontend and portable Rust core) | Bun, Git, shared Node.js for cf; Wrangler and browser dependencies as needed; pinned Rust/rustfmt/clippy only when Pinora is selected. |
+| `web-dev` | PureTools, WebTweaks, today-eat-what | Bun, Git, shared Node.js for cf; Wrangler and browser dependencies as needed. |
 | `flaremail-dev` | FlareMail only | Bun, compatible Node.js, project-local Wrangler/Miniflare, SQLite tooling and browser tests as required. |
 | `network-dev` | SingDeck, sing-box-vps, ProxyKit, ProxyKit-Console, ProxyKit-Gateway, SubMan, FlareTuner, reality-target-checker (verify canonical repository names/owners) | Go, Python, Bun, ShellCheck, shfmt, Bats, jq, yq, pinned sing-box; SingDeck adds project-local frontend/Buf and browser tooling as needed. |
 | `general-dev` | Manifest and explicitly selected documentation/tooling repositories | Git, Bash, jq; Python, Bun, gh, Pandoc, yq and ShellCheck when needed. |
+| `native-dev` | Pinora (active native branch; initially `next/native`) | Repository-pinned .NET SDK, NuGet, Python; PowerShell Core as needed; other native toolchains only for selected projects. |
 | `distribution-dev` | homebrew-tap, scoop-bucket | Shared Git/gh/cf/Node.js; Bash, jq, Python/Bun, PowerShell Core, Ruby, archive and SHA-256 tools as needed. |
 
-These are suggested assignments, not an audited inventory. Confirm repository access and canonical names in the picker; attach only the selected repositories. Do not automatically grant access to additional repositories. Prefer shared environments for compatible stacks and separate environments for distinct credentials/trust boundaries. Use these five profiles; split desktop/native tooling later if justified. WeChat release remains outside Cloud under the current policy.
+These are suggested assignments, not an audited inventory. Confirm repository access and canonical names in the picker; attach only the selected repositories. Do not automatically grant access to additional repositories. Prefer shared environments for compatible stacks and separate environments for distinct credentials/trust boundaries. Use these six profiles. Assign projects by their active development stack rather than the legacy default branch; retired stacks do not justify dedicated shared environment dependencies. WeChat release remains outside Cloud under the current policy.
 
 ### web-dev
 
-Web development, UI and responsive layout, build/lint/type checks, unit and browser tests. For today-eat-what, Cloud handles shared source development, typecheck, unit tests and H5 builds/smoke only. All local mini-program-specific builds, watch, smoke, preview and upload are reserved for the Owner's authorized VPS with fixed whitelisted egress; keep existing secret-free GitHub Actions checks unchanged. No WeChat AppID, AppSecret or upload private key is requested or injected in web-dev. Do not run the aggregate bun run check (it includes build:weapp). See the [H5-only adaptation](../prompts/codex/cloud-environments/web-dev.md#today-eat-what-h5-only--小程序边界). Pinora is an optional hybrid desktop project: web UI, mock IPC and portable Rust core in Cloud; native Windows/macOS behavior and packages remain on appropriate runners/devices. Follow the [Pinora adaptation in web-dev](../prompts/codex/cloud-environments/web-dev.md#pinora-adaptation--pinora-专项适配). Do not provision Linux GUI packaging dependencies by default. Split into a dedicated desktop environment only if resource pressure or additional native projects justify it.
+Web development, UI and responsive layout, build/lint/type checks, unit and browser tests. For today-eat-what, Cloud handles shared source development, typecheck, unit tests and H5 builds/smoke only. All local mini-program-specific builds, watch, smoke, preview and upload are reserved for the Owner's authorized VPS with fixed whitelisted egress; keep existing secret-free GitHub Actions checks unchanged. No WeChat AppID, AppSecret or upload private key is requested or injected in web-dev. Do not run the aggregate bun run check (it includes build:weapp). See the [H5-only adaptation](../prompts/codex/cloud-environments/web-dev.md#today-eat-what-h5-only--小程序边界). Pinora has retired Tauri development and belongs exclusively to native-dev; remove its web-dev association and obsolete dedicated setup using the [incremental cleanup prompt](../prompts/codex/cloud-environments/web-dev.md#existing-web-dev--incremental-update--已有环境增量更新). Preserve other projects' dependencies and unfinished work.
 
 ### flaremail-dev
 
@@ -38,7 +39,11 @@ Markdown/link checks, scripts, skills, workflow and dotfile validation using tem
 
 ### distribution-dev
 
-Maintain package manifests, release asset integrity, stable-version selection and reviewed update PRs. Associate homebrew-tap and scoop-bucket, not Pinora's source checkout by default; Pinora remains in web-dev and its public release metadata can be queried via gh. Use the [distribution engineering standard](SOFTWARE_DISTRIBUTION.md) and [initialization prompt](../prompts/codex/cloud-environments/distribution-dev.md). Linux Cloud supports static checks and archive inspection, not proof of Windows/macOS install, upgrade, uninstall, signing or Gatekeeper acceptance. Native build and acceptance remain on authorized platform runners/devices. No deployment or publication during environment setup.
+Maintain package manifests, release asset integrity, stable-version selection and reviewed update PRs. Associate homebrew-tap and scoop-bucket, not Pinora's source checkout by default; Pinora belongs to native-dev and its public release metadata can be queried via gh. Use the [distribution engineering standard](SOFTWARE_DISTRIBUTION.md) and [initialization prompt](../prompts/codex/cloud-environments/distribution-dev.md). Linux Cloud supports static checks and archive inspection, not proof of Windows/macOS install, upgrade, uninstall, signing or Gatekeeper acceptance. Native build and acceptance remain on authorized platform runners/devices. No deployment or publication during environment setup.
+
+### native-dev
+
+Shared Linux Cloud development for native desktop/mobile projects, initially only Pinora. Pinora has stopped Tauri development; `main` may still contain the legacy implementation, so select and verify `next/native` as the active baseline until the Owner changes it. Task branches and PR bases follow the active native branch; do not merge it into main during setup. Read the active branch's AGENTS.md, global.json, lockfiles and CI. At the reviewed snapshot Pinora uses .NET 10 SDK 10.0.405 (rollForward disabled), WPF and Windows 11 x64 24H2 / build 26100+. Use pinned SDK, locked NuGet restore, Linux Windows-targeting cross-build, portable core tests and Python distribution-rule tests; no WPF execution or native installer acceptance in Linux. Windows Server 2025 CI and Windows 11 devices own platform validation. macOS/iOS projects and Swift toolchains are future opt-in; Apple SDK/Xcode builds, signing, notarization and device acceptance require authorized Apple-platform runners/devices. No signing material or production credentials in Cloud. See [native-dev setup](../prompts/codex/cloud-environments/native-dev.md).
 
 ## Shared CLI toolchain (all profiles)
 

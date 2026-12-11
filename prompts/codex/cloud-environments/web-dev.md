@@ -8,11 +8,11 @@ Paste one language block into the Cloud environment setup conversation. Select a
 Configure this Codex Cloud Environment as web-dev following the complete reviewed Manifest policy:
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_ENVIRONMENTS.md
 
-Suggested repositories: PureTools, WebTweaks, today-eat-what, Pinora (frontend and portable Rust core). Work only with repositories I selected; report missing access rather than expanding it.
-Candidate tools: Bun, Git, shared Node.js for cf; Wrangler/browser dependencies only when needed; repository-pinned Rust, rustfmt and clippy if Pinora is selected.
+Suggested repositories: PureTools, WebTweaks, today-eat-what. Work only with repositories I selected; report missing access rather than expanding it.
+Candidate tools: Bun, Git, shared Node.js for cf; Wrangler/browser dependencies only when needed.
 Scope: Web development, UI and responsive layout, build/lint/type checks, unit and browser tests. For today-eat-what, Cloud handles shared source development, typecheck, unit tests and H5 builds/smoke only. All local mini-program-specific builds, watch, smoke, preview and upload are reserved for the Owner's authorized VPS with fixed whitelisted egress; keep existing secret-free GitHub Actions checks unchanged. No WeChat AppID, AppSecret or upload private key is requested or injected in web-dev. Do not run the aggregate bun run check (it includes build:weapp).
 
-If Pinora is explicitly selected, follow the Pinora adaptation in this file: use the repository-pinned Bun and Rust with rustfmt/clippy, locked dependencies, and pinora-core-only Rust checks on Linux. Keep the Pinora Bun runtime separate from cf's supported Node.js. Use its Vite port 1420 and exact PINORA_DEV_HOST only if preview requires it. Do not install Linux GUI packaging dependencies by default, run native capture or real remote OCR/upload, or treat browser/mock tests as Windows/macOS acceptance.
+Pinora is not a web-dev project: native development belongs to native-dev; do not provision Tauri/Rust tooling solely for legacy Pinora.
 
 Shared tools (required): Git, official gh, official cf (npm package cf), and a supported Node.js runtime for cf. Reuse compatible versions; pin verified versions in the Install script. Run cf with Node.js, not Bun; preserve project-local Wrangler and do not migrate projects.
 
@@ -30,11 +30,11 @@ Keep the environment private, restrict network access, use synthetic data, do no
 请将当前 Codex Cloud Environment 初始化为 web-dev，完整遵循已审阅的 Manifest 规范：
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_ENVIRONMENTS.zh-CN.md
 
-建议仓库：PureTools、WebTweaks、today-eat-what、Pinora（前端与公共 Rust core）。仅处理我在界面中实际选中的仓库；权限缺失时报告，不擅自扩权。
-候选工具链：Bun、Git、cf 所需通用 Node.js；按需 Wrangler、浏览器依赖；若关联 Pinora，增加仓库固定 Rust、rustfmt、clippy。
+建议仓库：PureTools、WebTweaks、today-eat-what。仅处理我在界面中实际选中的仓库；权限缺失时报告，不擅自扩权。
+候选工具链：Bun、Git、cf 所需通用 Node.js；按需 Wrangler、浏览器依赖。
 环境职责：Web 功能、响应式 UI、构建、Lint、类型检查、单元及浏览器测试。today-eat-what 在 Cloud 仅做公共源码开发、类型检查、单测、H5 构建及冒烟。小程序专项构建、监听、冒烟、预览及上传均留在 Owner 授权的固定白名单出口 VPS；保留 GitHub Actions 原有无密钥检查。web-dev 不请求或注入微信 AppID、AppSecret 或上传私钥。不执行包含 build:weapp 的聚合 bun run check。
 
-若已明确关联 Pinora，按本文 Pinora 专项适配执行：采用仓库固定的 Bun、Rust（含 rustfmt/clippy）及锁文件，在 Linux 验证前端和 pinora-core；Pinora 的 Bun 运行时与 cf 的受支持 Node.js 隔离。Vite 使用 1420 端口，远程预览确需时按实际主机名设置 PINORA_DEV_HOST。默认不安装 Linux GUI 打包依赖，不执行真实截图、远程 OCR/图床上传，不以浏览器或模拟测试替代 Windows/macOS 验收。
+Pinora 不再归属 web-dev；原生开发进入 native-dev，不为历史 Tauri 版本配置专属 Rust 或 GUI 依赖。
 
 通用必备工具：Git、官方 gh、官方 cf（npm 包 cf）及 cf 支持的 Node.js。复用兼容版本，在 Install Script 固定已验证版本。cf 使用 Node.js 运行而非 Bun，保留项目本地 Wrangler，不迁移项目。
 
@@ -53,7 +53,7 @@ Update the existing web-dev Codex Cloud Environment using the same reviewed Mani
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_ENVIRONMENTS.md
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_ENVIRONMENT_VARIABLES.md
 
-Preserve all selected repositories except SingDeck, which moves to network-dev after Owner confirms its new environment and unfinished work is preserved. Remove only the old association and obsolete project-specific setup when safe; do not delete repository files, branches, task work or shared tooling. If picker edits are unavailable, report the manual step. For today-eat-what, Cloud handles shared source development, typecheck, unit tests and H5 builds/smoke only. All local mini-program-specific builds, watch, smoke, preview and upload are reserved for the Owner's authorized VPS with fixed whitelisted egress; keep existing secret-free GitHub Actions checks unchanged. No WeChat AppID, AppSecret or upload private key is requested or injected in web-dev. Do not run the aggregate bun run check (it includes build:weapp). Remove obsolete WeChat variable requests and values only from this environment; preserve other scopes and VPS credentials. Preserve existing compatible runtime versions, dependency caches, Start Skill, Wrangler and project workflows. If I explicitly add Pinora, integrate it without removing existing repositories. If Pinora is explicitly selected, follow the Pinora adaptation in this file: use the repository-pinned Bun and Rust with rustfmt/clippy, locked dependencies, and pinora-core-only Rust checks on Linux. Keep the Pinora Bun runtime separate from cf's supported Node.js. Use its Vite port 1420 and exact PINORA_DEV_HOST only if preview requires it. Do not install Linux GUI packaging dependencies by default, run native capture or real remote OCR/upload, or treat browser/mock tests as Windows/macOS acceptance. Add missing official gh and cf (npm package cf, supported Node.js runtime); pin verified versions in the idempotent Install script. Configure shared CLI preferences, optional personal GH_TOKEN and CLOUDFLARE_API_TOKEN as HTTP Secret requests, and CLOUDFLARE_ACCOUNT_ID as a personal direct variable. Restrict API hosts to api.github.com and api.cloudflare.com. Request missing values through Personal vault; do not ask for tokens in chat, persist values, add production credentials, or silently switch to raw tokens. Verify CLI versions, approved read-only authentication and representative web checks; report blockers and manual settings without secrets. No repository edits, migration, deployments or write tests. Save for Owner review and Republish; verify a fresh task afterward.
+Preserve all selected repositories except SingDeck, which moves to network-dev after Owner confirms its new environment and unfinished work is preserved. Remove only the old association and obsolete project-specific setup when safe; do not delete repository files, branches, task work or shared tooling. If picker edits are unavailable, report the manual step. For today-eat-what, Cloud handles shared source development, typecheck, unit tests and H5 builds/smoke only. All local mini-program-specific builds, watch, smoke, preview and upload are reserved for the Owner's authorized VPS with fixed whitelisted egress; keep existing secret-free GitHub Actions checks unchanged. No WeChat AppID, AppSecret or upload private key is requested or injected in web-dev. Do not run the aggregate bun run check (it includes build:weapp). Remove obsolete WeChat variable requests and values only from this environment; preserve other scopes and VPS credentials. Preserve existing compatible runtime versions, dependency caches, Start Skill, Wrangler and project workflows. Pinora has retired Tauri development and moves exclusively to native-dev. Use the cleanup checklist below; preserve all remaining projects. Add missing official gh and cf (npm package cf, supported Node.js runtime); pin verified versions in the idempotent Install script. Configure shared CLI preferences, optional personal GH_TOKEN and CLOUDFLARE_API_TOKEN as HTTP Secret requests, and CLOUDFLARE_ACCOUNT_ID as a personal direct variable. Restrict API hosts to api.github.com and api.cloudflare.com. Request missing values through Personal vault; do not ask for tokens in chat, persist values, add production credentials, or silently switch to raw tokens. Verify CLI versions, approved read-only authentication and representative web checks; report blockers and manual settings without secrets. No repository edits, migration, deployments or write tests. Save for Owner review and Republish; verify a fresh task afterward.
 ```
 
 ```text
@@ -61,63 +61,16 @@ Preserve all selected repositories except SingDeck, which moves to network-dev a
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_ENVIRONMENTS.zh-CN.md
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_ENVIRONMENT_VARIABLES.zh-CN.md
 
-保留其他已关联仓库；SingDeck 在 Owner 确认 network-dev 已可用且未完成工作已保留后解除旧关联，安全移除过时专属初始化配置，不删除仓库文件、分支、任务工作及共享工具。无法修改仓库选择器时报告人工步骤。today-eat-what 在 Cloud 仅做公共源码开发、类型检查、单测、H5 构建及冒烟。小程序专项构建、监听、冒烟、预览及上传均留在 Owner 授权的固定白名单出口 VPS；保留 GitHub Actions 原有无密钥检查。web-dev 不请求或注入微信 AppID、AppSecret 或上传私钥。不执行包含 build:weapp 的聚合 bun run check。 仅清理本环境遗留微信变量请求和值，保留其他作用域及 VPS 凭据。保留现有兼容运行时、依赖缓存、Start Skill、Wrangler 和项目流程。若我明确新增 Pinora 仓库，在不移除原仓库的前提下完成接入。若已明确关联 Pinora，按本文 Pinora 专项适配执行：采用仓库固定的 Bun、Rust（含 rustfmt/clippy）及锁文件，在 Linux 验证前端和 pinora-core；Pinora 的 Bun 运行时与 cf 的受支持 Node.js 隔离。Vite 使用 1420 端口，远程预览确需时按实际主机名设置 PINORA_DEV_HOST。默认不安装 Linux GUI 打包依赖，不执行真实截图、远程 OCR/图床上传，不以浏览器或模拟测试替代 Windows/macOS 验收。补齐官方 gh、cf（npm 包 cf，使用受支持的 Node.js 运行），在幂等 Install Script 固定验证版本。配置通用 CLI 偏好；声明可选个人 GH_TOKEN、CLOUDFLARE_API_TOKEN 为 HTTP Secret 请求，CLOUDFLARE_ACCOUNT_ID 为普通个人变量，API 域名限制 api.github.com、api.cloudflare.com。缺失值通过 Personal vault 由 Owner 提供，不在对话索取 Token，不持久化值、不导入生产凭据、不静默切换为原始 Token。验证 CLI 版本、已授权的只读认证及代表性 Web 检查；脱敏报告阻塞及人工配置步骤。不修改业务仓库、不迁移、不部署、不执行写操作测试。保存供 Owner 审阅后 Republish，并在新任务中复验。
+保留其他已关联仓库；SingDeck 在 Owner 确认 network-dev 已可用且未完成工作已保留后解除旧关联，安全移除过时专属初始化配置，不删除仓库文件、分支、任务工作及共享工具。无法修改仓库选择器时报告人工步骤。today-eat-what 在 Cloud 仅做公共源码开发、类型检查、单测、H5 构建及冒烟。小程序专项构建、监听、冒烟、预览及上传均留在 Owner 授权的固定白名单出口 VPS；保留 GitHub Actions 原有无密钥检查。web-dev 不请求或注入微信 AppID、AppSecret 或上传私钥。不执行包含 build:weapp 的聚合 bun run check。 仅清理本环境遗留微信变量请求和值，保留其他作用域及 VPS 凭据。保留现有兼容运行时、依赖缓存、Start Skill、Wrangler 和项目流程。Pinora 已停止 Tauri 开发，仅归属 native-dev；按下方清理清单执行，保留其他项目。补齐官方 gh、cf（npm 包 cf，使用受支持的 Node.js 运行），在幂等 Install Script 固定验证版本。配置通用 CLI 偏好；声明可选个人 GH_TOKEN、CLOUDFLARE_API_TOKEN 为 HTTP Secret 请求，CLOUDFLARE_ACCOUNT_ID 为普通个人变量，API 域名限制 api.github.com、api.cloudflare.com。缺失值通过 Personal vault 由 Owner 提供，不在对话索取 Token，不持久化值、不导入生产凭据、不静默切换为原始 Token。验证 CLI 版本、已授权的只读认证及代表性 Web 检查；脱敏报告阻塞及人工配置步骤。不修改业务仓库、不迁移、不部署、不执行写操作测试。保存供 Owner 审阅后 Republish，并在新任务中复验。
 ```
 
-## Pinora adaptation / Pinora 专项适配
+## Retired Pinora migration / Pinora 迁移清理
 
-Repository / 仓库: [KnowSky404/Pinora](https://github.com/KnowSky404/Pinora). Reviewed snapshot / 本次抽查版本: [5396984](https://github.com/KnowSky404/Pinora/commit/5396984dba78ea2b4c3a0d115a3064b0da36a63e). The repository's current instructions, lockfiles and CI are authoritative; recheck before setup. / 以下为该提交的适配基线，实际初始化以当前已审阅仓库指令、锁文件和 CI 为准。
+Copy the incremental update above and apply this checklist. / 复制上方增量提示词并执行本清单。
 
-Sources / 依据: [README](https://github.com/KnowSky404/Pinora/blob/main/README.md) · [English README](https://github.com/KnowSky404/Pinora/blob/main/README.en.md) · [Development](https://github.com/KnowSky404/Pinora/blob/main/docs/development.md) · [AGENTS](https://github.com/KnowSky404/Pinora/blob/main/AGENTS.md) · [PR verification](https://github.com/KnowSky404/Pinora/blob/main/scripts/verify-pr.sh) · [CI](https://github.com/KnowSky404/Pinora/blob/main/.github/workflows/ci.yml) · [Desktop packages](https://github.com/KnowSky404/Pinora/blob/main/.github/workflows/release.yml).
-
-### Install Script / 安装脚本
-
-- Read .bun-version, package.json, bun.lock, bunfig.toml, rust-toolchain.toml, Cargo.toml and Cargo.lock. At the reviewed snapshot: Bun 1.4.3; Rust 1.93.0 minimal with rustfmt/clippy; React + TypeScript + Vite + Tauri 2. Use the actual pinned versions, not global latest. Preserve other projects' toolchains; use project-scoped executable paths if versions differ. Pinora's bunfig.toml uses run.bun = true; do not replace it or use npm/pnpm/Node for its scripts. Run cf outside the Bun wrapper with its supported Node.js runtime.
-- Install only missing pinned tools, system linker/build essentials needed by pinora-core, and locked frontend dependencies. Rust dependencies come from Cargo.lock; fetch/build the portable core on demand. Do not prebuild all Cargo targets, install cross SDKs or Linux WebKitGTK/GUI packages merely for environment setup. If a required compile cannot run, report it and route to the appropriate platform. Keep task-writable build state separate; inspect free disk first. Recheck versions/lockfiles after repository refresh and reuse safe dependency caches without copying credentials.
-
-- 检查 .bun-version、package.json、bun.lock、bunfig.toml、rust-toolchain.toml、Cargo.toml 与 Cargo.lock。抽查版本为 Bun 1.4.3、Rust 1.93.0（minimal，rustfmt/clippy）、React + TypeScript + Vite + Tauri 2。以实际锁定版本为准；若其他项目需要不同版本，按项目隔离工具路径。保留 Pinora 的 run.bun = true，不改用 npm/pnpm/Node 运行项目脚本；cf 在 Bun 包装之外使用受支持的 Node.js。
-- 仅补齐缺失的固定工具、pinora-core 所需链接器/基础编译工具及锁定前端依赖；Rust 按 Cargo.lock 按需下载/构建公共 crate。默认不预编译整个 workspace、不装交叉 SDK 或 Linux WebKitGTK/GUI 打包依赖。必需编译无法运行时如实记录并转至对应平台。检查磁盘，隔离任务可写产物；仓库刷新后校验版本与锁文件，安全复用缓存，不复制凭据。
-
-### Start Skill and preview / 启动与预览
-
-Use the actual Pinora checkout. Start `bun run dev` on demand (Vite listens on `::`, port 1420, strictPort). If Cloud HTTP Preview is available, forward 1420 privately. For a remote hostname, set `PINORA_DEV_HOST` only on the Pinora command to the actual browser hostname (no scheme/port/path); do not disable Vite host validation or use a wildcard. Check for port conflicts before startup, report and resolve within authorized task scope, verify HTTP readiness and stop only the owned process. Do not change tracked Vite/Tauri configuration to force preview. Browser mode disables native operations; use existing mocks/synthetic IPC where applicable, never pretend it is a live Tauri runtime. No persistent services or real screenshots/credentials.
-
-使用实际 Pinora checkout，按需运行 `bun run dev`（Vite 监听 `::`，1420，strictPort）。如支持 Cloud HTTP Preview，私有转发 1420。远程预览仅为 Pinora 启动命令设置实际浏览器主机名 `PINORA_DEV_HOST`（无协议、端口、路径），不禁用 Vite host 校验或设通配符。启动前检查端口冲突，按授权范围处理，检查 HTTP 就绪并只清理本任务进程。不为预览改动受版本控制的 Vite/Tauri 配置。普通浏览器模式禁用原生操作；按需使用已有 mock/合成 IPC，不假装真实 Tauri 运行。不常驻服务、不使用真实截图及凭据。
-
-### Verification / 验收
-
-Run applicable repository commands from the project root with only necessary variables; keep shared CLI tokens out of build/test subprocesses. / 从项目根目录按风险及适用范围运行现有命令，测试子进程仅保留必要变量，排除通用 CLI Token。
-
-```sh
-bun --version
-rustc --version
-cargo --version
-bun install --frozen-lockfile
-bun run format:check
-bun run lint
-bun run test
-bun run build
-cargo fmt --all -- --check
-cargo clippy -p pinora-core --locked --all-targets -- -D warnings
-cargo test -p pinora-core --locked
-```
-
-`bun run build` includes TypeScript checking; do not repeat typecheck solely for setup. Use Vitest via `bun run test`, not `bun test`. The PR gate is `bash scripts/verify-pr.sh BASE [HEAD]` (replace placeholders with real reviewed refs; HEAD must be clean and descended from BASE; CI checks the merge tree). Do not run with a fabricated base or claim setup is PR acceptance. This script scopes checks and strips ambient credentials; preserve its behavior. No default `cargo test --workspace` or `cargo clippy --workspace`: these may compile the GUI runtime. Record actual executed checks and failures; run scope-appropriate checks in fresh tasks.
-
-`bun run build` 已包含 TypeScript 检查，不为初始化重复运行 typecheck；测试使用 Vitest 的 `bun run test`，不是 `bun test`。PR 门禁为 `bash scripts/verify-pr.sh BASE [HEAD]`（替换为真实审阅 ref，HEAD 必须干净且包含 BASE；CI 验证合并树）。不伪造基线或将初始化冒充 PR 验收。保留脚本按范围验证、隔离环境变量的行为。不默认执行 workspace 全量 Cargo test/clippy，避免意外编译 GUI runtime。报告真实检查、失败及新任务复验。
-
-| Capability / 能力 | Acceptance location / 验收位置 |
-| --- | --- |
-| React UI, TypeScript, Vitest, frontend build | Cloud / 云端 |
-| Portable Rust geometry, configuration and image logic | Cloud, pinora-core / 云端公共 crate |
-| Browser layout, mock IPC, synthetic image fixtures | Cloud if preview/browser available; simulated only / 云端按能力模拟验证 |
-| Native capture, OCR, pinning, tray, shortcuts, mixed DPI, clipboard, permissions, credential store, startup latency and upgrade | Windows/macOS real devices / 对应真机 |
-| Windows x64 NSIS, macOS ARM64 and Intel DMG, signing and release | Authorized native GitHub Actions workflow; no dispatch/release/signing in setup / 授权原生 CI，初始化不触发打包发布或签名 |
-
-Native compilation, cross-compilation, package validation and real device acceptance are distinct evidence. Keep all required Pinora gates; missing native checks are blockers when required by the change. No remote OCR/model test or MicroBin upload during initialization; no added API secrets, signing material, user data or actual screenshots. Use synthetic fixtures. Report separately per project: versions, command results, disk usage, preview readiness, unverified platform capabilities and manual next steps. Owner reviews and republishes; confirm in a fresh task.
-
-原生编译、交叉编译、安装包校验和真机验收是不同证据，保留 Pinora 全部门禁；改动需要的原生检查缺失时仍为阻塞。初始化不执行远程 OCR/模型测试或 MicroBin 上传，不添加 API 秘密、签名材料、用户数据及真实截图，使用合成数据。逐项目报告实际版本、命令结果、磁盘、预览就绪、未覆盖平台能力与人工步骤；Owner 审阅后 Republish，再在新任务验证。
-
+- Before removal, inventory selected repositories, tool consumers, Install Script, Start Skill, variables, network rules and disposable caches; preserve unfinished work via reviewed Git branches/PRs. Confirm native-dev is published and fresh-task verified before removing the old association. The Owner has retired Tauri; do not retain a parallel legacy development profile. If UI edits are unavailable, list exact manual steps. / 清理前盘点关联仓库、工具使用方、Install Script、Start Skill、变量、网络规则及可丢弃缓存；通过 Git 分支/PR 保留未完成工作。确认 native-dev 已发布并在新任务验收后解除旧关联。Tauri 已停研，不保留并行旧环境。无法编辑 UI 时列出人工步骤。
+- Remove Pinora-only Bun/Rust setup steps, Cargo/rustfmt/clippy, Tauri/Vite preview (1420), GUI build libraries, PINORA_DEV_HOST and Pinora-only CARGO_TARGET_DIR/temp overrides, network exceptions and build caches only where proven unused by remaining repositories. Remove only identified disposable artifacts; never remove shared packages, toolchains, credential entries for other scopes or checkout history. Do not use broad destructive cleanup. / 移除 Pinora 专属 Bun/Rust 初始化、Cargo/rustfmt/clippy、Tauri/Vite 预览（1420）、GUI 构建库、PINORA_DEV_HOST 及独占 CARGO_TARGET_DIR/临时目录覆盖、网络例外和构建缓存，前提是确认其余仓库不依赖。仅清理已识别的可丢弃产物，不删除共享包、工具链、其他作用域凭据或仓库历史，不使用大范围破坏性清理。
+- Preserve Git, gh, cf, Node.js, Bun, applicable Wrangler/browser setup and H5-only boundary. Validate each remaining repository using its locked dependencies and representative checks; report before/after resource observations, removed/retained items, failures and manual actions. Save for Owner review and Republish; verify new task. No repository, release/tag or production changes. / 保留 Git、gh、cf、Node.js、Bun、适用 Wrangler/浏览器配置及 H5 边界。按锁文件和代表性检查逐一验证剩余项目；报告前后资源、清理/保留项、失败与人工步骤，待 Owner 审阅 Republish 后新任务复验。不修改业务仓库、Release/Tag 或生产环境。
 
 ## today-eat-what H5-only / 小程序边界
 

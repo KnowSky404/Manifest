@@ -12,7 +12,7 @@ Before removing SingDeck or Pinora from web-dev, confirm its destination environ
 
 Apply the following safeguards.
 
-- Before removal, inventory selected repositories, tool consumers, Install Script, Start Skill, variables, network rules and disposable caches; preserve unfinished work via reviewed Git branches/PRs. Confirm native-dev is published and fresh-task verified before removing the old association. The Owner has retired Tauri; do not retain a parallel legacy development profile. If UI edits are unavailable, list exact manual steps.
+- Before removal, inventory selected repositories, tool consumers, Install Script, Start Skill, variables, network rules and disposable caches; preserve unfinished work via reviewed Git branches/PRs. Confirm native-dev-windows is published and fresh-task verified before removing the old association. The Owner has retired Tauri; do not retain a parallel legacy development profile. If UI edits are unavailable, list exact manual steps.
 - Remove Pinora-only Bun/Rust setup steps, Cargo/rustfmt/clippy, Tauri/Vite preview (1420), GUI build libraries, PINORA_DEV_HOST and Pinora-only CARGO_TARGET_DIR/temp overrides, network exceptions and build caches only where proven unused by remaining repositories. Remove only identified disposable artifacts; never remove shared packages, toolchains, credential entries for other scopes or checkout history. Do not use broad destructive cleanup.
 - Preserve Git, gh, cf, Node.js, Bun, applicable Wrangler/browser setup and H5-only boundary. Validate each remaining repository using its locked dependencies and representative checks; report before/after resource observations, removed/retained items, failures and manual actions. Save for Owner review and Republish; verify new task. No repository, release/tag or production changes.
 
@@ -116,9 +116,9 @@ These are toolchain checks, not proof that Wayvex builds. Once a real Cargo proj
 
 Follow the baseline and variable guide; use temporary homes for dotfile tests and no actual host synchronization or deployment.
 
-## native-dev
+## native-dev-windows
 
-Pinora uses next/native until the Owner changes its active baseline. If the default checkout is legacy main, select or fetch the authorized native branch into a clean isolated checkout; do not change the remote default or overwrite task work. Report inaccessible branches as blockers. Task PRs target the active native baseline. Do not provision Rust, Tauri, Bun, Xcode or GUI/installer tooling solely for retired Pinora; install Python 3.11+ and PowerShell Core only where the reviewed contracts require them. Never install Windows Desktop Runtime or claim Linux runs WPF. Use separate checkouts and writable build/cache state, locked NuGet restore, and branch/SHA and dependency freshness checks in Start Skill; no persistent service or GUI preview by default. Windows Server 2025 CI and supported Windows devices own WPF runtime, capture, clipboard, tray, DPI/multi-monitor, performance and installer acceptance. Verify fresh tasks for both selected active branches before removing the retired association from web-dev.
+Pinora uses next/native until the Owner changes its active baseline. If the default checkout is legacy main, select or fetch the authorized native branch into a clean isolated checkout; do not change the remote default or overwrite task work. Report inaccessible branches as blockers. Task PRs target the active native baseline. Do not provision Rust, Tauri, Bun, Xcode or GUI/installer tooling solely for retired Pinora; install Python 3.11+ and PowerShell Core only where the reviewed contracts require them. Never install Windows Desktop Runtime or claim Linux runs WPF. Use separate checkouts and writable build/cache state, locked NuGet restore, and branch/SHA and dependency freshness checks in Start Skill; no persistent service or GUI preview by default. Windows Server 2025 CI and supported Windows devices own WPF runtime, capture, clipboard, tray, DPI/multi-monitor, performance and installer acceptance. Verify a fresh Pinora task on the active native branch before removing the retired association from web-dev.
 
 ### Pinora Linux verification
 
@@ -134,41 +134,13 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
 
 References: [global.json](https://github.com/KnowSky404/Pinora/blob/next/native/global.json) · [Development](https://github.com/KnowSky404/Pinora/blob/next/native/docs/development.md) · [AGENTS](https://github.com/KnowSky404/Pinora/blob/next/native/AGENTS.md) · [CI](https://github.com/KnowSky404/Pinora/blob/next/native/.github/workflows/ci.yml) · [Roadmap](https://github.com/KnowSky404/Pinora/blob/next/native/docs/roadmap.md). These are branch references for discovery; record the actual reviewed commit.
 
-### FlareMail-Apple adaptation
+### Migration from the former shared native profile
 
-Reviewed sources: [bootstrap commit](https://github.com/KnowSky404/FlareMail-Apple/commit/25018f120c5a998a896f3f2bc98defbc93b5ac518c270538d068e5cb8bfbf831) · [README](https://github.com/KnowSky404/FlareMail-Apple/blob/main/README.md) · [Development](https://github.com/KnowSky404/FlareMail-Apple/blob/main/docs/DEVELOPMENT.md) · [AGENTS](https://github.com/KnowSky404/FlareMail-Apple/blob/main/AGENTS.md). Recheck actual revision before setup.
-
-For FlareMail-Apple, inspect origin/main, AGENTS.md, docs/DEVELOPMENT.md and actual source/test manifests. Current reviewed snapshot is documentation-only: Swift 6 language mode/SwiftUI, iOS first; iOS 18.0 and bundle identifier are proposals, not finalized build settings. Install or reuse a compatible official Linux Swift 6 toolchain and follow the installation and smoke-check requirements below. Do not create an Xcode project, Package.swift, test target or CI during setup. When a Linux-compatible Swift package exists, run its documented SwiftPM build/tests with isolated scratch/cache state; never pretend SwiftUI, WebKit, Keychain or Apple SDK code compiles in Linux. No Xcode, Apple SDK or simulator install in Linux. macOS runner/local Mac owns unsigned simulator builds and tests once targets exist; real-device, signing and release gates are separate. Use synthetic mail and mocked API only; no real mailbox, service endpoint, sending, credentials or attachments. Keep FlareMail server/Web in flaremail-dev; do not auto-associate the server repo.
-
-#### Swift installation and replay
-
-- Inspect /etc/os-release, uname -m, available disk space (including the installation and temporary filesystems), current user, existing Swift binaries and supported distributions before selecting a toolchain. Swift 6 language mode does not pin a particular compiler minor release. Prefer a compatible existing official stable toolchain; otherwise choose an exact supported stable Swift 6.x release from the [official Linux installation instructions](https://www.swift.org/install/linux/). Follow the actual repository pin if one appears. Record release, distro, architecture, artifact URL, integrity verification and dependency packages; do not use floating latest, snapshots, an unrelated distro tarball or an unreviewed installer. Official distro-specific tarballs or Swiftly are acceptable; if using Swiftly, pin its version and the Swift version, select the intended toolchain explicitly, and use its documented noninteractive installation options.
-- Use the selected release's official distro-specific dependency instructions (including compiler/linker and runtime libraries). Check permissions before package installation; do not bypass restrictions. Check required download and redirect hosts using the environment's configured proxy before fetching large artifacts. The [Cloud package-manager preset](https://learn.chatgpt.com/docs/environments/cloud-environments#connect-to-services) does not list download.swift.org or api.nuget.org; request only missing, justified exact hosts (including redirect or integrity-metadata hosts where actually required). Never assume that a GitHub repository association allows every GitHub API/raw-content host. If Manifest policy cannot be resolved through authorized access, ask the Owner for the pinned documents. Do not enable full internet or bypass proxy/TLS checks.
-- Persist the verified toolchain in an environment-owned location captured by Publish, not a disposable checkout or temporary directory. Keep the installation idempotent; reuse only a matching, healthy installation. Use explicit absolute binary paths or an environment-owned activation script sourced in the Install Script, Start Skill and task verification commands. Do not depend on interactive shell startup, a one-time export, or globally replace HOME/PATH. Resolve Swift and its companion tools from the same installation. Keep one compatible toolchain unless repository requirements prove a second is necessary. Remove only verified disposable archives and temporary files.
-- Perform an actual compiler/runtime and SwiftPM smoke check in setup, after install replay and in a fresh task after Publish/Republish. On a docs-only checkout, use a temporary package outside every repository, without remote dependencies. In an explicitly activated Bash shell, run the following example (adapt only to the reviewed toolchain contract):
-
-```bash
-(
-  set -euo pipefail
-  command -v swift
-  command -v swiftc
-  swift --version
-  swiftc --version
-  swift package --version
-  smoke="$(mktemp -d)"
-  trap 'rm -rf -- "$smoke"' EXIT
-  printf '%s\n' 'import Foundation' 'print("native-dev Swift smoke")' > "$smoke/main.swift"
-  swiftc -swift-version 6 "$smoke/main.swift" -o "$smoke/smoke"
-  "$smoke/smoke"
-  mkdir "$smoke/package"
-  cd "$smoke/package"
-  swift package init --type executable --name NativeDevSmoke
-  swift build --scratch-path "$smoke/build"
-  swift run --scratch-path "$smoke/build" --skip-build NativeDevSmoke
-)
-```
-
-- Report commands, exit status, compiler version/path and failure stage (network, integrity, OS/runtime libraries, permissions, disk, activation, compile/link/run or SwiftPM). Record FlareMail-Apple's actual checkout SHA, manifest discovery and repository check separately. A docs-only checkout with successful toolchain smoke and fresh-task verification is ready for Linux source work; project tests are not applicable yet and Apple SDK acceptance remains pending. If installation or smoke fails, report FlareMail-Apple as blocked, continue independent Pinora checks when safe, and do not call native-dev fully ready. Do not create dummy source, manifests or CI inside the business repository to make setup pass. No project build/test evidence until a compatible package exists or the Xcode project is validated on an authorized Mac.
+- Rename the existing environment from `native-dev` to `native-dev-windows` where supported. If the UI cannot rename or the prior unpublished snapshot cannot be recovered, create a clean replacement with Owner approval. Do not delete the old environment or task state until work is preserved and the replacement is published and fresh-task verified.
+- Keep only Pinora in the repository picker and verify `next/native` as its active development baseline. The Owner authorizes removing the FlareMail-Apple association from this environment, not deleting its repository, branches, worktrees, local edits or task history. Preserve unfinished work before detaching; if picker edits or rename require Owner interaction, report exact manual steps.
+- Inventory Install Script, Start Skill, installed tools, PATH activation, network rules, secret requests and disposable caches. Remove Apple-only Swift/Swiftly/SwiftPM provisioning, smoke checks, activation and environment-owned paths, and Swift-only download exceptions and credential requests after confirming no remaining consumers. Remove only identified unused environment-owned toolchains/caches; do not uninstall shared base-image components or delete shared credentials, source code, arbitrary home directories or unrelated tools. No Apple runtime or build requirements remain in this profile. Do not migrate FlareMail-Apple to another Cloud profile automatically.
+- Reconcile Pinora's exact SDK from its active global.json, install from approved official sources, and verify SDK activation in both setup and a fresh task. Check OS/architecture, disk and permissions, actual .NET SDK download hosts and NuGet package endpoints (including api.nuget.org as needed); request only missing justified hosts. No full internet or proxy/TLS bypass. Preserve shared Git/gh/cf/Node.js and needed Python/PowerShell. Run locked restore, cross-build, portable tests and distribution checks above; no persistent service by default.
+- Replay installation, review sanitized settings and save for Owner Publish/Republish, then verify a new Pinora task against the active branch. Record removed/retained items, actual versions and commands, resource observations, blockers and manual UI actions. The publication failure reported for the former shared profile is not a diagnosed Swift defect. Apple Cloud support is deferred until separately authorized; its prior setup guidance is retained in Git history, not active policy.
 
 ## distribution-dev
 

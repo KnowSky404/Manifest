@@ -10,7 +10,7 @@ Select the actual repositories in the Cloud environment picker. Use the initiali
 | `flaremail-dev` | [Initialization](flaremail-dev.md#initialization) | [Incremental update](flaremail-dev.md#incremental-update) |
 | `network-dev` | [Initialization](network-dev.md#initialization) | [Incremental update](network-dev.md#incremental-update) |
 | `general-dev` | [Initialization](general-dev.md#initialization) | [Incremental update](general-dev.md#incremental-update) |
-| `native-dev` | [Initialization](native-dev.md#initialization) | [Incremental update](native-dev.md#incremental-update) |
+| `native-dev-windows` | [Initialization](native-dev-windows.md#initialization) | [Incremental update](native-dev-windows.md#incremental-update) |
 | `distribution-dev` | [Initialization](distribution-dev.md#initialization) | [Incremental update](distribution-dev.md#incremental-update) |
 
 ## Single source of truth

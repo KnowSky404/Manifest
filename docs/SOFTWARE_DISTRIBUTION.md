@@ -8,7 +8,7 @@ Status: recommended shared standard · Version: 1.1
 
 Application repositories own source, version tags, release artifacts and platform builds. Native CI/device acceptance owns platform execution, signing/notarization, install, upgrade, uninstall and migration evidence. distribution-dev owns package recipes, public release verification, update detection and reviewed distribution PRs. Follow the [engineering workflow](AI_NATIVE_DEVELOPMENT_WORKFLOW.md) and the repository's stronger rules. Setup is not authorization to change packages, dispatch workflows or release.
 
-Initial channels: [scoop-bucket](https://github.com/KnowSky404/scoop-bucket) for Windows; [homebrew-tap](https://github.com/KnowSky404/homebrew-tap) for macOS. Pinora source development belongs to native-dev; retired Tauri releases remain historical and are not republished. Additional channels (WinGet, npm, Cargo) are future explicit extensions, not default dependencies.
+Initial channels: [scoop-bucket](https://github.com/KnowSky404/scoop-bucket) for Windows; [homebrew-tap](https://github.com/KnowSky404/homebrew-tap) for macOS. Pinora source development belongs to native-dev-windows; retired Tauri releases remain historical and are not republished. Additional channels (WinGet, npm, Cargo) are future explicit extensions, not default dependencies.
 
 ## Release input and integrity
 

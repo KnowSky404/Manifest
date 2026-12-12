@@ -138,14 +138,37 @@ References: [global.json](https://github.com/KnowSky404/Pinora/blob/next/native/
 
 Reviewed sources: [bootstrap commit](https://github.com/KnowSky404/FlareMail-Apple/commit/25018f120c5a998a896f3f2bc98defbc93b5ac518c270538d068e5cb8bfbf831) · [README](https://github.com/KnowSky404/FlareMail-Apple/blob/main/README.md) · [Development](https://github.com/KnowSky404/FlareMail-Apple/blob/main/docs/DEVELOPMENT.md) · [AGENTS](https://github.com/KnowSky404/FlareMail-Apple/blob/main/AGENTS.md). Recheck actual revision before setup.
 
-For FlareMail-Apple, inspect origin/main, AGENTS.md, docs/DEVELOPMENT.md and actual source/test manifests. Current reviewed snapshot is documentation-only: Swift 6 language mode/SwiftUI, iOS first; iOS 18.0 and bundle identifier are proposals, not finalized build settings. Install or reuse a compatible official Linux Swift 6 toolchain, pin the verified exact version and check swift --version (and swift package --version). Detect actual OS/architecture and distribution support before installation; report unsupported SDK/resource/download conditions rather than bypass restrictions. Do not create an Xcode project, Package.swift, test target or CI during setup. When a Linux-compatible Swift package exists, run its documented SwiftPM build/tests with isolated scratch/cache state; never pretend SwiftUI, WebKit, Keychain or Apple SDK code compiles in Linux. No Xcode, Apple SDK or simulator install in Linux. macOS runner/local Mac owns unsigned simulator builds and tests once targets exist; real-device, signing and release gates are separate. Use synthetic mail and mocked API only; no real mailbox, service endpoint, sending, credentials or attachments. Keep FlareMail server/Web in flaremail-dev; do not auto-associate the server repo.
+For FlareMail-Apple, inspect origin/main, AGENTS.md, docs/DEVELOPMENT.md and actual source/test manifests. Current reviewed snapshot is documentation-only: Swift 6 language mode/SwiftUI, iOS first; iOS 18.0 and bundle identifier are proposals, not finalized build settings. Install or reuse a compatible official Linux Swift 6 toolchain and follow the installation and smoke-check requirements below. Do not create an Xcode project, Package.swift, test target or CI during setup. When a Linux-compatible Swift package exists, run its documented SwiftPM build/tests with isolated scratch/cache state; never pretend SwiftUI, WebKit, Keychain or Apple SDK code compiles in Linux. No Xcode, Apple SDK or simulator install in Linux. macOS runner/local Mac owns unsigned simulator builds and tests once targets exist; real-device, signing and release gates are separate. Use synthetic mail and mocked API only; no real mailbox, service endpoint, sending, credentials or attachments. Keep FlareMail server/Web in flaremail-dev; do not auto-associate the server repo.
 
-```sh
-swift --version
-swift package --version
+#### Swift installation and replay
+
+- Inspect /etc/os-release, uname -m, available disk space (including the installation and temporary filesystems), current user, existing Swift binaries and supported distributions before selecting a toolchain. Swift 6 language mode does not pin a particular compiler minor release. Prefer a compatible existing official stable toolchain; otherwise choose an exact supported stable Swift 6.x release from the [official Linux installation instructions](https://www.swift.org/install/linux/). Follow the actual repository pin if one appears. Record release, distro, architecture, artifact URL, integrity verification and dependency packages; do not use floating latest, snapshots, an unrelated distro tarball or an unreviewed installer. Official distro-specific tarballs or Swiftly are acceptable; if using Swiftly, pin its version and the Swift version, select the intended toolchain explicitly, and use its documented noninteractive installation options.
+- Use the selected release's official distro-specific dependency instructions (including compiler/linker and runtime libraries). Check permissions before package installation; do not bypass restrictions. Check required download and redirect hosts using the environment's configured proxy before fetching large artifacts. The [Cloud package-manager preset](https://learn.chatgpt.com/docs/environments/cloud-environments#connect-to-services) does not list download.swift.org or api.nuget.org; request only missing, justified exact hosts (including redirect or integrity-metadata hosts where actually required). Never assume that a GitHub repository association allows every GitHub API/raw-content host. If Manifest policy cannot be resolved through authorized access, ask the Owner for the pinned documents. Do not enable full internet or bypass proxy/TLS checks.
+- Persist the verified toolchain in an environment-owned location captured by Publish, not a disposable checkout or temporary directory. Keep the installation idempotent; reuse only a matching, healthy installation. Use explicit absolute binary paths or an environment-owned activation script sourced in the Install Script, Start Skill and task verification commands. Do not depend on interactive shell startup, a one-time export, or globally replace HOME/PATH. Resolve Swift and its companion tools from the same installation. Keep one compatible toolchain unless repository requirements prove a second is necessary. Remove only verified disposable archives and temporary files.
+- Perform an actual compiler/runtime and SwiftPM smoke check in setup, after install replay and in a fresh task after Publish/Republish. On a docs-only checkout, use a temporary package outside every repository, without remote dependencies. In an explicitly activated Bash shell, run the following example (adapt only to the reviewed toolchain contract):
+
+```bash
+(
+  set -euo pipefail
+  command -v swift
+  command -v swiftc
+  swift --version
+  swiftc --version
+  swift package --version
+  smoke="$(mktemp -d)"
+  trap 'rm -rf -- "$smoke"' EXIT
+  printf '%s\n' 'import Foundation' 'print("native-dev Swift smoke")' > "$smoke/main.swift"
+  swiftc -swift-version 6 "$smoke/main.swift" -o "$smoke/smoke"
+  "$smoke/smoke"
+  mkdir "$smoke/package"
+  cd "$smoke/package"
+  swift package init --type executable --name NativeDevSmoke
+  swift build --scratch-path "$smoke/build"
+  swift run --scratch-path "$smoke/build" --skip-build NativeDevSmoke
+)
 ```
 
-Toolchain verification only at bootstrap; no project build/test evidence until a compatible package or Xcode project exists.
+- Report commands, exit status, compiler version/path and failure stage (network, integrity, OS/runtime libraries, permissions, disk, activation, compile/link/run or SwiftPM). Record FlareMail-Apple's actual checkout SHA, manifest discovery and repository check separately. A docs-only checkout with successful toolchain smoke and fresh-task verification is ready for Linux source work; project tests are not applicable yet and Apple SDK acceptance remains pending. If installation or smoke fails, report FlareMail-Apple as blocked, continue independent Pinora checks when safe, and do not call native-dev fully ready. Do not create dummy source, manifests or CI inside the business repository to make setup pass. No project build/test evidence until a compatible package exists or the Xcode project is validated on an authorized Mac.
 
 ## distribution-dev
 

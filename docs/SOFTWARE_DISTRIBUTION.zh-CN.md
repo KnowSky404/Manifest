@@ -8,7 +8,7 @@
 
 应用仓库负责源码、版本标签、Release 产物及原生平台构建；原生 CI/设备负责平台执行、签名/公证、安装、升级、卸载及迁移验收；distribution-dev 负责包清单、公开 Release 校验、版本检测及经审阅的分发 PR。遵守[研发工作流](AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md)与仓库更严格门禁。初始化不授权改包、触发工作流或发布。
 
-首批渠道：[scoop-bucket](https://github.com/KnowSky404/scoop-bucket)（Windows）、[homebrew-tap](https://github.com/KnowSky404/homebrew-tap)（macOS）。Pinora 源码开发归属 native-dev，停研 Tauri 版本保留历史发布而不重新发布；WinGet、npm、Cargo 等后续按明确需求扩展，不默认安装对应工具。
+首批渠道：[scoop-bucket](https://github.com/KnowSky404/scoop-bucket)（Windows）、[homebrew-tap](https://github.com/KnowSky404/homebrew-tap)（macOS）。Pinora 源码开发归属 native-dev-windows，停研 Tauri 版本保留历史发布而不重新发布；WinGet、npm、Cargo 等后续按明确需求扩展，不默认安装对应工具。
 
 ## Release 输入与完整性
 

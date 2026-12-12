@@ -82,7 +82,7 @@ gh 统一用 GH_TOKEN（优先于 GITHUB_TOKEN），保留平台已有 Git 认�
 
 抽查配置暂未发现 PureTools、WebTweaks 必须额外填写的 Cloud UI 变量；仍需核实源码读取逻辑。接口测试使用本地合成数据。today-eat-what 的 H5 不需要微信凭据；上传私钥须本地读取参与密码学运算，不适用 HTTP Secret 替换。实际密钥与白名单留在授权固定出口 VPS，不为 Cloud 关闭白名单。移除 web-dev 中遗留微信变量请求及环境自有值；若 Personal vault 条目同时供其他环境使用，仅移除此环境的访问范围，保留其他授权用途。需要 UI 操作时由 Owner 处理，不删除 VPS 文件、不吊销密钥、不输出值。参照[小程序发布清单](https://github.com/KnowSky404/today-eat-what/blob/main/docs/weapp-release-checklist.md)。
 
-Pinora 已迁移至 native-dev。清理 web-dev 中遗留 PINORA_DEV_HOST 及其他 Pinora 专属变量请求和值。仅在确认 CARGO_TARGET_DIR 或临时目录覆盖为旧 Pinora 独占时移除，保留共享作用域与其他项目配置；不吊销或输出凭据。
+Pinora 已迁移至 native-dev-windows。清理 web-dev 中遗留 PINORA_DEV_HOST 及其他 Pinora 专属变量请求和值。仅在确认 CARGO_TARGET_DIR 或临时目录覆盖为旧 Pinora 独占时移除，保留共享作用域与其他项目配置；不吊销或输出凭据。
 
 ### flaremail-dev
 
@@ -138,9 +138,9 @@ Wayvex 不新增必填环境变量或个人凭据。RUSTUP_TOOLCHAIN、CARGO_HOM
 
 按需使用通用变量，无额外必填的项目专属 Cloud UI 变量。验证 Dotfiles 时按测试设置临时 HOME/XDG 路径，不全局覆盖 Cloud 管理的 HOME 或改变真实主机配置。无额外专属 HTTP Secrets。
 
-### native-dev
+### native-dev-windows
 
-Pinora、FlareMail-Apple 均不新增必填 Cloud UI 变量或凭据。沿用通用可选 gh/cf 个人配置，不扩大权限。读取原生分支 global.json 与锁文件；固定 SDK 如需 DOTNET_ROOT/PATH 则仅在任务作用域设置，NUGET_PACKAGES 仅按需用于隔离依赖缓存，临时目录覆盖仅限任务。DOTNET_CLI_TELEMETRY_OPTOUT=1 与 DOTNET_NOLOGO=1 为可选非敏感偏好。不全局改写 HOME、PATH 或包源。构建及测试子进程排除 CLI 凭据，使用合成数据，不调用真实 OCR/上传服务。Apple 签名证书/私钥、App Store Connect API Key、公证凭据及 Windows 签名材料保留在授权平台发布系统，不导入 Cloud。Linux 不宣称具备 Xcode/Apple SDK 能力。按实际需求审阅并仅允许必要官方 SDK/NuGet/Swift 及授权包下载域名。Swift 工具链路径及 SwiftPM 临时/缓存目录仅作用于项目或任务，不覆盖共享 PATH/HOME。FlareMail-Apple 初始化仅用合成邮件和 mock 端点，不配置真实实例 URL、登录/会话 Token、Cloudflare Access 凭据、Resend/APNs/邮件提供商密钥、真实邮件及附件，不从通用 CLI Token 派生应用凭据。Keychain、Apple 签名及生产集成留在授权平台。
+Pinora 不新增必填 Cloud UI 变量或凭据。沿用通用可选 gh/cf 个人配置，不扩大权限。读取原生分支 global.json 与锁文件；固定 SDK 如需 DOTNET_ROOT/PATH 则仅在任务作用域设置，NUGET_PACKAGES 仅按需用于隔离依赖缓存，临时目录覆盖仅限任务。DOTNET_CLI_TELEMETRY_OPTOUT=1 与 DOTNET_NOLOGO=1 为可选非敏感偏好。不全局改写 HOME、PATH 或包源。构建及测试子进程排除 CLI 凭据，使用合成数据，不调用真实 OCR/上传服务。Windows 或 Apple 签名材料保留在授权平台发布系统，不导入 Cloud。按实际需求审阅并仅允许必要官方 .NET SDK/NuGet 及授权包下载域名。确认不再使用后移除本环境 Apple 专属变量及密钥请求，保留共享个人凭据库条目及其他环境授权。不配置 Swift 专属路径、凭据或 Apple 集成配置。
 
 ### distribution-dev
 

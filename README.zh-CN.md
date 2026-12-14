@@ -15,6 +15,7 @@ Manifest 是用于集中管理个人开发环境及工程规范资产的仓库�
 | [配置资产](dotfiles/README.md) | 可移植的开发环境配置与安装指南 |
 | [工程规范](docs/README.md) | 版本化的工程政策与约定 |
 | [提示词库](prompts/README.md) | 可复用的 AI 任务提示词，包括 Codex 工作流接入 |
+| [项目模板](templates/README.md) | 可复用工程配置与协作模板 |
 | [Wiki](https://github.com/KnowSky404/Manifest/wiki) | 补充知识库与导航 |
 
 ## 快速开始
@@ -51,6 +52,7 @@ Manifest 定义目标配置，Git 记录版本历史，Hermes 等外部部署代
 ├── docs/
 ├── dotfiles/
 ├── prompts/
+├── templates/
 ├── LICENSE
 ├── README.md
 └── README.zh-CN.md

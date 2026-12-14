@@ -6,6 +6,7 @@ Reusable English-only prompts for authorized AI-assisted tasks. Each prompt has 
 
 | Prompt | Purpose |
 | --- | --- |
+| [Project initialization](codex/project-initialization.md) | Initialize a new or early-stage repository against the shared baseline |
 | [Workflow adoption and reconciliation](codex/workflow-refactoring.md) | Adopt or reconcile the shared engineering standard in a repository |
 | [Cloud environment setup and reconciliation](codex/cloud-environments/README.md) | Stable initialization and update entry points for all six profiles |
 

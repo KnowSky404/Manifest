@@ -2,7 +2,7 @@
 
 [English](SOFTWARE_DISTRIBUTION.md) | 简体中文
 
-状态：推荐公共规范 · 版本：1.1
+状态：推荐公共规范 · 版本：1.2
 
 ## 职责划分
 
@@ -33,4 +33,4 @@
 
 规划时抽查：稳定版 v0.6.3（2026-12-01 发布）包含 Windows x64 NSIS EXE、macOS ARM64 DMG、SHA256SUMS；v0.6.4-pre.4 为仅 Windows 的预览版。实施时重新查询实际稳定版，这些是历史观察而非固定版本。抽查稳定版无 Intel 资产。历史 Tauri 发布工作流说明安装包未签名，公开接入前核实实际签名/公证状态。若 NSIS 生命周期不适合 Scoop，将支持的便携 ZIP 作为独立上游改进评估。目标路径 bucket/pinora.json、Casks/pinora.rb 为规划，并非已有文件或安装通过证据。环境初始化不修改 Pinora、其发布工作流及两个分发仓库。
 
-原生迁移：在 Owner 明确切换前以 `next/native` 为当前开发基线。Windows 原生发布独立于 macOS 产物验收，遵循原生分支分发契约；相应原生稳定版与平台验收获批准前，不覆盖历史 Release 资产、不更新 Scoop/Homebrew。macOS 原生分发为后续阶段。
+原生迁移：`main` 已成为当前 Windows 原生开发基线。Windows 原生发布独立于 macOS 产物验收，遵循经审阅的 main 版本分发契约；相应原生稳定版与平台验收获批准前，不覆盖历史 Release 资产、不更新 Scoop/Homebrew。macOS 原生分发为后续阶段。

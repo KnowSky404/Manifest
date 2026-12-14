@@ -2,7 +2,7 @@
 
 [English](CODEX_CLOUD_ENVIRONMENTS.md) | 简体中文
 
-状态：推荐公共基线 · 版本：1.10
+状态：推荐公共基线 · 版本：1.11
 
 本文定义可复用开发环境，不是常驻服务器，也不是 Codex 原生配置文件。Owner 在 ChatGPT 中创建并发布环境；本仓库维护目标规范和可复制提示词。任务分支、风险分级、测试、审查与发布门禁沿用 [AI 原生研发工作流](AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md)。初始化环境不等于授权修改仓库、合并或部署。
 
@@ -14,7 +14,7 @@
 | `flaremail-dev` | 仅 FlareMail | Bun、兼容的 Node.js、项目本地 Wrangler/Miniflare、按需 SQLite 工具及浏览器测试。 |
 | `network-dev` | SingDeck、sing-box-vps、ProxyKit、ProxyKit-Console、ProxyKit-Gateway、SubMan、FlareTuner、reality-target-checker、Wayvex（核实实际仓库名称与归属） | 按需 Go、Python、Bun、Wayvex 项目固定 Rust/Cargo/rustfmt/clippy、ShellCheck、shfmt、Bats、jq、yq、固定 sing-box；SingDeck 按需增加项目本地前端/Buf 及浏览器工具。 |
 | `general-dev` | Manifest 及明确选中的文档、工具仓库 | Git、Bash、jq；按需 Python、Bun、gh、Pandoc、yq、ShellCheck。 |
-| `native-dev-windows` | 仅 Pinora（`next/native`） | 仓库固定 .NET SDK、NuGet、Python；按需 PowerShell Core。 |
+| `native-dev-windows` | 仅 Pinora（`main`） | 仓库固定 .NET SDK、NuGet、Python；按需 PowerShell Core。 |
 | `distribution-dev` | homebrew-tap、scoop-bucket | 通用 Git/gh/cf/Node.js；按需 Bash、jq、Python/Bun、PowerShell Core、Ruby、归档及 SHA-256 工具。 |
 
 以上为规划而非实际依赖审计。创建时在仓库选择器核实名称、归属和权限，仅关联明确选中的仓库，不自动扩权。相同技术栈可复用环境，不同凭据或信任边界应隔离。采用六套环境；按实际开发技术栈而非历史默认分支划分环境，已停研技术路线不再占用共享环境专属依赖；现行策略下微信小程序发布不进入 Cloud。
@@ -47,7 +47,7 @@ Markdown 与链接检查、脚本、Skills、工作流、临时 HOME 下的 Dotf
 
 ### native-dev-windows
 
-面向 Windows 原生应用的 Linux Cloud 开发环境，目前仅 Pinora。Pinora 已停止 Tauri 开发，main 可能仍为历史实现；在 Owner 明确切换前，选择并验证 `next/native` 为当前开发基线。任务分支与 PR 目标基于原生开发分支；初始化不得合并至 main。读取原生分支 AGENTS.md、global.json、锁文件与 CI。抽查固定 .NET 10 SDK 10.0.405（禁止 rollForward）、WPF、Windows 11 x64 24H2 / Build 26100 起。使用固定 SDK、NuGet 锁定还原、Linux Windows targeting 交叉编译、公共 Core 单测及 Python 分发规则测试，不在 Linux 运行 WPF 或验收原生安装包。Windows Server 2025 CI 与 Windows 11 真机负责平台验证。因此前共享原生环境关联 FlareMail-Apple 后无法发布（Owner 实际观察，根因尚未验证），FlareMail-Apple 暂不分配 Cloud 环境。本环境不关联 Apple 项目，不配置 Swift、Swiftly、SwiftPM、Xcode 或 Apple SDK；保留 Apple 项目的分支及未完成工作，由授权 macOS 开发环境及 CI 独立承担。FlareMail 服务端/Web 仍归属 flaremail-dev。Cloud 不导入签名材料或生产凭据。参见 [Windows 专项迁移规范](CODEX_CLOUD_PROFILE_DETAILS.md#native-dev-windows)及[初始化提示词](../prompts/codex/cloud-environments/native-dev-windows.md)。
+面向 Windows 原生应用的 Linux Cloud 开发环境，目前仅 Pinora。Pinora 的 Windows 原生实现已进入 `main`，当前开发基线为 `main`。除非 Owner 明确批准其他目标，新任务分支基于 `main` 创建，PR 以 `main` 为目标。保留原 `next/native` 基线上的未完成工作；环境初始化不合并、重置或删除分支。读取当前 main 基线的 AGENTS.md、global.json、锁文件与 CI。抽查固定 .NET 10 SDK 10.0.405（禁止 rollForward）、WPF、Windows 11 x64 24H2 / Build 26100 起。使用固定 SDK、NuGet 锁定还原、Linux Windows targeting 交叉编译、公共 Core 单测及 Python 分发规则测试，不在 Linux 运行 WPF 或验收原生安装包。Windows Server 2025 CI 与 Windows 11 真机负责平台验证。因此前共享原生环境关联 FlareMail-Apple 后无法发布（Owner 实际观察，根因尚未验证），FlareMail-Apple 暂不分配 Cloud 环境。本环境不关联 Apple 项目，不配置 Swift、Swiftly、SwiftPM、Xcode 或 Apple SDK；保留 Apple 项目的分支及未完成工作，由授权 macOS 开发环境及 CI 独立承担。FlareMail 服务端/Web 仍归属 flaremail-dev。Cloud 不导入签名材料或生产凭据。参见 [Windows 专项迁移规范](CODEX_CLOUD_PROFILE_DETAILS.md#native-dev-windows)及[初始化提示词](../prompts/codex/cloud-environments/native-dev-windows.md)。
 
 ## 通用 CLI 工具链（所有环境）
 

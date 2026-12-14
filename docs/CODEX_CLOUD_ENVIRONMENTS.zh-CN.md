@@ -51,7 +51,7 @@ Markdown 与链接检查、脚本、Skills、工作流、临时 HOME 下的 Dotf
 
 ## 通用 CLI 工具链（所有环境）
 
-所有环境统一具备 Git、GitHub 官方 CLI（gh）、Cloudflare 官方 CLI（cf，npm 包 cf）及 cf 支持的 Node.js 运行时，再按环境安装专属工具。优先复用兼容版本，否则从官方渠道安装，在 Install Script 固定经过审阅的版本，并在初始化及发布后新任务验证二进制身份、PATH 和版本。gh 参考[官方安装说明](https://cli.github.com/)，cf 参考[官方安装说明](https://developers.cloudflare.com/cf/get-started/)。cf 优先使用受支持的 Node.js 与 npm 安装（如 npm install --global cf@<reviewed-version>，替换版本占位符）；Bun 可安装包但不是 cf 支持的运行时。确认 cf 不误指 Cloud Foundry 等其他工具；无法无损解决冲突时使用官方 cloudflare 别名。cf 目前为 RC，审阅并固定版本，不静默升级。保留项目本地 Wrangler 和已有命令，不自动执行 cf init、迁移或部署。
+所有环境统一具备 Git、GitHub 官方 CLI（gh）、Cloudflare 官方 CLI（cf，npm 包 cf）及 cf 支持的 Node.js 运行时，再按环境安装专属工具。优先复用兼容版本，否则从官方渠道安装，在 Install Script 固定经过审阅的版本，并在初始化及发布后新任务验证二进制身份、PATH 和版本。gh 参考[官方安装说明](https://cli.github.com/)，cf 参考[官方安装说明](https://developers.cloudflare.com/cf/get-started/)。cf 优先使用受支持的 Node.js 与 npm 安装（如 npm install --global cf@<reviewed-version>，替换版本占位符）；Bun 可安装包但不是 cf 支持的运行时。确认 cf 不误指 Cloud Foundry 等其他工具；无法无损解决冲突时使用官方 cloudflare 别名。[cf 1.0 已于 2026 年 12 月 8 日正式发布](https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/)。新 Cloudflare 工作优先使用经过审阅的兼容稳定版 cf，不静默升级项目锁定版本。在授权并验证迁移前，按需保留项目本地 Wrangler 和已有命令；环境配置过程中不自动执行 cf init、迁移或部署。
 
 依照[变量规范](CODEX_CLOUD_ENVIRONMENT_VARIABLES.zh-CN.md)声明可选个人 GH_TOKEN、CLOUDFLARE_API_TOKEN；仅在明确使用方需要账户上下文时配置 CLOUDFLARE_ACCOUNT_ID。工具安装必需，凭据值由 Owner 控制；无凭据也须验证版本，提供授权值后仅执行只读认证验证。缺失或不兼容的 Token 仅阻塞依赖该凭据的操作，不阻塞无关本地开发。不得将凭据固化到准备好的文件系统。
 

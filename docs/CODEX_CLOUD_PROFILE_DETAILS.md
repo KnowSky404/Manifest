@@ -45,7 +45,7 @@ Sources: [README](https://github.com/KnowSky404/PitchLab/blob/main/README.md), [
 
 ## flaremail-dev
 
-Follow the baseline and variable guide; inspect local runtime bindings and prove fake-only delivery before enabling application tests. Use project-local Wrangler/Miniflare and isolated D1/state, with no real mail or production data.
+Follow the baseline and variable guide; inspect local runtime bindings and prove fake-only delivery before enabling application tests. Prefer cf for supported Cloudflare account/resource tasks; retain the existing project-local Wrangler/Miniflare test contract and isolated D1/state until a separately authorized migration is verified. No real mail or production data.
 
 ## network-dev
 

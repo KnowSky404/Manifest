@@ -2,7 +2,7 @@
 
 English | [简体中文](AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md)
 
-Status: recommended shared baseline · Version: 1.1
+Status: recommended shared baseline · Version: 1.2
 
 ## 1. Purpose and adoption
 
@@ -15,7 +15,13 @@ When adopting this standard:
 - Audit existing AGENTS.md, local instructions, tests, CI, reviews, deployment scripts, permissions and recent PRs. Preserve technology stack, business invariants, secrets boundaries, existing authorized operations and stronger required controls unless the Owner expressly approves changes.
 - Implement a focused migration PR, remove conflicting obsolete rules, and provide evidence of validation plus exact manual settings for controls not accessible to the agent. Do not use newly edited instructions to bypass gates applicable to the migration itself.
 - Make local policy self-contained (including essential gates in AGENTS.md), reference this baseline for provenance, and document intentional deviations and rationale. Do not rely on network access or remote instructions being loaded automatically by agents.
-- No mandated language, package manager, CI provider, hosting platform, staging topology or merge method. Do not introduce a staging service, test framework, new agent or deployment platform solely to comply. Where a capability is absent, document an appropriate equivalent, or a blocker if a required safeguard cannot be satisfied.
+- No universally mandated language, package manager, CI provider, hosting platform, staging topology or merge method. Apply the defaults below to new or explicitly migrated projects. Do not introduce a staging service, test framework, new agent or deployment platform solely to comply. Where a capability is absent, document an appropriate equivalent, or a blocker if a required safeguard cannot be satisfied.
+
+### 1.1 Shared engineering defaults
+
+- Frontend JavaScript/TypeScript projects prefer Bun for package management and scripts, with a pinned compatible version and committed lockfile. Use frozen installs in CI. Retain existing package managers or Node.js runtimes where required by compatibility, upstream tooling or an approved project decision; do not silently migrate established projects or mix competing lockfiles.
+- For Cloudflare work, prefer the official `cf` CLI, pinned to a reviewed compatible stable release. New compatible projects use `cloudflare.config.ts`; existing Wrangler projects retain their working commands until a separate reviewed migration proves equivalent configuration, bindings, build, tests and deployment behavior. Use Wrangler where required by the existing bundler, framework, local test integration or an unsupported operation. Run cf with a supported Node.js runtime, not Bun. See the [Cloud environment baseline](CODEX_CLOUD_ENVIRONMENTS.md) and [official migration guide](https://developers.cloudflare.com/cf/wrangler/).
+- Initialize new repositories using the project initialization standard when available; do not infer authorization to migrate or deploy existing projects.
 
 ## 2. Default lifecycle
 
@@ -35,9 +41,11 @@ flowchart TD
   J --> K[Production smoke checks / record outcome]
 ```
 
-A Draft PR may be opened early to preserve work and start CI; mark ready when reviewable. Prefer a separate worktree for agent tasks, especially concurrent ones. Start from a verified target-branch baseline; preserve unrelated edits; make logical commits, not one commit per edit. Protect the main branch and use a PR for changes by default.
+A Draft PR may be opened early to preserve work and start CI; mark ready when reviewable. Prefer a separate worktree for agent tasks, especially concurrent ones. Start from a verified target-branch baseline; preserve unrelated edits; complete each coherent implementation or feedback-fix round with one or more atomic Conventional Commits, not one commit per edit. Protect the main branch and use a PR for changes by default.
 
-Local checks: self-inspect the diff, run affected tests and relevant static checks. A full independent local AI review is not a precondition for every push or PR creation. Do not duplicate reviews on identical inputs merely because a Git action follows.
+Before completing each change round, inspect the staged scope, perform the applicable local review and verification, and record one or more atomic [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) (`type(scope): description`, scope optional; mark breaking changes as specified). Each commit has one coherent purpose, is reviewable and avoids unrelated files, secrets and temporary artifacts. Split independent changes; do not create empty commits for no-op rounds or claim a blocked commit succeeded. Report commit SHAs and any failed or unavailable checks. Do not bypass hooks or rewrite published history without authorization.
+
+Local review means inspecting the actual diff and affected context, identifying and disposing of findings, and recording evidence before the round's commit. Run affected tests and static checks. No specific review command, model or executable (including `codex review`) is mandatory; direct agent review, manual review or a suitable review facility in Codex CLI/Cloud is acceptable. The baseline local review is required for every risk level. R3 additionally requires independent review or an Owner-approved equivalent; self-review alone is not independent. A full independent local AI review is not a precondition for every push or PR creation. Do not duplicate reviews on identical inputs merely because a Git action follows.
 
 Run independent CI, code review and necessary security review concurrently where supported. Wait for required results, collect feedback, then fix a batch rather than push for each comment. Cancel superseded CI safely; never automatically cancel an in-flight production deployment or migration using the same rule.
 
@@ -50,11 +58,11 @@ Classify by behavioral impact, blast radius, trust boundaries, data and dependen
 | Gate | R0 non-runtime | R1 low | R2 medium | R3 high |
 | --- | --- | --- | --- | --- |
 | Examples | ordinary docs, comments | CSS, copy, isolated presentation | feature, API, state, performance | auth, data migration, privacy, payments, credentials, trust boundaries, critical CI/release controls |
-| Local diff inspection | Required | Required | Required | Required |
+| Local review (diff and affected context) | Required | Required | Required | Required |
 | Scoped tests/static checks | As applicable | Required | Required | Required |
 | Fast CI / applicable checks | Required | Required | Required | Required |
 | Full unit/integration suite | Not needed | Impact-based | Required for affected application/suites | Required for affected systems, expand for uncertain impact |
-| Independent local AI review | Not needed | Optional | Optional | Required or approved equivalent independent review |
+| Independent local review | Not needed | Optional | Optional | Required or approved equivalent independent review |
 | Remote code review | Optional | Required | Required | Required |
 | Security review | Not needed | If security-relevant | If security-relevant | Required |
 | E2E / integration acceptance | Not needed | Impact-based | Relevant critical paths | Critical, negative and failure paths |

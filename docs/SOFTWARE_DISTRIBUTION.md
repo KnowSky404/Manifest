@@ -2,7 +2,7 @@
 
 English | [简体中文](SOFTWARE_DISTRIBUTION.zh-CN.md)
 
-Status: recommended shared standard · Version: 1.1
+Status: recommended shared standard · Version: 1.2
 
 ## Responsibilities
 
@@ -33,4 +33,4 @@ Use [Cask Cookbook](https://docs.brew.sh/Cask-Cookbook) for desktop .app/DMG dis
 
 Reviewed release metadata at planning: stable v0.6.3 published 2026-12-01 with Windows x64 NSIS EXE, macOS ARM64 DMG and SHA256SUMS; v0.6.4-pre.4 is Windows-only preview. Re-query actual stable release at implementation; these are historical observations, not hardcoded pins. No Intel asset in the observed stable release. The historical Tauri release workflow described unsigned installers; verify actual signature/notarization status before public onboarding. Evaluate supported portable ZIP as a separate upstream enhancement if NSIS lifecycle is unsuitable. Target paths bucket/pinora.json and Casks/pinora.rb are proposals, not existing files or installation proof. Do not edit Pinora, its release workflow or either distribution repository during environment initialization.
 
-Native transition: the active baseline is `next/native` until the Owner changes it. Windows native release acceptance is independent of macOS assets; follow the active branch's distribution contract. Do not overwrite legacy Release assets or update Scoop/Homebrew before the corresponding native stable release and platform acceptance are approved. macOS native distribution is a later phase.
+Native transition: `main` is now the active Windows native development baseline. Windows native release acceptance is independent of macOS assets; follow the reviewed main revision's distribution contract. Do not overwrite legacy Release assets or update Scoop/Homebrew before the corresponding native stable release and platform acceptance are approved. macOS native distribution is a later phase.

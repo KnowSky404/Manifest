@@ -21,7 +21,7 @@ When adopting this standard:
 
 - Frontend JavaScript/TypeScript projects prefer Bun for package management and scripts, with a pinned compatible version and committed lockfile. Use frozen installs in CI. Retain existing package managers or Node.js runtimes where required by compatibility, upstream tooling or an approved project decision; do not silently migrate established projects or mix competing lockfiles.
 - For Cloudflare work, prefer the official `cf` CLI, pinned to a reviewed compatible stable release. New compatible projects use `cloudflare.config.ts`; existing Wrangler projects retain their working commands until a separate reviewed migration proves equivalent configuration, bindings, build, tests and deployment behavior. Use Wrangler where required by the existing bundler, framework, local test integration or an unsupported operation. Run cf with a supported Node.js runtime, not Bun. See the [Cloud environment baseline](CODEX_CLOUD_ENVIRONMENTS.md) and [official migration guide](https://developers.cloudflare.com/cf/wrangler/).
-- Initialize new repositories using the project initialization standard when available; do not infer authorization to migrate or deploy existing projects.
+- Initialize new repositories using the [project initialization standard](PROJECT_INITIALIZATION.md); do not infer authorization to migrate or deploy existing projects.
 
 ## 2. Default lifecycle
 

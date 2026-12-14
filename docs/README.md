@@ -6,6 +6,8 @@ Formal, versioned engineering policies. Adopt a reviewed commit and keep essenti
 
 | Standard / 规范 | English | 简体中文 |
 | --- | --- | --- |
+| Project Initialization | [Read](PROJECT_INITIALIZATION.md) | [阅读](PROJECT_INITIALIZATION.zh-CN.md) |
+| Project Profiles | [Read](PROJECT_PROFILES.md) | [阅读](PROJECT_PROFILES.zh-CN.md) |
 | AI-Native Development Workflow | [Read](AI_NATIVE_DEVELOPMENT_WORKFLOW.md) | [阅读](AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md) |
 | Codex Cloud Environment Baseline | [Read](CODEX_CLOUD_ENVIRONMENTS.md) | [阅读](CODEX_CLOUD_ENVIRONMENTS.zh-CN.md) |
 | Codex Cloud Environment Variables | [Read](CODEX_CLOUD_ENVIRONMENT_VARIABLES.md) | [阅读](CODEX_CLOUD_ENVIRONMENT_VARIABLES.zh-CN.md) |

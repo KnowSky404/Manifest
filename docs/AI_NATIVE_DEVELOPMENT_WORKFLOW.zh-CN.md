@@ -21,7 +21,7 @@
 
 - 前端 JavaScript/TypeScript 项目优先使用 Bun 管理依赖和运行脚本，固定兼容版本并提交锁文件，CI 使用冻结安装。兼容性、上游工具或获批项目决策要求其他包管理器或 Node.js 运行时时予以保留；不得静默迁移已有项目或混用竞争性的锁文件。
 - Cloudflare 相关工作优先使用官方 `cf` CLI，固定经过审阅的兼容稳定版本。新建兼容项目采用 `cloudflare.config.ts`；已有 Wrangler 项目保留有效命令，直至独立审阅的迁移证明配置、绑定、构建、测试及部署行为等价。现有打包器、框架、本地测试集成或尚不支持的操作需要 Wrangler 时予以保留。cf 使用受支持的 Node.js 运行时，不使用 Bun。参见[云环境基线](CODEX_CLOUD_ENVIRONMENTS.zh-CN.md)及[官方迁移指南](https://developers.cloudflare.com/cf/wrangler/)。
-- 新仓库按项目初始化规范（可用时）接入，不据此推断已有项目迁移或部署授权。
+- 新仓库按[项目初始化规范](PROJECT_INITIALIZATION.zh-CN.md)接入，不据此推断已有项目迁移或部署授权。
 
 ## 2. 默认研发流程
 

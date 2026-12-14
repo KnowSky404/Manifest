@@ -15,6 +15,7 @@ The project was motivated by a dependency supply-chain incident that required a 
 | [Dotfiles](dotfiles/README.md) | Portable development environment configurations and installation guides |
 | [Engineering standards](docs/README.md) | Versioned policies and engineering conventions |
 | [Prompt library](prompts/README.md) | Reusable AI task prompts, including Codex workflow adoption |
+| [Project templates](templates/README.md) | Reusable starter configuration and collaboration templates |
 | [Wiki](https://github.com/KnowSky404/Manifest/wiki) | Supplementary knowledge base and navigation |
 
 ## Quick start
@@ -51,6 +52,7 @@ Top-level structure (see category indexes for individual assets):
 ├── docs/
 ├── dotfiles/
 ├── prompts/
+├── templates/
 ├── LICENSE
 ├── README.md
 └── README.zh-CN.md

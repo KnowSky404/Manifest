@@ -11,10 +11,13 @@ Resolve and record one immutable commit SHA, then read the complete initializati
 https://github.com/KnowSky404/Manifest/blob/main/docs/PROJECT_INITIALIZATION.md
 https://github.com/KnowSky404/Manifest/blob/main/docs/AI_NATIVE_DEVELOPMENT_WORKFLOW.md
 https://github.com/KnowSky404/Manifest/blob/main/docs/PROJECT_PROFILES.md
+https://github.com/KnowSky404/Manifest/blob/main/docs/MULTI_AGENT_DEVELOPMENT.md
 
 If policy is inaccessible, stop and ask me to provide it; do not broaden access.
 
 Inspect the current checkout, Owner brief, target branch, existing files, toolchain, CI and constraints. Reconcile the applicable initialization contract and profiles with actual state. Preserve confirmed decisions and stronger safeguards; do not invent business requirements, choose an unapproved license, overwrite unfinished work or silently migrate existing tools. Report unresolved decisions and proceed with independent safe work.
+
+Apply spec-driven delegation to this task and retain the essential rules locally for future work. Assess complexity separately from risk. For separable C2/C3 work, delegate independent tasks by default when supported and authorized. Assign one lead, explicit write scopes and acceptance criteria. Verify integrated results, preserve independent gates and report any fallback. Exercise the coordination scenarios and distinguish simulations from observed execution.
 
 Apply strict SemVer 2.0.0 per workflow section 6 to each release unit. Document its public contract and version source, implement and test local and applicable CI release checks, and report gaps or non-applicability. Preserve published history. Do not bump versions, tag or publish as part of setup.
 

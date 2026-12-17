@@ -17,3 +17,16 @@
 | documentation | Markdown/链接/格式检查、示例及适用双语一致性；不虚构运行时 | general-dev |
 
 例如部署至 Workers 的浏览器应用采用 base + web + cloudflare-worker。实际 Cloud 关联以环境规范为准，不以此表为准。分类选择不授予权限，也不要求新建 Cloud 环境。
+
+## 按任务分配职责
+
+按[协作规范](MULTI_AGENT_DEVELOPMENT.zh-CN.md)组合职责，允许一人兼任相容角色。以下均为可选分工，保留独立审查要求。
+
+| 分类 | 可选分工 |
+| --- | --- |
+| base | Lead、产品、架构、QA、按风险安排审查 |
+| web / cloudflare-worker | UX、前端、后端、绑定与集成验证 |
+| cli / network | 核心实现、协议与兼容性、性能、安全验证 |
+| native-windows / native-apple | 原生 UI、核心逻辑、真机与体验验收 |
+| distribution | 构建打包、来源验证、安装与回滚测试 |
+| documentation | 规范维护、双语一致性与链接检查 |

@@ -39,6 +39,8 @@ Each row must be satisfied, justified not applicable, or reported as blocked. A 
 
 For material features, record problem, scope/non-goals, constraints, interfaces/data behavior, failure paths, acceptance tests, and risk before coding. Keep durable product specs in the project's own docs, not Manifest. Maintain ADRs for consequential choices: context, decision/status, alternatives, trade-offs, consequences and supersession. PR/issue acceptance can suffice for small changes. Keep machine-verifiable contracts in code, schemas and tests, avoiding duplicate rules.
 
+Adopt the [multi-agent standard](MULTI_AGENT_DEVELOPMENT.md) at the same commit. Keep lead duties, delegation triggers, write boundaries, independent review and fallback rules concise in AGENTS.md. Use the existing development guide or tracker to identify roles, contract ownership and where acceptance evidence lives. Adapt the [task template](../templates/base/spec-task-plan.md) when useful. Report coordination scenarios and distinguish observed capabilities from assumptions.
+
 ## 5. Verification and adoption report
 
 Record adopted Manifest commit, active target branch/base, selected profiles and Cloud mapping (if applicable), exceptions, created/changed/retained files, check commands/results and relevant environment, local review findings/dispositions, commit SHAs, PR URL, and manual settings. Verify clean checkout/install, applicable test/build, negative test or gate behavior, and secret-free diff. Verify actual CI on the final head when available; identify native acceptance, required checks or settings that could not be tested. Never claim template presence proves enforcement. No merge, production operation or broadened privilege by default.

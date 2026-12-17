@@ -17,3 +17,16 @@ Project profiles compose engineering requirements; they are not Codex Cloud envi
 | documentation | Markdown/link/format checks, examples and bilingual consistency where required; no invented runtime | general-dev |
 
 For example, a browser app deployed on Workers uses base + web + cloudflare-worker. Choose actual Cloud associations from the environment standard, not this table. Profile selection does not grant permissions or require a new Cloud environment.
+
+## Assign responsibilities by task
+
+Combine compatible responsibilities under the [coordination standard](MULTI_AGENT_DEVELOPMENT.md). These are optional splits. Preserve required reviewer independence.
+
+| Profiles | Possible responsibilities |
+| --- | --- |
+| base | Lead, product, architecture, QA, risk-based review |
+| web / cloudflare-worker | UX, frontend, backend, bindings and integration checks |
+| cli / network | Core implementation, protocols and compatibility, performance, security checks |
+| native-windows / native-apple | Native UI, core logic, device and experience acceptance |
+| distribution | Packaging, provenance, install and rollback tests |
+| documentation | Standards maintenance, bilingual consistency and link checks |

@@ -15,13 +15,17 @@ When adopting this standard:
 - Audit existing AGENTS.md, local instructions, tests, CI, reviews, deployment scripts, permissions and recent PRs. Preserve technology stack, business invariants, secrets boundaries, existing authorized operations and stronger required controls unless the Owner expressly approves changes.
 - Implement a focused migration PR, remove conflicting obsolete rules, and provide evidence of validation plus exact manual settings for controls not accessible to the agent. Do not use newly edited instructions to bypass gates applicable to the migration itself.
 - Make local policy self-contained (including essential gates in AGENTS.md), reference this baseline for provenance, and document intentional deviations and rationale. Do not rely on network access or remote instructions being loaded automatically by agents.
-- No universally mandated language, package manager, CI provider, hosting platform, staging topology or merge method. Apply the defaults below to new or explicitly migrated projects. Do not introduce a staging service, test framework, new agent or deployment platform solely to comply. Where a capability is absent, document an appropriate equivalent, or a blocker if a required safeguard cannot be satisfied.
+- No universally mandated language, package manager, CI provider, hosting platform, staging topology or merge method. Apply the defaults below to new or explicitly migrated projects. Do not introduce a staging service, test framework, agent runtime or deployment platform solely to comply. Where a capability is absent, document an appropriate equivalent, or a blocker if a required safeguard cannot be satisfied.
 
 ### 1.1 Shared engineering defaults
 
 - Frontend JavaScript/TypeScript projects prefer Bun for package management and scripts, with a pinned compatible version and committed lockfile. Use frozen installs in CI. Retain existing package managers or Node.js runtimes where required by compatibility, upstream tooling or an approved project decision; do not silently migrate established projects or mix competing lockfiles.
 - For Cloudflare work, prefer the official `cf` CLI, pinned to a reviewed compatible stable release. New compatible projects use `cloudflare.config.ts`; existing Wrangler projects retain their working commands until a separate reviewed migration proves equivalent configuration, bindings, build, tests and deployment behavior. Use Wrangler where required by the existing bundler, framework, local test integration or an unsupported operation. Run cf with a supported Node.js runtime, not Bun. See the [Cloud environment baseline](CODEX_CLOUD_ENVIRONMENTS.md) and [official migration guide](https://developers.cloudflare.com/cf/wrangler/).
 - Initialize new repositories using the [project initialization standard](PROJECT_INITIALIZATION.md); do not infer authorization to migrate or deploy existing projects.
+
+### 1.2 Agent coordination
+
+Adopt the [multi-agent standard](MULTI_AGENT_DEVELOPMENT.md) at the same pinned commit and retain essential rules locally. Assign one lead and classify complexity separately from risk. Default to delegation for separable C2/C3 work and document sequential fallback. Apply all relevant Section 3 gates and Section 4 review budgets. Report coordination scenario results in the adoption PR.
 
 ## 2. Default lifecycle
 

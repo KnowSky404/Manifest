@@ -2,7 +2,7 @@
 
 English | [简体中文](CODEX_CLOUD_ENVIRONMENTS.zh-CN.md)
 
-Status: recommended shared baseline · Version: 1.11
+Status: recommended shared baseline · Version: 1.12.0
 
 This standard defines reusable development environments, not always-on hosts or a native Codex configuration format. The Owner creates and publishes environments in ChatGPT; this repository records desired policy and copyable prompts. Follow the [AI-Native Development Workflow](AI_NATIVE_DEVELOPMENT_WORKFLOW.md) for task branches, risk-based checks, review and release gates. Environment setup is not authorization to modify repositories, merge or deploy.
 
@@ -60,6 +60,8 @@ Configure optional personal GH_TOKEN and CLOUDFLARE_API_TOKEN requests, with CLO
 The [English-only prompt entry points](../prompts/codex/cloud-environments/README.md) are stable; keep project assignments, toolchains, configuration, migration rules and checks in these standards and the [profile details](CODEX_CLOUD_PROFILE_DETAILS.md). Read the latest reviewed main or an explicitly reviewed commit, resolving all documents and linked standards at one SHA. An update inventories the actual environment and reports add/change/remove/retain items (repositories, tools, scripts/skills, variable and secret requests, network rules, checks). Apply only safe necessary changes; preserve approved exceptions and unfinished work, require explicit authorization for new associations or broader privileges, remove only proven obsolete unshared assets after migration prerequisites, and report manual UI actions. Revalidate affected repositories and record no-op when compliant. Save before Owner review/Republish; verify a fresh task after publication. Do not maintain version-specific update prompts.
 
 ## Common setup and reproducibility
+
+During initialization and incremental updates of every profile, inspect selected projects read-only for SemVer 2.0.0 version sources and release checks per [workflow section 6](AI_NATIVE_DEVELOPMENT_WORKFLOW.md) at the same revision. Report available checks, gaps or why they do not apply. Never bump project versions, tag or release during environment setup.
 
 1. Select repositories in Cloud environment creation; use the profile's [setup prompt](../prompts/codex/cloud-environments/README.md) in the setup conversation. Read the reviewed Manifest revision and record its SHA. If inaccessible, request the document rather than invent policy or enable broad network access.
 2. Inspect each checkout's AGENTS.md, README, version declarations, lockfiles, CI and dev/test commands. Record checkout paths, commit SHAs, supported runtime versions and commands. Follow repository-defined versions and package managers; prefer Bun for new compatible tooling, not a forced migration. Use existing tools first, install only missing dependencies from trusted sources, verify integrity when supported; never run an unreviewed remote bootstrap.

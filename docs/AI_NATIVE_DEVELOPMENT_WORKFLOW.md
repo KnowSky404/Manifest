@@ -2,7 +2,7 @@
 
 English | [简体中文](AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md)
 
-Status: recommended shared baseline · Version: 1.2
+Status: recommended shared baseline · Version: 1.3.0
 
 ## 1. Purpose and adoption
 
@@ -105,6 +105,17 @@ After a fix, locally verify the incremental diff, original finding and impacted 
 - Record check name, command, result, head/base or integration SHA, environment/toolchain and relevant inputs. Reuse evidence only when inputs and dependencies are equivalent; run affected checks if changed. Verify the actual integration result, not just an isolated branch. Unavailable or flaky checks are not passes.
 
 ## 6. Candidate and release management
+
+### Semantic versioning
+
+Each independently released unit must follow [SemVer 2.0.0](https://semver.org/). Declare its public contract (e.g. API, CLI, configuration format or observable user behavior) and one authoritative version source. Assess all changes since the last stable release on the target line. Use the highest impact, treating commit prefixes only as hints.
+
+- From 1.0.0, bump MAJOR for incompatibility, MINOR for compatible functionality or public deprecation, PATCH for compatible fixes alone. Reset lower fields to zero. Release 1.0.0 when first committing to a stable public contract.
+- For initial development (0.y.z), Manifest policy bumps MINOR and resets PATCH for breaking changes, features or deprecations, and bumps PATCH for compatible fixes. Document breaks and migration steps.
+- Strictly parse MAJOR.MINOR.PATCH with optional prerelease and build metadata. Reject leading zeros in core numbers and numeric prerelease identifiers. Compare by SemVer precedence, e.g. 1.2.0-rc.2 < 1.2.0-rc.10 < 1.2.0. Ignore build metadata for precedence. Treat a v prefix as tag syntax only. Map platform build numbers separately.
+- Use a strict parser without coercion in local and available CI release preflight checks. Reconcile the source, tag, changelog and artifacts where applicable. Reject invalid, duplicate or non-increasing candidates on the same release line. Test valid and invalid syntax, precedence and mismatches. Review compatibility and bump rationale manually. Never overwrite or retag published releases. Preserve nonconforming history and report a migration plan.
+
+### Candidate acceptance and release
 
 DEV: frequent iteration, isolated local data and mocks. PRE: stable candidate acceptance using realistic but isolated resources. PRO: real users/data, controlled change, monitored outcomes. Map these concepts to the project's real environment; no forced new environment.
 

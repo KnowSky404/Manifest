@@ -2,6 +2,10 @@
 
 Reusable English-only prompts for authorized AI-assisted tasks. Each prompt has a dedicated file; formal policies remain in [docs](../docs/README.md), which may retain bilingual editions.
 
+## Personal custom instructions
+
+Choose [Dot](dot/custom-instructions.md) or [Codex Cloud](codex/custom-instructions.md). See the [Tarot Protocol](../docs/TAROT_PROTOCOL.md) for role names, setup and differences.
+
 ## Codex
 
 | Prompt | Purpose |

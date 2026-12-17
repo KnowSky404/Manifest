@@ -9,12 +9,16 @@ Canonical standard: [English](../../docs/AI_NATIVE_DEVELOPMENT_WORKFLOW.md) · [
 ```text
 /goal
 
-Read the complete AI-Native Development Workflow standard from the latest reviewed Manifest main revision (or the reviewed commit I explicitly specify):
+Read the complete workflow, multi-agent standard and applicable project profiles from the latest reviewed Manifest main revision (or the reviewed commit I explicitly specify):
 https://github.com/KnowSky404/Manifest/blob/main/docs/AI_NATIVE_DEVELOPMENT_WORKFLOW.md
+https://github.com/KnowSky404/Manifest/blob/main/docs/MULTI_AGENT_DEVELOPMENT.md
+https://github.com/KnowSky404/Manifest/blob/main/docs/PROJECT_PROFILES.md
 
-Resolve and record its immutable commit SHA. If inaccessible, stop and ask me to provide it; do not broaden access.
+Resolve and record one immutable commit SHA and read all standards at that revision. If inaccessible, stop and ask me to provide it; do not broaden access.
 
 Audit the current repository against the full standard, including local agent instructions, executable safeguards and evidence-based instruction governance. Reconcile actual and desired state: identify what to add, change, remove or retain. Preserve the existing stack, business behavior, protected requirements, stronger controls, unfinished work and authorization boundaries. Do not weaken gates to complete the migration or delete uncertain instructions without the required evidence. Follow the standard's evaluation budget and report blocked or staged work honestly.
+
+Apply spec-driven delegation to this task and retain the essential rules locally for future work. Assess complexity separately from risk. For separable C2/C3 work, delegate independent tasks by default when supported and authorized. Assign one lead, explicit write scopes and acceptance criteria. Verify integrated results, preserve independent gates and report any fallback. Exercise the coordination scenarios and distinguish simulations from observed execution.
 
 Apply strict SemVer 2.0.0 per workflow section 6 to each release unit. Document its public contract and version source, implement and test local and applicable CI release checks, and report gaps or non-applicability. Preserve published history. Do not bump versions, tag or publish as part of setup.
 

@@ -4,7 +4,7 @@
 
 ## Risk and acceptance
 
-<!-- R0–R3, applicable criteria and checks. -->
+<!-- R0–R3 and C0–C3. For delegated work identify lead, scope and dependencies. Explain C2/C3 fallback if applicable. Link criteria to integrated evidence and verdicts. -->
 
 ## Verification
 

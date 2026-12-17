@@ -9,6 +9,7 @@ Copy or adapt only applicable files from a reviewed Manifest commit. Do not over
 | [base/editorconfig](base/editorconfig) | .editorconfig; reconcile project formatting conventions |
 | [base/gitattributes](base/gitattributes) | .gitattributes; preserve binary and platform-specific rules |
 | [base/AGENTS.md](base/AGENTS.md) | AGENTS.md; fill actual commands, SHA and constraints |
+| [base/spec-task-plan.md](base/spec-task-plan.md) | Optional spec, assignments and acceptance evidence / 可选规格、任务分工与验收记录 |
 | [github/pull_request_template.md](github/pull_request_template.md) | .github/pull_request_template.md |
 | [profiles/README.md](profiles/README.md) | Profile-specific adaptation guidance |
 

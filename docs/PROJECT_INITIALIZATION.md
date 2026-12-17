@@ -2,7 +2,7 @@
 
 English | [简体中文](PROJECT_INITIALIZATION.zh-CN.md)
 
-Status: shared baseline · Version: 1.0
+Status: shared baseline · Version: 1.1.0
 
 ## 1. Scope and authority
 
@@ -15,7 +15,7 @@ Initialize a new or early-stage repository with the smallest working engineering
 3. Establish repository metadata, documentation, source/test layout and local self-contained agent rules; use the [template library](../templates/README.md) where appropriate. Do not copy placeholder text into authoritative files without resolving it.
 4. Pin compatible tools and dependencies; make clean installation and documented build/test commands reproducible. Apply Bun-first frontend and cf-first Cloudflare defaults from the workflow. Keep Node.js for cf and tools requiring it.
 5. Implement executable quality and safety gates before redundant prose. Establish meaningful tests and CI, branch protection/required checks where accessible, and least-privilege credentials. No real external effects or production secrets in ordinary tests.
-6. Where release is in scope, establish versioning, artifact/deployment checks and rollback; follow [software distribution](SOFTWARE_DISTRIBUTION.md) for packages. Do not deploy, provision resources, sign or publish without separate authorization.
+6. Where release is in scope, implement strict SemVer 2.0.0 checks per [workflow section 6](AI_NATIVE_DEVELOPMENT_WORKFLOW.md), artifact/deployment checks and rollback; follow [software distribution](SOFTWARE_DISTRIBUTION.md) for packages. Do not deploy, provision resources, sign or publish without separate authorization.
 7. Review the actual diff, run applicable checks, make atomic Conventional Commits for each completed round, and deliver a PR against the confirmed baseline. Report actual results and remaining Owner actions. Re-running initialization should be a safe reconciliation, with a no-op if already compliant.
 
 ## 3. Minimum project contract

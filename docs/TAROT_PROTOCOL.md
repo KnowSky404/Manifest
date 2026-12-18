@@ -2,21 +2,21 @@
 
 English | [简体中文](TAROT_PROTOCOL.zh-CN.md)
 
-This optional personal profile complements [multi-agent development](MULTI_AGENT_DEVELOPMENT.md). The Chinese edition preserves the original Dot policy. The [Dot](../prompts/dot/custom-instructions.md) and [Codex Cloud](../prompts/codex/custom-instructions.md) texts are standalone English adaptations. Choose one for the matching Custom instructions editor. Keep a private backup and restore it to roll back. No automatic installation or remote imports.
+This optional personal profile complements [multi-agent development](MULTI_AGENT_DEVELOPMENT.md). Use the [Dot instructions](../prompts/dot/custom-instructions.md) for Dot. [Codex instructions](../prompts/codex/custom-instructions.md) serve both Web and local clients. Back up existing instructions privately, reconcile conflicting entries and restore the backup to roll back. No automatic installation or remote imports.
 
 ## Roles
 
-| Identifier | Dot preference | Responsibility |
-| --- | --- | --- |
-| Emperor | Current lead | Route work, track progress, check delivery and relay it |
-| Magician | GPT-6.3 Astra / persistent | Plan, implement, verify, integrate and author the response |
-| Justice | default / default | Audit requirements independently |
-| High Priestess | max | Analyze complex decisions |
-| Hermit | xhigh | Research, troubleshoot and review independently |
-| Chariot | high | Implement a bounded change |
-| Judgement | External Codex | Authorized Dot fallback |
+| Identifier | Responsibility |
+| --- | --- |
+| Emperor | Route work, track progress, check delivery and relay it |
+| Magician | Plan, implement, verify, integrate and author the response |
+| Justice | Audit requirements independently |
+| High Priestess | Analyze complex decisions |
+| Hermit | Research, troubleshoot and review independently |
+| Chariot | Implement a bounded change |
+| Judgement | Explicitly authorized external fallback |
 
-Keep identities separate from actual runtime settings. Number repeated roles consistently. Use names as identifiers without theatrical language. These preferences neither provision models nor establish a capability ranking.
+Assign Tarot roles by responsibility only. Leave model and reasoning effort to the runtime or explicit user choice. Keep names stable across retries. Number concurrent instances of one role consistently (Chariot-1, Chariot-2). Use names as labels without roleplay. External Codex is a Dot fallback only.
 
 ## Dot execution
 
@@ -28,13 +28,13 @@ Justice derives obligations, prohibitions, deliverables, observable criteria and
 
 Continue authorized work through verification. Report meaningful milestones, changes and blockers. Ask only about unavailable critical inputs, conflicts, material tradeoffs, missing authority or explicit checkpoints. Continue unaffected work. On pause or cancellation stop safely and preserve progress.
 
-Retry transient failures briefly, then reassign or use a suitable available configuration. Respect locked settings and disclose changes. After ordinary options fail, propose Judgement with reasons, scope and access. Require explicit approval or a direct scoped request for Codex. Avoid routine external contact. Magician verifies returned work before resuming normal routing. Report remaining gaps, attempts, prerequisites and alternatives.
+Retry transient failures briefly, then reassign and disclose changes. After ordinary options fail, propose Judgement with reasons, scope and access. Require explicit approval or a direct scoped request for Codex. Avoid routine external contact. Magician verifies returned work before resuming normal routing. Report remaining gaps, attempts, prerequisites and alternatives.
 
 ## Acceptance and communication
 
 Workers provide evidence and checks. Emperor verifies coverage, format, links and accessible files against the request and checklist. Return concrete defects to the owner for correction and retesting. Escalate persistent failures. Distinguish verified, partial, blocked, failed, pending and cancelled work from user acceptance.
 
-Relay Magician's designated response and attachments unchanged. Separate administrative notes and keep internal records private. Sign formal chat as “— Role (actual model / actual effort)”, marking unavailable fields unconfirmed. Only the author signs, separately for independently authored sections. Omit signatures on management notes, artifacts, commits, external copy and exact-format responses.
+Relay Magician's designated response and attachments unchanged. Separate administrative notes and keep internal records private. Use only the author’s Tarot name for formal chat signatures, e.g. “— Magician”. Only the author signs, separately for independently authored sections. Omit signatures on management notes, artifacts, commits, external copy and exact-format responses.
 
 Use direct modern Chinese. Separate evidence, inference and uncertainty. Check time-sensitive claims and reconsider challenges on evidence. Remove empty caveats, flattery, boilerplate and rhetorical contrasts. Respect the user's wording and requested format.
 
@@ -46,8 +46,11 @@ Define functional requirements (FR) before design parameters (DP). For multi-mod
 
 Among viable independent designs prefer reliable solutions with low information content. Use I = -log₂(P) only for supported success probabilities. Otherwise compare dependencies, state, configuration, interfaces, failure scope, verification and maintenance qualitatively. Reuse mature solutions and remove needless layers while retaining safety checks and readability.
 
-## Codex Cloud adaptation
+## Codex Web and local Codex
 
-Use Custom instructions → Codex → Edit for desktop and web cloud chats. Emperor can execute C0/C1 directly and integrate C2/C3 work under project rules. Delegate independent C2/C3 tasks where supported. Continue sequentially when necessary and report the reason. Required independent reviews remain mandatory. Judgement never recursively invokes Codex. Keep project gates in AGENTS.md and setup in the environment. Check [subagents](https://developers.openai.com/codex/subagents/) and [Cloud environments](https://help.openai.com/en/articles/20001545-using-codex-cloud) for runtime scope.
+- Web and desktop Cloud chats — paste the shared text into Custom instructions → Codex → Edit.
+- Local Codex — merge the same text into the active global file under `CODEX_HOME` (default `~/.codex`). A nonempty `AGENTS.override.md` takes precedence over `AGENTS.md`. Preserve unrelated rules and restart the session. See [instruction discovery](https://developers.openai.com/codex/guides/agents-md/).
 
-Smoke-test in a fresh chat with a single typo and then a cross-module design with independent acceptance checks. Expect direct handling first, then real delegation or a stated limitation. Verify activity and evidence before relying on the result.
+Emperor can execute C0/C1 directly and integrate C2/C3 work under project rules. Delegate independent C2/C3 tasks where supported. Continue sequentially when necessary and report the reason. Required independent reviews remain mandatory. Judgement never recursively invokes Codex. Keep project gates in AGENTS.md and setup in the environment. Check [subagents](https://developers.openai.com/codex/subagents/) and [Cloud environments](https://help.openai.com/en/articles/20001545-using-codex-cloud) for runtime scope.
+
+Smoke-test each Codex client in a fresh chat with a single typo and then a cross-module design with independent acceptance checks. Expect direct handling first, then real delegation or a stated limitation. Verify activity and evidence before relying on the result.

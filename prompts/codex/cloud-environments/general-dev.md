@@ -13,7 +13,7 @@ https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_ENVIRONMENT_VA
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_PROFILE_DETAILS.md
 If required policy is inaccessible, stop and ask me to provide it; do not expand network access.
 
-Inspect the selected repositories and current environment. Apply the required baseline, configure an idempotent Install Script and Start Skill, and validate the actual setup against current repository contracts. Only associate repositories I explicitly select.
+Inspect the selected repositories and current environment. Apply the required baseline, configure an idempotent Install Script and Start Skill, and validate the actual setup against current repository contracts. Only associate repositories I explicitly select. For each selected CLI, verify its pinned toolchain, run the profile's isolated checks and record fresh-task smoke commands.
 
 Follow the policy's security, variable scope, repository authorization and validation requirements. Do not expose secrets, modify business repositories, publish, merge, release or deploy. Report the Manifest SHA, actual changes, validation results, blockers and exact manual Owner actions; save for my review and provide fresh-task verification steps.
 ```
@@ -29,7 +29,7 @@ https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_ENVIRONMENT_VA
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_PROFILE_DETAILS.md
 If required policy is inaccessible, stop and ask me to provide it; do not expand network access.
 
-Inventory actual configuration and compare it with the current desired state. Identify what to add, change, remove or retain across repositories, tools, Install Script, Start Skill, variables, secret requests, network rules and validation. Apply only necessary safe changes; preserve unfinished work, compatible tools, shared assets and approved exceptions. Remove obsolete items only after proving they are unused and migration prerequisites are met; report changes requiring my approval or UI access rather than guessing. Revalidate affected repositories and report an explicit no-op if already compliant.
+Inventory actual configuration and compare it with the current desired state. Identify what to add, change, remove or retain across repositories, tools, Install Script, Start Skill, variables, secret requests, network rules and validation. Apply only necessary safe changes; preserve unfinished work, compatible tools, shared assets and approved exceptions. Remove obsolete items only after proving they are unused and migration prerequisites are met; report changes requiring my approval or UI access rather than guessing. For newly selected CLI repositories, reconcile project-scoped tools and locked dependencies, run the profile's isolated checks and record fresh-task smoke commands. Revalidate affected repositories and report an explicit no-op if already compliant.
 
 Follow the policy's security, variable scope, repository authorization and validation requirements. Do not expose secrets, modify business repositories, publish, merge, release or deploy. Report the Manifest SHA, actual changes, validation results, blockers and exact manual Owner actions; save for my review and provide fresh-task verification steps.
 ```

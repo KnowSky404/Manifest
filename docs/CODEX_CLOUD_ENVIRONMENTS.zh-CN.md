@@ -13,7 +13,7 @@
 | `web-dev` | PureTools、WebTweaks、today-eat-what、PitchLab | Bun、Git、cf 所需通用 Node.js；按需 Wrangler、浏览器依赖。 |
 | `flaremail-dev` | 仅 FlareMail | Bun、兼容的 Node.js、项目本地 Wrangler/Miniflare、按需 SQLite 工具及浏览器测试。 |
 | `network-dev` | SingDeck、sing-box-vps、ProxyKit、ProxyKit-Console、ProxyKit-Gateway、SubMan、FlareTuner、reality-target-checker、Wayvex（核实实际仓库名称与归属） | 按需 Go、Python、Bun、Wayvex 项目固定 Rust/Cargo/rustfmt/clippy、ShellCheck、shfmt、Bats、jq、yq、固定 sing-box；SingDeck 按需增加项目本地前端/Buf 及浏览器工具。 |
-| `general-dev` | Manifest 及明确选中的文档、工具仓库 | Git、Bash、jq；按需 Python、Bun、gh、Pandoc、yq、ShellCheck。 |
+| `general-dev` | Manifest、`KnowSky404/creator-cli` 及其他明确选中的文档、工具仓库 | Git、Bash、jq；按需 Python、Bun、gh、Pandoc、yq、ShellCheck。 |
 | `native-dev-windows` | 仅 Pinora（`main`） | 仓库固定 .NET SDK、NuGet、Python；按需 PowerShell Core。 |
 | `distribution-dev` | homebrew-tap、scoop-bucket | 通用 Git/gh/cf/Node.js；按需 Bash、jq、Python/Bun、PowerShell Core、Ruby、归档及 SHA-256 工具。 |
 
@@ -39,7 +39,7 @@ Wayvex 按网络内核职责归属 network-dev。当前仓库已声明 Rust 路�
 
 ### general-dev
 
-Markdown 与链接检查、脚本、Skills、工作流、临时 HOME 下的 Dotfiles 验证。不得执行真实多主机同步、SSH 部署、生产凭证访问或全局配置改动。
+Markdown 与链接检查、脚本、Skills、工作流、临时 HOME 下的 Dotfiles 验证。明确选中 `creator-cli` 时，按 [CLI 验收要求](CODEX_CLOUD_PROFILE_DETAILS.md#general-dev) 使用 Bun 和合成样例验证，无需新增发布凭据或调用真实平台接口。不得执行真实多主机同步、SSH 部署、生产凭证访问或全局配置改动。
 
 ### distribution-dev
 

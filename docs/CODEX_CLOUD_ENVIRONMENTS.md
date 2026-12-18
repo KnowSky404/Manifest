@@ -13,7 +13,7 @@ This standard defines reusable development environments, not always-on hosts or 
 | `web-dev` | PureTools, WebTweaks, today-eat-what, PitchLab | Bun, Git, shared Node.js for cf; Wrangler and browser dependencies as needed. |
 | `flaremail-dev` | FlareMail only | Bun, compatible Node.js, project-local Wrangler/Miniflare, SQLite tooling and browser tests as required. |
 | `network-dev` | SingDeck, sing-box-vps, ProxyKit, ProxyKit-Console, ProxyKit-Gateway, SubMan, FlareTuner, reality-target-checker, Wayvex (verify canonical repository names/owners) | Go, Python, Bun, project-pinned Rust/Cargo/rustfmt/clippy for Wayvex, ShellCheck, shfmt, Bats, jq, yq, pinned sing-box; SingDeck adds project-local frontend/Buf and browser tooling as needed. |
-| `general-dev` | Manifest and explicitly selected documentation/tooling repositories | Git, Bash, jq; Python, Bun, gh, Pandoc, yq and ShellCheck when needed. |
+| `general-dev` | Manifest, `KnowSky404/creator-cli` and other explicitly selected documentation/tooling repositories | Git, Bash, jq; Python, Bun, gh, Pandoc, yq and ShellCheck when needed. |
 | `native-dev-windows` | Pinora (`main`) only | Repository-pinned .NET SDK, NuGet, Python; PowerShell Core as needed. |
 | `distribution-dev` | homebrew-tap, scoop-bucket | Shared Git/gh/cf/Node.js; Bash, jq, Python/Bun, PowerShell Core, Ruby, archive and SHA-256 tools as needed. |
 
@@ -39,7 +39,7 @@ Wayvex belongs to network-dev by core functionality. Its repository currently de
 
 ### general-dev
 
-Markdown/link checks, scripts, skills, workflow and dotfile validation using temporary homes. No real multi-host sync, SSH deployment, production secrets or global configuration changes.
+Markdown/link checks, scripts, skills, workflow and dotfile validation using temporary homes. When explicitly selected, validate `creator-cli` as a Bun CLI with synthetic fixtures only. Follow the [CLI checks](CODEX_CLOUD_PROFILE_DETAILS.md#general-dev) without adding publishing credentials or live provider access. No real multi-host sync, SSH deployment, production secrets or global configuration changes.
 
 ### distribution-dev
 

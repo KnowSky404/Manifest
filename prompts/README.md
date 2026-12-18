@@ -4,7 +4,7 @@ Reusable English-only prompts for authorized AI-assisted tasks. Each prompt has 
 
 ## Personal custom instructions
 
-Choose [Dot](dot/custom-instructions.md) or [Codex Cloud](codex/custom-instructions.md). See the [Tarot Protocol](../docs/TAROT_PROTOCOL.md) for role names, setup and differences.
+Choose [Dot](dot/custom-instructions.md) or the shared [Codex Web and local Codex instructions](codex/custom-instructions.md). See the [Tarot Protocol](../docs/TAROT_PROTOCOL.md) for role names, setup and differences.
 
 ## Codex
 

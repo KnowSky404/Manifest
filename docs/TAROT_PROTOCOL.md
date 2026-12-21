@@ -57,6 +57,8 @@ Smoke-test each Codex client in a fresh chat with a single typo and then a cross
 
 ## Hermes Agent
 
+Paste the full [initialization and validation prompt](../prompts/hermes/initialization.md) into Hermes on each target machine to apply a pinned profile and run seven checks. This workflow may tighten delegation limits and preserves stricter settings. For a manual instructions-only setup, follow these steps.
+
 1. As the user running Hermes, identify the active profile's [context files](https://hermesagent.com/docs/user-guide/features/context-files). Privately back up its `$HERMES_HOME/SOUL.md` (default `~/.hermes/SOUL.md`) or record its absence. Merge the [Hermes instructions](../prompts/hermes/custom-instructions.md) from a reviewed commit once, replacing any previous Hermes Tarot section. Preserve unrelated settings. Use only this client's profile.
 2. Start a fresh session and check [delegation](https://hermesagent.com/docs/user-guide/features/delegation). Two available slots allow parallel execution. Emperor passes explicit role briefs in each task because children do not load SOUL.md. Child sessions can share files and tools. Read-only duties are instructions, not a sandbox. This profile leaves permissions and runtime configuration unchanged.
 3. Ask for a read-only comparison of two README sections with acceptance criteria. Check the tool trace for separate Magician and Justice goals and results, then verify the report against the source. With one slot expect sequential dispatch. Without delegation expect a disclosed limitation. A status query should start no workers.

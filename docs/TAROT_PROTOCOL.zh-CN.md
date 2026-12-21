@@ -79,6 +79,8 @@
 
 ## Hermes Agent
 
+在目标机器的 Hermes 会话中粘贴完整的[初始化与验证提示词](../prompts/hermes/initialization.md)，即可按固定版本初始化当前 Profile并执行七项验收。该流程可收紧委派上限，保留已有的更严格限制。仅需手动合入个人指令时，按以下步骤操作。
+
 1. 使用运行 Hermes 的账号，确认当前配置对应的[上下文文件](https://hermesagent.com/docs/user-guide/features/context-files)。私下备份 `$HERMES_HOME/SOUL.md`（默认 `~/.hermes/SOUL.md`），原文件不存在时记录这一点。从已审阅的提交中合入 [Hermes 英文指令](../prompts/hermes/custom-instructions.md)，已有同名章节时替换，保留其他设置。每个客户端只使用自己的指令。
 2. 开启新会话，检查[子代理委派能力](https://hermesagent.com/docs/user-guide/features/delegation)。有两个空闲名额时可并行执行。子代理不会加载 SOUL.md，皇帝须逐项传入角色和任务说明。子代理可能共享文件与工具，只读要求属于行为约束，无法提供沙箱隔离。此配置不调整权限和运行参数。
 3. 让 Hermes 只读比较 README 的两个章节并列出验收条件。核对工具记录中魔术师和正义各自的目标与结果，再对照原文检查交付。只有一个名额时应串行委派，无法委派时应说明限制。单独查询进度不应启动新代理。

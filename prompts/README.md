@@ -6,6 +6,10 @@ Reusable English-only prompts for authorized AI-assisted tasks. Each prompt has 
 
 Choose [Dot](dot/custom-instructions.md), [Hermes Agent](hermes/custom-instructions.md) or the shared [Codex Web and local Codex instructions](codex/custom-instructions.md). See the [Tarot Protocol](../docs/TAROT_PROTOCOL.md) for role names, setup and differences.
 
+## Hermes Agent
+
+Paste the full [initialization and validation prompt](hermes/initialization.md) into Hermes on each target machine. It installs the pinned personal profile and checks native delegation. Use [custom instructions](hermes/custom-instructions.md) alone for a manual merge.
+
 ## Codex
 
 | Prompt | Purpose |

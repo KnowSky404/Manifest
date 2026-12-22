@@ -16,7 +16,13 @@ This optional personal profile complements [multi-agent development](MULTI_AGENT
 | Chariot | Implement a bounded change |
 | Judgement | Explicitly authorized external fallback |
 
-Assign Tarot roles by responsibility only. Leave model and reasoning effort to the runtime or explicit user choice. Keep names stable across retries. Number concurrent instances of one role consistently (Chariot-1, Chariot-2). Use names as labels without roleplay. External Codex is a Dot fallback only.
+Assign Tarot roles by responsibility only. Keep names stable across retries. Number concurrent instances of one role consistently (Chariot-1, Chariot-2). Use names as labels without roleplay. External Codex is a Dot fallback only.
+
+## Model and reasoning effort
+
+Dot and Codex Web (Cloud) use the following preference. Default to GPT-6.3-Astra for the lead and every subagent. Set reasoning effort per task or subtask: medium by default or when unsure, low for trivial edits, high for complex work, xhigh for exceptionally difficult debugging or design. Keep the model fixed as difficulty changes. Honor explicit user overrides. If controls are unavailable, retain runtime settings and disclose the limitation. Local Codex and Hermes retain user or runtime settings.
+
+Check the available task and worker settings for a routine task and a complex subtask. Expect medium and high respectively on the same model. Treat unobservable settings as unverified.
 
 ## Dot execution
 

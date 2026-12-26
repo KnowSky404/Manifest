@@ -66,6 +66,8 @@ The [English-only prompt entry points](../prompts/codex/cloud-environments/READM
 - Use dependency inputs (manifests, locks, toolchain and platform) as cache keys. On change or missing state, validate the current toolchain and restore from current locked inputs as needed. Record success only after verification. A failed restore, incompatible pin or invalid artifact checksum blocks the affected operation. Preserve integrity checks and report incomplete validation.
 - In isolation, check unchanged inputs, a source-only commit without Manifest access, a valid lockfile update and inconsistent locked inputs. Expect reuse, reuse, refresh and a visible failure respectively. Report untested cases.
 
+For existing environments, [universal reconciliation](../prompts/codex/cloud-environments/universal-reconciliation.md) detects the profile and saves safe edits for review. [Configuration generation](../prompts/codex/cloud-environments/configuration-generation.md) uses the same checks without applying changes and returns two complete inline replacements. Review hidden settings before replacing either field.
+
 ### Sync before development
 
 Include this procedure in the Start Skill and task instructions. Run it at development startup, on resume or checkout refresh, and before branching or editing if no successful check covers the current checkout. Keep installation, configuration audits and service-only startup independent of remote Git. Use disposable repositories for setup tests.

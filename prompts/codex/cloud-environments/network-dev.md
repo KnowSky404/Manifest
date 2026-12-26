@@ -7,15 +7,17 @@ Paste the relevant English prompt into the Cloud environment setup conversation,
 ```text
 Initialize this Codex Cloud Environment as network-dev.
 
-Read the latest reviewed main revision of Manifest (or the reviewed commit I explicitly specify). Resolve and record one commit SHA, then read all three documents at that same revision, including the network-dev profile and applicable linked standards:
+Read the latest reviewed main revision of Manifest (or the reviewed commit I explicitly specify). Use one consistent snapshot for setup. Record its SHA when available, otherwise record the source and revision uncertainty. Read these documents from that snapshot, including the network-dev profile and applicable linked standards:
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_ENVIRONMENTS.md
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_ENVIRONMENT_VARIABLES.md
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_PROFILE_DETAILS.md
-If required policy is inaccessible, stop and ask me to provide it; do not expand network access.
+Use a reviewed local or supplied copy if needed. Never substitute another revision for an explicit pin. If required policy is missing, continue read-only inventory and request it before dependent changes. Do not expand network access.
+
+Keep Install Script and Start Skill independent of Manifest access and historical SHAs or file hashes. Check the current checkout. Refresh stale dependencies from current locked inputs and reuse valid installs. Preserve explicit task pins, toolchain constraints, frozen installs and trusted artifact checksums. Report failures for affected checks.
 
 Inspect the selected repositories and current environment. Apply the required baseline, configure an idempotent Install Script and Start Skill, and validate the actual setup against current repository contracts. Only associate repositories I explicitly select.
 
-Follow the policy's security, variable scope, repository authorization and validation requirements. Do not expose secrets, modify business repositories, publish, merge, release or deploy. Report the Manifest SHA, actual changes, validation results, blockers and exact manual Owner actions; save for my review and provide fresh-task verification steps.
+Follow the policy's security, variable scope, repository authorization and validation requirements. Do not expose secrets, modify business repositories, publish, merge, release or deploy. Report the Manifest source and available SHA, actual changes, validation results, blockers and exact manual Owner actions; save for my review and provide fresh-task verification steps.
 ```
 
 ## Incremental update
@@ -23,13 +25,17 @@ Follow the policy's security, variable scope, repository authorization and valid
 ```text
 Reconcile this existing Codex Cloud Environment as network-dev.
 
-Read the latest reviewed main revision of Manifest (or the reviewed commit I explicitly specify). Resolve and record one commit SHA, then read all three documents at that same revision, including the network-dev profile and applicable linked standards:
+Read the latest reviewed main revision of Manifest (or the reviewed commit I explicitly specify). Use one consistent snapshot for setup. Record its SHA when available, otherwise record the source and revision uncertainty. Read these documents from that snapshot, including the network-dev profile and applicable linked standards:
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_ENVIRONMENTS.md
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_ENVIRONMENT_VARIABLES.md
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_PROFILE_DETAILS.md
-If required policy is inaccessible, stop and ask me to provide it; do not expand network access.
+Use a reviewed local or supplied copy if needed. Never substitute another revision for an explicit pin. If required policy is missing, continue read-only inventory and request it before dependent changes. Do not expand network access.
+
+Keep Install Script and Start Skill independent of Manifest access and historical SHAs or file hashes. Check the current checkout. Refresh stale dependencies from current locked inputs and reuse valid installs. Preserve explicit task pins, toolchain constraints, frozen installs and trusted artifact checksums. Report failures for affected checks.
+
+Inspect both scripts for stale snapshot comparisons and replace them with current input checks. Verify that a source-only commit can start and a changed lockfile triggers locked validation in isolation.
 
 Inventory actual configuration and compare it with the current desired state. Identify what to add, change, remove or retain across repositories, tools, Install Script, Start Skill, variables, secret requests, network rules and validation. Apply only necessary safe changes; preserve unfinished work, compatible tools, shared assets and approved exceptions. Remove obsolete items only after proving they are unused and migration prerequisites are met; report changes requiring my approval or UI access rather than guessing. Revalidate affected repositories and report an explicit no-op if already compliant.
 
-Follow the policy's security, variable scope, repository authorization and validation requirements. Do not expose secrets, modify business repositories, publish, merge, release or deploy. Report the Manifest SHA, actual changes, validation results, blockers and exact manual Owner actions; save for my review and provide fresh-task verification steps.
+Follow the policy's security, variable scope, repository authorization and validation requirements. Do not expose secrets, modify business repositories, publish, merge, release or deploy. Report the Manifest source and available SHA, actual changes, validation results, blockers and exact manual Owner actions; save for my review and provide fresh-task verification steps.
 ```

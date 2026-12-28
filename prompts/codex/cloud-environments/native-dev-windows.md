@@ -13,7 +13,7 @@ https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_ENVIRONMENT_VA
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_PROFILE_DETAILS.md
 Use a reviewed local or supplied copy if needed. Never substitute another revision for an explicit pin. If required policy is missing, continue read-only inventory and request it before dependent changes. Do not expand network access.
 
-Keep Install Script and Start Skill independent of Manifest access and historical SHAs or file hashes. Check the current checkout. Refresh stale dependencies from current locked inputs and reuse valid installs. Preserve explicit task pins, toolchain constraints, frozen installs and trusted artifact checksums. Report failures for affected checks.
+Keep Install Script and Start Skill independent of Manifest access and historical SHAs or file hashes. Embed the baseline's "Sync before development" procedure in the Start Skill for development startup, resume and refresh before dependency checks. Test it only in disposable repositories during setup. Refresh stale dependencies from current locked inputs and reuse valid installs. Preserve explicit task pins, toolchain constraints, frozen installs and trusted artifact checksums. Report failures for affected checks.
 
 Inspect the selected repositories and current environment. Apply the required baseline, configure an idempotent Install Script and Start Skill, and validate the actual setup against current repository contracts. Only associate repositories I explicitly select.
 
@@ -33,7 +33,7 @@ https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_ENVIRONMENT_VA
 https://github.com/KnowSky404/Manifest/blob/main/docs/CODEX_CLOUD_PROFILE_DETAILS.md
 Use a reviewed local or supplied copy if needed. Never substitute another revision for an explicit pin. If required policy is missing, continue read-only inventory and request it before dependent changes. Do not expand network access.
 
-Keep Install Script and Start Skill independent of Manifest access and historical SHAs or file hashes. Check the current checkout. Refresh stale dependencies from current locked inputs and reuse valid installs. Preserve explicit task pins, toolchain constraints, frozen installs and trusted artifact checksums. Report failures for affected checks.
+Keep Install Script and Start Skill independent of Manifest access and historical SHAs or file hashes. Embed the baseline's "Sync before development" procedure in the Start Skill for development startup, resume and refresh before dependency checks. Test it only in disposable repositories during setup. Refresh stale dependencies from current locked inputs and reuse valid installs. Preserve explicit task pins, toolchain constraints, frozen installs and trusted artifact checksums. Report failures for affected checks.
 
 Inspect both scripts for stale snapshot comparisons and replace them with current input checks. Verify that a source-only commit can start and a changed lockfile triggers locked validation in isolation.
 

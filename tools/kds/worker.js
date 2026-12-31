@@ -1,36 +1,43 @@
 import design from "./design.html";
 import guide from "../../docs/DESIGN_SYSTEM.zh-CN.md";
-import { catalog, css } from "./palettes.js";
+import webGuide from "../../docs/WEB_DESIGN.zh-CN.md";
+import { catalog, css, library } from "./palettes.js";
 import page from "./index.html";
 import second from "./round-2.html";
 import third from "./round-3.html";
 
 const styles = Object.fromEntries(
-  Object.entries(catalog.palettes).map(([id, p]) => [id, css(id, p)]),
+  Object.entries(library.palettes).map(([id, p]) => [id, css(id, p)]),
 );
-const rules = guide
-  .split(/^## /m)
-  .slice(1)
-  .map((section) => {
-    const [name, ...lines] = section.trim().split("\n");
-    return [
-      name,
-      lines
-        .filter((l) => l && !l.startsWith("| ---") && !l.startsWith("| 场景"))
-        .map((l) =>
-          l.startsWith("| ")
-            ? l
-                .split("|")
-                .filter(Boolean)
-                .map((c) => c.trim())
-                .join(" · ")
-            : l.replace(/^- /, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
-        )
-        .join("\n\n"),
-    ];
-  });
+const sections = (guide) =>
+  guide
+    .split(/^## /m)
+    .slice(1)
+    .map((section) => {
+      const [name, ...lines] = section.trim().split("\n");
+      return [
+        name,
+        lines
+          .filter((l) => l && !l.startsWith("| ---") && !l.startsWith("| 场景"))
+          .map((l) =>
+            l.startsWith("| ")
+              ? l
+                  .split("|")
+                  .filter(Boolean)
+                  .map((c) => c.trim())
+                  .join(" · ")
+              : l.replace(/^- /, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
+          )
+          .join("\n\n"),
+      ];
+    });
 const home = design.replace("__KDS_DATA__", () =>
-  JSON.stringify({ ...catalog, styles, rules }).replaceAll("<", "\\u003c"),
+  JSON.stringify({
+    ...library,
+    styles,
+    rules: sections(guide),
+    web: sections(webGuide),
+  }).replaceAll("<", "\\u003c"),
 );
 const pages = new Map([
   ["/", home],
@@ -52,13 +59,30 @@ export default {
       body = JSON.stringify(catalog, null, 2);
       type = "application/json";
     }
+    if (path === "/library.json") {
+      body = JSON.stringify(library, null, 2);
+      type = "application/json";
+    }
+    const item = path.match(/^\/library\/([a-z]+)\.(json|css)$/);
+    if (item && Object.hasOwn(library.palettes, item[1])) {
+      const [, slug, ext] = item;
+      type = ext === "css" ? "text/css" : "application/json";
+      body =
+        ext === "css"
+          ? styles[slug]
+          : JSON.stringify(
+              { version: library.version, ...library.palettes[slug] },
+              null,
+              2,
+            );
+    }
     const match = path.match(/^\/palettes\/([a-z]+)\.(json|css)$/);
     if (match && Object.hasOwn(catalog.palettes, match[1])) {
       const [, id, ext] = match;
       type = ext === "css" ? "text/css" : "application/json";
       body =
         ext === "css"
-          ? styles[id]
+          ? css(id, catalog.palettes[id])
           : JSON.stringify(
               { version: catalog.version, id, ...catalog.palettes[id] },
               null,

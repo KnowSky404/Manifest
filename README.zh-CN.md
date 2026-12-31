@@ -16,7 +16,7 @@ Manifest 是用于集中管理个人开发环境及工程规范资产的仓库�
 | [工程规范](docs/README.md) | 版本化的工程政策与约定 |
 | [提示词库](prompts/README.md) | 可复用的 AI 任务提示词，包括 Codex 工作流接入 |
 | [项目模板](templates/README.md) | 可复用工程配置与协作模板 |
-| [KDS 设计手册](tools/kds/) | 浏览配色与关联产品、导出颜色变量、查阅设计规范与体验偏好测评 |
+| [KDS 设计手册](tools/kds/) | [按任务选择内容型网站或工具型应用风格](docs/DESIGN_SYSTEM.zh-CN.md)，浏览配色与关联产品、导出颜色变量、查阅设计规范与体验偏好测评 |
 | [Wiki](https://github.com/KnowSky404/Manifest/wiki) | 补充知识库与导航 |
 
 ## 快速开始

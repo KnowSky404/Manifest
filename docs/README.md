@@ -18,9 +18,9 @@ Formal, versioned engineering policies. Adopt a reviewed commit and keep essenti
 | [Cloud profile details / 云端环境技术附录](CODEX_CLOUD_PROFILE_DETAILS.md) | Project-specific checks and migration safeguards / 专项验收与迁移安全规范 |
 | Software Distribution | [Read](SOFTWARE_DISTRIBUTION.md) | [阅读](SOFTWARE_DISTRIBUTION.zh-CN.md) |
 
-For UI work, follow initialization §4.1 and workflow §5.1. Use the [Codex UI/UX review prompt](../prompts/codex/ui-ux-review.md) to check an existing change.
+For UI work, choose content site or tool application per surface in KDS, then follow initialization §4.1 and workflow §5.1. Use the [Codex UI/UX review prompt](../prompts/codex/ui-ux-review.md) to check an existing change.
 
-界面项目按初始化规范第 4.1 节接入，按工作流第 5.1 节验收。已有改动可使用 [Codex UI/UX 审查提示词](../prompts/codex/ui-ux-review.md)。
+界面项目先按 KDS 为各界面选择内容型网站或工具型应用风格，再按初始化规范第 4.1 节接入，按工作流第 5.1 节验收。已有改动可使用 [Codex UI/UX 审查提示词](../prompts/codex/ui-ux-review.md)。
 
 For copyable adoption prompts, see the [prompt library](../prompts/README.md).
 

@@ -13,7 +13,7 @@
 ## UI/UX acceptance
 
 <!-- No UI impact: give a short reason and omit the fields below. Otherwise link existing evidence or fill them in. -->
-- Task, local KDS reference, affected platforms and exceptions:
+- Task, local KDS reference, style per surface (content site or tool application), transition checks if mixed, affected platforms and exceptions:
 - Revision, viewport, theme, input and sanitized baseline vs. result (or new-screen spec):
 - Interaction, accessibility and recovery checks with expected vs. observed results:
 - Verdicts (pass / fail / pending / N/A with reason) for build, rendering, interaction, device and user acceptance:

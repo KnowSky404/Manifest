@@ -1072,7 +1072,7 @@
       render();
       if (!a || !b || a.family !== b.family) scrollTo(0, 0);
     });
-    render();
+    document.addEventListener("DOMContentLoaded", render, { once: true });
   </script>
   <style>
     .switches {

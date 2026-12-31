@@ -13,6 +13,12 @@ Use existing issue or PR fields where possible. Remove unused sections and repla
 | --- | --- | --- | --- | --- |
 | AC-01 | Invalid input leaves stored data unchanged | Negative integration test | Awaiting integration | Pending |
 
+## UI/UX scope (omit if unaffected)
+
+- Local KDS baseline, affected task, platforms, inputs and approved exceptions:
+- Matched baseline or new-screen spec, fixtures, windows, themes and text sizes:
+- Add acceptance rows above for rendering, accessibility and relevant failure/recovery paths. Include expected state and how to verify it. Keep unavailable checks pending.
+
 ## Assignments
 
 | Task | Owner | Depends on | Exclusive writes | Deliverable and check | Criteria | Status |

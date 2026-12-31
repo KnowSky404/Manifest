@@ -2,7 +2,7 @@
 
 English | [简体中文](AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md)
 
-Status: recommended shared baseline · Version: 1.3.0
+Status: recommended shared baseline · Version: 1.4.0
 
 ## 1. Purpose and adoption
 
@@ -107,6 +107,16 @@ After a fix, locally verify the incremental diff, original finding and impacted 
 - Required checks must always emit a reliable final gate. Conditional jobs need explicit applicability and an aggregate gate that fails on missing, cancelled or failed required results; avoid a path-filtered workflow that leaves a required check pending. Do not let skipped jobs or a user-controlled risk label bypass safety checks. Use protected policy or trusted evaluation and conservative fallback for uncertain changes.
 - Configure branch protection/rulesets and actual required checks after verifying their names and behavior. Avoid mandatory approvals impossible for a solo maintainer; no admin bypass or auto-merge that ignores required review. If AI review is only a comment, document how the authorized merge actor verifies it; don't claim GitHub enforces it without a real gate.
 - Record check name, command, result, head/base or integration SHA, environment/toolchain and relevant inputs. Reuse evidence only when inputs and dependencies are equivalent; run affected checks if changed. Verify the actual integration result, not just an isolated branch. Unavailable or flaky checks are not passes.
+
+### 5.1 UI/UX acceptance
+
+Adopt [KDS](DESIGN_SYSTEM.md) per [initialization section 4.1](PROJECT_INITIALIZATION.md). Assess actual impact, including UI changes caused by data, state, copy or input behavior. When there is no UI impact, briefly explain why and continue other applicable checks. Section 3 risk classification still applies.
+
+1. **Define outcomes.** Identify the task, baseline, platforms, inputs and observable criteria. Use synthetic data. Compare existing screens before and after with matching data, theme, viewport and text size. Evaluate new screens against the spec and actual rendering.
+2. **Inspect rendering.** Open the integrated UI. Cover affected narrow and wide windows, supported themes, enlarged text and long content. Check hierarchy, spacing, occlusion, accessible icon names, focus and keyboard or touch alternatives. Check reduced motion for animation changes.
+3. **Exercise the task.** Run the normal path and relevant empty, loading, failure, retry, cancel, undo and return paths. Apply KDS checks for state restoration and destructive actions. Prefer reproducible assertions for stable behavior. Record gesture or motion steps and outcomes with sanitized recordings where useful.
+4. **Attach evidence.** Per criterion, record revision, environment, viewport, theme, input, expected and observed results and verdict. Link sanitized captures, recordings or reproducible observation logs. Separate build and automation, rendered inspection, interactions, physical devices and user acceptance. Web simulations cannot establish native behavior.
+5. **Decide.** Mark each item pass, fail, pending or N/A with a reason. Without rendering, mark visual review pending and give limitations and minimal retest steps. Build success alone cannot establish UX acceptance. Do not claim merge readiness with failed or pending required criteria. Recheck affected items after fixes. Templates alone create no required GitHub checks.
 
 ## 6. Candidate and release management
 

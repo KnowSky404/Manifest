@@ -2,7 +2,7 @@
 
 English · [简体中文](DESIGN_SYSTEM.zh-CN.md)
 
-First edition for review. Adopt per project on web, mobile and desktop. Measurements come from web samples. Use native metrics, type scaling and accessibility settings on each platform. Preserve product branding and platform conventions.
+Shared baseline · 1.0.0. Adopt per project on web, mobile and desktop. Measurements come from web samples. Use native metrics, type scaling and accessibility settings on each platform. Preserve product branding and platform conventions.
 
 ## Visuals and navigation
 
@@ -33,6 +33,8 @@ Anchor a separate popover to the trigger above or below the original message row
 Identify the target and irreversible consequence. Label both Cancel and Permanently delete. Focus Cancel initially. Cancel, Escape and outside activation dismiss the popover and restore trigger focus. Only explicit confirmation executes deletion.
 
 ## Adoption and verification
+
+Use [initialization section 4.1](PROJECT_INITIALIZATION.md) for adoption and [workflow section 5.1](AI_NATIVE_DEVELOPMENT_WORKFLOW.md) for evidence and verdicts. An optional [Codex review prompt](../prompts/codex/ui-ux-review.md) is available.
 
 Record a reviewed Manifest commit, applicable flows, platform exceptions and evidence locally. Pilot one frequent flow before expanding. Use synthetic data. Report builds, rendered checks and physical-device tests separately.
 

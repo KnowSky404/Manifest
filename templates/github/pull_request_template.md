@@ -10,6 +10,15 @@
 
 <!-- Commands, results, head/base, environment and unavailable checks. -->
 
+## UI/UX acceptance
+
+<!-- No UI impact: give a short reason and omit the fields below. Otherwise link existing evidence or fill them in. -->
+- Task, local KDS reference, affected platforms and exceptions:
+- Revision, viewport, theme, input and sanitized baseline vs. result (or new-screen spec):
+- Interaction, accessibility and recovery checks with expected vs. observed results:
+- Verdicts (pass / fail / pending / N/A with reason) for build, rendering, interaction, device and user acceptance:
+- Gaps and retest steps (missing render = visual review pending):
+
 ## Review and disposition
 
 <!-- Local review evidence, required independent/remote/security reviews, findings and deferrals. -->

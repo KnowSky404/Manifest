@@ -13,4 +13,8 @@ Copy or adapt only applicable files from a reviewed Manifest commit. Do not over
 | [github/pull_request_template.md](github/pull_request_template.md) | .github/pull_request_template.md |
 | [profiles/README.md](profiles/README.md) | Profile-specific adaptation guidance |
 
+For graphical interfaces, adapt the AGENTS.md, task and PR fields together using [KDS](../docs/DESIGN_SYSTEM.md) and [workflow section 5.1](../docs/AI_NATIVE_DEVELOPMENT_WORKFLOW.md). Keep essential rules in the target repository.
+
+图形界面项目按 [KDS](../docs/DESIGN_SYSTEM.zh-CN.md) 和[工作流第 5.1 节](../docs/AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md)一起适配 AGENTS.md、任务与 PR 字段，将必要规则保留在目标仓库。
+
 CI, ignore rules, lockfiles and dependency automation must match actual project tooling; do not install a generic workflow that cannot run. More stack-specific executable templates may be added once validated in real projects.

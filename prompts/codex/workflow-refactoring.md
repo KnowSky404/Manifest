@@ -13,10 +13,14 @@ Read the complete workflow, multi-agent standard and applicable project profiles
 https://github.com/KnowSky404/Manifest/blob/main/docs/AI_NATIVE_DEVELOPMENT_WORKFLOW.md
 https://github.com/KnowSky404/Manifest/blob/main/docs/MULTI_AGENT_DEVELOPMENT.md
 https://github.com/KnowSky404/Manifest/blob/main/docs/PROJECT_PROFILES.md
+https://github.com/KnowSky404/Manifest/blob/main/docs/DESIGN_SYSTEM.md
+https://github.com/KnowSky404/Manifest/blob/main/docs/PROJECT_INITIALIZATION.md
 
 Resolve and record one immutable commit SHA and read all standards at that revision. If inaccessible, stop and ask me to provide it; do not broaden access.
 
 Audit the current repository against the full standard, including local agent instructions, executable safeguards and evidence-based instruction governance. Reconcile actual and desired state: identify what to add, change, remove or retain. Preserve the existing stack, business behavior, protected requirements, stronger controls, unfinished work and authorization boundaries. Do not weaken gates to complete the migration or delete uncertain instructions without the required evidence. Follow the standard's evaluation budget and report blocked or staged work honestly.
+
+For existing interfaces, compare the adopted KDS revision with the reviewed target. Preserve approved branding, behavior and exceptions. Report conflicts and scope migration to the requested workflow changes. Apply KDS per initialization section 4.1 and workflow section 5.1 at that same SHA. Keep essential rules, preview steps and evidence fields local in the guide, AGENTS.md, spec and PR process. Pilot an applicable flow and verify that missing rendering stays pending. Record a reason for N/A when there is no graphical UI. Do not redesign products as part of adoption.
 
 Apply spec-driven delegation to this task and retain the essential rules locally for future work. Assess complexity separately from risk. For separable C2/C3 work, delegate independent tasks by default when supported and authorized. Assign one lead, explicit write scopes and acceptance criteria. Verify integrated results, preserve independent gates and report any fallback. Exercise the coordination scenarios and distinguish simulations from observed execution.
 

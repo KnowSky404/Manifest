@@ -1,12 +1,12 @@
 # KDS · Design handbook / 设计手册
 
-[Color library / 配色库](https://kds.knowsky404.com/) · [Guidelines / 规范](https://kds.knowsky404.com/#guide) · [Surveys / 测评](https://kds.knowsky404.com/#tests)
+[Color library / 配色库](https://kds.knowsky404.com/) · [Case study / 设计案例](https://kds.knowsky404.com/#cases) · [Guidelines / 规范](https://kds.knowsky404.com/#guide) · [Surveys / 测评](https://kds.knowsky404.com/#tests)
 
 ## Handbook navigation / 手册导航
 
-The desktop Web view uses an icon rail and a four-column grid where space permits. Tablets use a top capsule and phones use a floating bottom bar. Press / or Ctrl/Command + K on the gallery to search names, products and HEX values. Open a palette in the centered dialog and use Esc or Back to return. A direct URL can be closed with Esc or the close button. The guide version comes from the bundled KDS standard.
+The handbook follows [ziteng.li](https://ziteng.li/) with centered text navigation, a monochrome canvas and hairline dividers. Narrow screens keep the menu in a second header row. This content-site layout is scoped to the handbook. KDS app defaults and survey answers stay unchanged. Press / or Ctrl/Command + K on the gallery to search names, products and HEX values. Open a palette in the centered dialog and use Esc or Back to return. A direct URL can be closed with Esc or the close button. The guide version comes from the bundled KDS standard.
 
-桌面采用侧边图标栏与响应式四列网格，平板使用顶部胶囊，手机使用悬浮底栏。在配色库按 / 或 Ctrl/Command + K 打开独立搜索浮窗。详情支持 Esc 关闭与浏览器返回。收藏和外观沿用旧存储键。存储受限时可重试，当前页面仍可使用。
+手册参考 [ziteng.li](https://ziteng.li/) 的黑白底色、细线分区和顶部文字菜单，窄屏将菜单移至页头第二行。仅手册采用此内容站布局，应用默认规范和测评结果保持不变。在配色库按 / 或 Ctrl/Command + K 打开独立搜索浮窗。详情支持 Esc 关闭与浏览器返回。收藏和外观沿用旧存储键。存储受限时可重试，当前页面仍可使用。
 
 ## Color library / 配色库
 
@@ -19,6 +19,11 @@ Browse by color. Select a swatch to copy its HEX value or open a name for role v
 | [Forest Green · 森林绿](https://kds.knowsky404.com/#forest) | [Pinora Windows](https://github.com/KnowSky404/Pinora/blob/main/apps/windows/src/Pinora.App/App.xaml) · light brushes / 浅色画笔 | [Lightroom](https://helpx.adobe.com/lightroom/desktop/introduction/customize-lightroom-workspace.html) |
 | [Iris Violet · 声律紫](https://kds.knowsky404.com/#iris) | [PitchLab Web](https://github.com/KnowSky404/PitchLab/blob/main/src/styles/app.css) · themes / 明暗主题 | [Ableton Live](https://www.ableton.com/en/manual/first-steps/) |
 | [Mist Gray · 雾石灰](https://kds.knowsky404.com/#mist) | [FlareMail Web](https://github.com/KnowSky404/FlareMail/blob/main/src/app.css) · reading and actions / 阅读与操作 | [Outlook](https://support.microsoft.com/en-gb/outlook/mail/dark-mode-in-outlook) |
+| [Paper White · 纸白](https://kds.knowsky404.com/#paper) | [ziteng.li](https://ziteng.li/) · blog themes / 博客明暗主题 | [Navigation and layout / 导航与排版](https://kds.knowsky404.com/#cases) |
+
+Paper White uses the blog’s theme colors. Its border blends the translucent rule over the canvas. Action and selection pairings are KDS adaptations. The new palette is available in the library only, preserving the original survey order and legacy exports.
+
+纸白采用博客明暗主题色，边线按背景合成，操作与选中色由 KDS 组合。新增配色仅进入配色库，保留原测评顺序和旧版导出。
 
 Six candidates have no recorded adoption. Preview scenes do not imply usage. The site does not update product themes.
 

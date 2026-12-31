@@ -10,17 +10,16 @@
       box-sizing: border-box;
     }
     body {
-      --bg: #f8f8f8;
-      --surface: #fff;
-      --fg: #242424;
-      --sub: #63636a;
-      --line: #e6e6eb;
-      --tint: #eeeef0;
-      --accent: #7234df;
-      --soft: #f0eaff;
-      --on: white;
-      --shadow: 0 2px 4px #19193306, 0 5px 16px #19193307;
-      --rail: 76px;
+      --bg: #fff;
+      --surface: #f9f9f9;
+      --fg: #0d0d0d;
+      --sub: #5d5d5d;
+      --line: #0d0d0d1f;
+      --tint: #ededed;
+      --accent: var(--fg);
+      --soft: var(--tint);
+      --on: var(--bg);
+      --shadow: none;
       margin: 0;
       background: var(--bg);
       color: var(--fg);
@@ -30,20 +29,15 @@
         "Segoe UI",
         system-ui,
         sans-serif;
-      padding-left: var(--rail);
     }
     body.dark {
       color-scheme: dark;
-      --bg: #171719;
-      --surface: #222225;
-      --fg: #f3f3f3;
-      --sub: #b7b7c0;
-      --line: #39393e;
-      --tint: #303035;
-      --accent: #b08ded;
-      --soft: #392e50;
-      --on: black;
-      --shadow: 0 3px 12px #0002;
+      --bg: #0d0d0d;
+      --surface: #181818;
+      --fg: #f9f9f9;
+      --sub: #b9b9b9;
+      --line: #ffffff1f;
+      --tint: #212121;
     }
     [hidden] {
       display: none !important;
@@ -131,31 +125,40 @@
       line-height: 1.75;
     }
     .wrap {
-      width: 96%;
+      width: min(1200px, calc(100% - 64px));
       margin: auto;
-      max-width: 1640px;
     }
     header {
-      position: fixed;
-      left: 0;
+      position: sticky;
       top: 0;
-      bottom: 0;
-      width: var(--rail);
-      background: var(--surface);
-      border-right: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
       z-index: 4;
     }
-    .brand {
-      padding: 0;
-      color: var(--accent);
-      width: 44px;
+    .mast {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      height: 72px;
     }
-    .brand svg {
-      width: 28px;
+    .brand {
+      justify-self: start;
+      padding: 0;
+      font-weight: 700;
+      font-size: 17px;
+      gap: 10px;
+    }
+    .brand b,
+    .blogMark {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      background: var(--fg);
+      color: var(--bg);
+      border-radius: 7px;
+      font-size: 12px;
+      letter-spacing: -0.3px;
     }
     nav,
     .utilities,
@@ -177,26 +180,34 @@
       align-items: center;
       gap: 8px;
     }
-    nav,
-    .utilities {
-      flex-direction: column;
-      color: var(--sub);
-    }
     nav {
-      margin-top: 44px;
+      gap: 28px;
     }
     .utilities {
-      margin-top: auto;
+      justify-self: end;
+      gap: 0;
+    }
+    nav a {
+      padding: 0;
+      color: var(--sub);
+      border-radius: 0;
+      font-size: 15px;
+    }
+    nav a:hover,
+    nav a[aria-current] {
+      color: var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 9px;
+      text-decoration-thickness: 1.5px;
+      background: none;
     }
     .tool,
-    nav a,
     .bookmark {
       min-width: 44px;
       width: 44px;
       padding: 0;
       color: var(--sub);
     }
-    nav a[aria-current],
     .bookmark[aria-pressed="true"] {
       background: var(--soft);
       color: var(--accent);
@@ -290,7 +301,6 @@
         box-shadow 0.16s,
         transform 0.16s;
     }
-    .palette:hover,
     .test:hover {
       box-shadow: 0 4px 16px #14142318;
       transform: translateY(-2px);
@@ -311,12 +321,7 @@
     .gallery .swatches {
       height: clamp(136px, 11.8vw, 214px);
     }
-    .gallery .swatches button:first-child {
-      border-radius: 12px 0 0;
-    }
-    .gallery .swatches button:last-child {
-      border-radius: 0 12px 0 0;
-    }
+
     .swatches button:focus-visible {
       outline-offset: -5px;
       outline: 2px solid currentColor;
@@ -647,19 +652,26 @@
       display: grid;
       gap: 16px;
     }
+    #rules .spec {
+      background: none;
+      border-top: 1px solid var(--line);
+      border-radius: 0;
+    }
     .spec {
-      padding: 22px;
+      padding: 30px 0;
       display: grid;
-      grid-template-columns: 22% minmax(0, 760px);
+      grid-template-columns: 32% minmax(0, 760px);
       gap: 22px;
     }
     .spec p {
       white-space: pre-line;
+      overflow-wrap: anywhere;
+      font-size: 16px;
       color: var(--fg);
       line-height: 1.85;
     }
     .spec h3 {
-      font-size: 16px;
+      font-size: 21px;
     }
     .test {
       text-decoration: none;
@@ -727,37 +739,6 @@
       }
     }
     @media (max-width: 960px) {
-      body {
-        padding: 0;
-      }
-      header {
-        position: sticky;
-        top: 0;
-        height: 66px;
-        width: 100%;
-        flex-direction: row;
-        justify-content: space-between;
-        padding: 0 2%;
-        background: color-mix(in srgb, var(--surface) 88%, transparent);
-        backdrop-filter: blur(18px);
-        border: 0;
-        border-bottom: 1px solid var(--line);
-      }
-      nav,
-      .utilities {
-        flex-direction: row;
-        margin: 0;
-      }
-      nav {
-        border-radius: 32px;
-        padding: 4px;
-        gap: 6px;
-        background: var(--surface);
-        box-shadow: var(--shadow);
-      }
-      nav a {
-        border-radius: 24px;
-      }
       .title {
         margin: 16px 0;
       }
@@ -776,34 +757,6 @@
       }
     }
     @media (max-width: 580px) {
-      body {
-        padding-bottom: calc(92px + env(safe-area-inset-bottom));
-      }
-      header {
-        height: 56px;
-        position: static;
-        background: none;
-        backdrop-filter: none;
-        border: 0;
-        padding: 0 12px;
-      }
-      nav {
-        position: fixed;
-        bottom: calc(14px + env(safe-area-inset-bottom));
-        left: 50%;
-        transform: translateX(-50%);
-        gap: 14px;
-        background: color-mix(in srgb, var(--surface) 86%, transparent);
-        backdrop-filter: blur(22px) saturate(150%);
-        border: 1px solid var(--line);
-        box-shadow: 0 4px 26px #10102424;
-        padding: 6px;
-        transition: transform 0.16s;
-        z-index: 5;
-      }
-      nav.away:not(:focus-within) {
-        transform: translate(-50%, 150%);
-      }
       .wrap {
         width: calc(100% - 32px);
       }
@@ -894,34 +847,12 @@
       }
     }
     @media (max-width: 580px) {
-      .libraryTitle {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 4px;
-      }
-      .libraryTitle > div:first-child {
-        display: contents;
-      }
-      .libraryTitle .tools {
-        grid-area: 1/2;
-      }
-      .libraryTitle p {
-        grid-column: 1/-1;
-        font-size: 13px;
-        margin: 0;
-      }
       #matches {
         position: absolute;
         clip-path: inset(50%);
         width: 1px;
         height: 1px;
         overflow: hidden;
-      }
-      nav {
-        scroll-margin-bottom: 104px;
-      }
-      html {
-        scroll-padding-bottom: 96px;
       }
       .tabs button:focus-visible {
         outline-offset: -3px;
@@ -952,25 +883,287 @@
         max-width: calc(100vw - 12px);
       }
     }
+    .intro,
+    .caseRow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .intro {
+      padding: 44px 0 34px;
+      gap: 14px;
+    }
+    main h1 {
+      font-size: clamp(32px, 4vw, 50px);
+      letter-spacing: -1px;
+    }
+    main > .title {
+      margin: 56px 0 40px;
+    }
+    .intro p,
+    main > .title p {
+      color: var(--fg);
+      font-size: clamp(16px, 1.5vw, 20px);
+      margin-top: 14px;
+    }
+    .fan {
+      width: 230px;
+      flex-shrink: 0;
+    }
+    .librarybar {
+      border-block: 1px solid var(--line);
+      padding: 8px 0;
+      margin-bottom: 32px;
+    }
+    .tabs {
+      background: none;
+      padding: 0;
+      gap: 32px;
+    }
+    .tabs button {
+      padding: 0;
+      min-height: 44px;
+      font-weight: 400;
+      font-size: 15px;
+    }
+    .tabs button:hover,
+    .tabs button[aria-pressed="true"] {
+      color: var(--fg);
+      background: transparent;
+      box-shadow: none;
+      text-decoration: underline;
+      text-underline-offset: 8px;
+    }
+    .tabs small {
+      font-size: 11px;
+      text-decoration: none;
+      align-self: center;
+    }
+    .gallery {
+      gap: 24px;
+    }
+    .palette,
+    .palette:hover {
+      box-shadow: none;
+      border-radius: 0;
+      background: transparent;
+      border-bottom: 1px solid var(--line);
+    }
+    .gallery .swatches {
+      border-radius: 8px;
+      overflow: hidden;
+      height: clamp(130px, 11vw, 158px);
+      outline: 1px solid #8882;
+      outline-offset: -1px;
+    }
+    .gallery .swatches button:focus-visible {
+      outline-offset: -4px;
+    }
+    .caption {
+      padding: 0;
+    }
+    .caption a:hover strong {
+      text-decoration: underline;
+    }
+    .caption .bookmark {
+      margin-right: -8px;
+    }
+    .caseRow {
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      align-items: start;
+      padding: 48px 0;
+      gap: 7%;
+    }
+    .caseRow > div {
+      min-width: 0;
+    }
+    .caseRow h2 {
+      font-size: clamp(24px, 2.5vw, 32px);
+      margin: 10px 0 16px;
+    }
+    .caseRow p {
+      font-size: 17px;
+      color: var(--fg);
+      margin: 6px 0 24px;
+    }
+    .caseRow h3 {
+      font-size: 19px;
+    }
+    .blogDemo {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 5%;
+      margin: 14px 0;
+      container-type: inline-size;
+    }
+    .demoBar {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 14px;
+    }
+    .demoBar span {
+      margin-left: auto;
+      font-size: 12px;
+    }
+    .blogMark {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .blogDemo h2 {
+      font-size: clamp(24px, 6cqw, 34px);
+      margin: 26px 0 4px;
+    }
+    .motto {
+      font-size: clamp(17px, 4cqw, 22px);
+    }
+    .demoLinks,
+    .demoFoot {
+      border-top: 1px solid var(--rule);
+      padding: 12px 0;
+      margin-top: 24px;
+      color: var(--fine);
+      font-size: 13px;
+    }
+    @container (max-width:315px) {
+      .demoBar span {
+        display: none;
+      }
+      .demoLinks {
+        font-size: 11px;
+      }
+    }
+    @media (max-width: 760px) {
+      .wrap {
+        width: calc(100% - 32px);
+      }
+      .mast {
+        height: auto;
+        grid-template-columns: 1fr auto;
+      }
+      .brand,
+      .utilities {
+        height: 54px;
+      }
+      .brand {
+        font-size: 15px;
+      }
+      .brand b {
+        width: 30px;
+        height: 30px;
+      }
+      nav {
+        grid-row: 2;
+        grid-column: 1/-1;
+        justify-content: space-between;
+        gap: 0;
+      }
+      nav a {
+        font-size: 14px;
+      }
+      .fan {
+        width: 29%;
+        max-width: 136px;
+      }
+      .intro {
+        padding: 32px 0 26px;
+        display: grid;
+        grid-template-columns: 1fr 30%;
+        gap: 8px;
+      }
+      .intro > div {
+        display: contents;
+      }
+      .fan {
+        grid-area: 1/2;
+        width: 100%;
+        justify-self: end;
+      }
+      .intro p {
+        grid-column: 1/-1;
+        margin: 0;
+      }
+      main > .title {
+        margin: 32px 0 24px;
+      }
+      .caseRow {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 26px 0;
+      }
+      .caseRow p {
+        font-size: 16px;
+      }
+      .tabs {
+        gap: 14px;
+        width: auto;
+      }
+      .tabs button {
+        padding: 0;
+        gap: 3px;
+        font-size: 14px;
+      }
+      .librarybar {
+        gap: 0;
+        margin-bottom: 20px;
+        padding: 3px 0;
+      }
+      .librarybar .tools {
+        gap: 0;
+      }
+      .gallery {
+        gap: 18px;
+      }
+    }
+    @media (max-width: 520px) {
+      .tabs small {
+        display: none;
+      }
+      .tabs button {
+        min-width: 32px;
+      }
+      .tabs {
+        gap: 8px;
+      }
+    }
+    @media (max-width: 365px) {
+      .tabs {
+        gap: 4px;
+      }
+      .librarybar .tool {
+        width: 40px;
+        min-width: 40px;
+      }
+      .switch button {
+        padding: 0 7px;
+      }
+    }
   </style>
   <header>
-    <a class="brand" href="#library" aria-label="KDS 首页"
-      ><svg viewBox="0 0 28 28" fill="currentColor">
-        <path d="M1 1h8v11L18 1h10L17 14l11 13H18L9 16v11H1Z" /></svg
-    ></a>
-    <nav aria-label="主导航">
-      <a href="#library" id="colors" aria-label="配色库"></a
-      ><a href="#guide" id="guideTab" aria-label="设计规范"></a
-      ><a href="#tests" id="testsTab" aria-label="偏好测评"></a>
-    </nav>
-    <div class="utilities">
-      <button class="tool" id="theme"></button
-      ><a
-        class="tool"
-        id="git"
-        href="https://github.com/KnowSky404/Manifest/tree/main/tools/kds"
-        aria-label="GitHub"
-      ></a>
+    <div class="mast wrap">
+      <a class="brand" href="#library" aria-label="KDS 首页"
+        ><b>KDS</b>设计手册</a
+      >
+      <nav aria-label="主导航">
+        <a href="#library" id="colors">配色库</a
+        ><a href="#cases" id="caseTab">设计案例</a
+        ><a href="#guide" id="guideTab">设计规范</a
+        ><a href="#tests" id="testsTab">偏好测评</a>
+      </nav>
+      <div class="utilities">
+        <button class="tool" id="theme"></button
+        ><a
+          class="tool"
+          id="git"
+          href="https://github.com/KnowSky404/Manifest/tree/main/tools/kds"
+          aria-label="GitHub"
+        ></a>
+      </div>
     </div>
   </header>
   <main class="wrap"></main>
@@ -1126,6 +1319,7 @@
         c = p[mode],
         mail = f === "flaremail",
         pin = f === "pinora";
+      if (f === "blog") return blogPreview(c);
       let body = pin
         ? '<div class="scene"><div class="capture"><b>1280 × 720</b></div></div>'
         : mail
@@ -1219,7 +1413,9 @@
       );
     }
     const all = Object.values(data.palettes).sort(
-        (a, b) => Number(b.id === "iris") - Number(a.id === "iris"),
+        (a, b) =>
+          Number(b.id === "iris") - Number(a.id === "iris") ||
+          b.usage.length - a.usage.length,
       ),
       root = $("main"),
       favKey = "kds-favorites-02";
@@ -1263,9 +1459,6 @@
       github:
         "M8 20c-5 1.5-4-2-6-2.5M16 22v-3c0-1-.3-1.8-1-2.3 3.4-.4 7-1.7 7-7 0-1.4-.5-2.7-1.4-3.7.2-.8.2-2.2-.3-3.5 0 0-1.2-.4-4 1.4a14 14 0 0 0-8.6 0C5 2.1 3.7 2.5 3.7 2.5c-.5 1.3-.5 2.7-.3 3.5A5.3 5.3 0 0 0 2 9.7c0 5.3 3.6 6.6 7 7-.7.5-1 1.3-1 2.3v3",
     };
-    $("#colors").innerHTML = icon("colors", 22);
-    $("#guideTab").innerHTML = icon("guide", 22);
-    $("#testsTab").innerHTML = icon("tests", 22);
     $("#exit").innerHTML = icon("close");
     $("#exit").onclick = () => finder.close();
     function persist(name, value, action) {
@@ -1328,10 +1521,46 @@
         night ? "切换浅色外观" : "切换深色外观",
       );
     }
+    let caseMode;
+    function blogPreview(c) {
+      return `<div class="blogDemo" style="--paper:${c.canvas};--ink:${c.ink};--rule:${c.border};--fine:${c.muted}"><div class="demoBar"><b class="blogMark">ZT</b><b>李子腾</b><span><u>主页</u>　哲学　资料　年度回顾</span></div><h2>李子腾</h2><div class="motto">写代码，也认真生活。</div><div class="demoLinks">看看我的作品　↘　　阅读我的文字　↘</div><div class="demoFoot">01　个人品牌</div><b>KnowSky404</b></div>`;
+    }
+    function casesPage() {
+      const p = lookup("paper");
+      root.innerHTML = `<div class="title"><div><h1>设计案例</h1><p>从真实页面里，挑一些值得复用的设计。</p></div></div>
+<section class="caseRow"><div><small>01　个人博客</small><h2>李子腾 · ziteng.li</h2><p>主页同时放了作品、文字和生活近况。读者可以顺着页面往下读，也可以从开头的四个入口直接去感兴趣的地方。</p><a href="https://ziteng.li/" target="_blank" rel="noopener">访问博客 ↗</a>　<a href="#paper" data-open="paper">查看纸白配色 →</a></div>
+<div><div class="line"><small>首页排版示意</small><div class="switch"><button data-paper="light">浅色</button><button data-paper="dark">深色</button></div></div><div id="sample"></div></div></section>
+<section class="caseRow"><div><small>02　导航与阅读</small><h2>让读者知道自己在哪</h2></div><div><h3>顶部菜单</h3><p>在宽屏上，站名靠左，栏目居中，主题切换靠右。当前栏目用下划线标出。博客在窄屏收起菜单，手册保留一行文字入口，切换栏目只需一次点击。</p><h3>分区与留白</h3><p>正文限制在 1200 像素以内。宽屏左列放编号和标题，右列放内容。窄屏按阅读顺序排成一列，细线保留章节边界。</p><h3>明暗切换</h3><p>切换上方示意图的主题，观察标题、次要文字和边线的对比。示意图的选择独立于手册外观。</p></div></section>`;
+      function show(key) {
+        caseMode = key;
+        $("#sample").innerHTML = blogPreview(p[key]);
+        root
+          .querySelectorAll("[data-paper]")
+          .forEach((b) =>
+            b.setAttribute("aria-pressed", b.dataset.paper === key),
+          );
+      }
+      root
+        .querySelectorAll("[data-paper]")
+        .forEach((b) => (b.onclick = () => show(b.dataset.paper)));
+      show(caseMode ?? (night ? "dark" : "light"));
+    }
+    function fan() {
+      return (
+        '<svg class="fan" viewBox="0 0 250 174" aria-hidden="true">' +
+        ["ochre", "coral", "iris", "forest", "mist"]
+          .map((id, i) => {
+            const p = lookup(id);
+            return `<g transform="rotate(${i * 23 - 46} 125 146)"><rect x="102" y="10" width="46" height="155" rx="5" fill="white" stroke="#1112"/>${p.ramp.map((c, j) => `<rect x="105" y="${13 + j * 23}" width="40" height="23.5" fill="${c}"/>`).join("")}<circle cx="125" cy="146" r="4" fill="#222"/></g>`;
+          })
+          .join("") +
+        "</svg>"
+      );
+    }
     function gallery() {
-      root.innerHTML = `<div class="title libraryTitle"><div><h1>配色库</h1><p>点击色块复制色值，点击名称查看用法与关联产品。</p></div>
- <div class="tools"><button class="tool" id="search" aria-label="搜索配色  /">${icon("search", 21)}</button><button class="tool" id="favorites" aria-label="复制收藏">${icon("copy", 20)}</button><a class="tool" href="/library.json" download="kds.json" aria-label="下载全部 JSON">${icon("download", 21)}</a></div></div>
- <div class="librarybar"><div class="tabs" aria-label="筛选配色"></div><p id="matches" role="status"></p></div><div class="gallery"></div>`;
+      root.innerHTML = `<div class="intro"><div><h1>配色库</h1><p>这里收集了我常用的配色和正在尝试的搭配。</p></div>${fan()}</div>
+<div class="librarybar"><div class="tabs" aria-label="筛选配色"></div><p id="matches" class="sr" role="status"></p><div class="tools"><button class="tool" id="search" aria-label="搜索配色  /">${icon("search", 21)}</button><button class="tool" id="favorites" aria-label="复制收藏">${icon("copy", 20)}</button><a class="tool" href="/library.json" download="kds.json" aria-label="下载全部 JSON">${icon("download", 21)}</a></div></div>
+<div class="gallery"></div>`;
       $("#search").onclick = search;
       $("#favorites").onclick = () =>
         copy(
@@ -1374,7 +1603,7 @@
         matches
           .map(
             (p) =>
-              `<article class="palette">${swatches(p)}<div class="caption"><a href="#${p.id}" data-open="${p.id}"><strong>${p.title}</strong>${p.id === "iris" ? '<span class="tag">默认色系</span>' : ""}<small>${p.name}</small></a>${bookmark(p)}</div></article>`,
+              `<article class="palette">${swatches(p)}<div class="caption"><a href="#${p.id}" data-open="${p.id}"><strong>${p.title}</strong>${p.id === "iris" ? '<span class="tag">默认色系</span>' : p.id === "paper" ? '<span class="tag">ziteng.li</span>' : ""}<small>${p.name}</small></a>${bookmark(p)}</div></article>`,
           )
           .join("") ||
         '<div class="empty"><h2>' +
@@ -1391,7 +1620,7 @@
       const use = p.usage
         .map(
           (u) =>
-            `<a href="https://github.com/KnowSky404/${u.product}/blob/main/${u.source}" target="_blank" rel="noopener">${u.product} · ${u.platform} ↗</a>　${u.scope}`,
+            `<a href="${u.url || "https://github.com/KnowSky404/" + u.product + "/blob/main/" + u.source}" target="_blank" rel="noopener">${u.product} · ${u.platform} ↗</a>　${u.scope}`,
         )
         .join("<br>");
       detail.innerHTML = `<div class="breadcrumbs"><button id="back" class="tool" aria-label="关闭配色详情">${icon("close", 21)}</button><div class="actions"><button class="tool" data-share aria-label="复制配色链接">${icon("link")}</button>${bookmark(p)}</div></div>
@@ -1418,7 +1647,7 @@
    )
    .join("")}</tbody></table>
 
- <div><div class="switch">${["pinora", "pitchlab", "flaremail"].map((x, i) => `<button data-example="${x}" aria-pressed="${example === x}">${["截图", "训练", "阅读"][i]}</button>`).join("")}</div>
+ <div><div class="switch">${["pinora", "pitchlab", "flaremail", "blog"].map((x, i) => `<button data-example="${x}" aria-pressed="${example === x}">${["截图", "训练", "阅读", "博客"][i]}</button>`).join("")}</div>
  ${mock({ ...p, family: example })}<small>界面示意 · 可切换场景比较同一套配色</small>
  <details><summary>文字对比度</summary>${[
    ["正文 / 内容表面", "ink", "surface"],
@@ -1438,7 +1667,7 @@
  <p class="note">按 <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum">WCAG 2.2 ↗</a> 普通文字 4.5∶1 检查上述四组纯色。叠加玻璃或图片后需重新验证。</p>
 </details></div></div>
  <details open><summary>在项目中使用</summary><p>复制 CSS 到本地，在容器上标注配色。深色主题加上 data-theme="dark"。两种模式均包含在导出文件里。</p><pre>&lt;section data-kds="${id}"&gt;…&lt;/section&gt;\n\n.example {\n  color: var(--kds-ink);\n  background: var(--kds-surface);\n}</pre><a href="/library/${id}.css">查看 CSS</a>　<a href="/library/${id}.json">查看 JSON</a></details>
- <details><summary>行业设计参考 · ${ref.name}</summary><p>${ref.why} <a href="${ref.url}" rel="noopener" target="_blank">阅读原文 ↗</a></p></details></section>`;
+ <details><summary>设计参考 · ${ref.name}</summary><p>${ref.why} <a href="${ref.url}" rel="noopener" target="_blank">阅读原文 ↗</a></p></details></section>`;
       detail.querySelector("#css").onclick = () =>
         copy(data.styles[id], "已复制明暗两套 CSS");
       $("[data-share]").onclick = () => copy(location.origin + "/#" + id);
@@ -1543,7 +1772,14 @@
       const k = current(),
         p = lookup(k),
         isGuide = ["guide", "web"].includes(k);
-      const tab = k === "tests" ? "testsTab" : isGuide ? "guideTab" : "colors";
+      const tab =
+        k === "cases"
+          ? "caseTab"
+          : k === "tests"
+            ? "testsTab"
+            : isGuide
+              ? "guideTab"
+              : "colors";
       document.querySelectorAll("nav a").forEach((a) => {
         if (a.id === tab) a.setAttribute("aria-current", "page");
         else a.removeAttribute("aria-current");
@@ -1565,13 +1801,17 @@
         document.body.append($("#tip"), $("#toast"), $("#problem"));
         detail.replaceChildren();
       }
-      if (isGuide) guidePage(k === "web");
+      if (k === "cases") casesPage();
+      else if (isGuide) guidePage(k === "web");
       else if (k === "tests") root.innerHTML = tests();
       else gallery();
       const title = $("main h1");
       document.title = title.textContent + " · KDS";
       title.tabIndex = -1;
-      if (restore && $(".gallery")) {
+      if (restore && k === "cases") {
+        root.querySelector("[data-open=paper]").focus({ preventScroll: true });
+        scrollTo(0, lastScroll);
+      } else if (restore && $(".gallery")) {
         const target =
           lastFocus === "search"
             ? $("#search")
@@ -1655,24 +1895,8 @@
         search();
       }
     });
-    let prior = 0;
-    addEventListener(
-      "scroll",
-      () => {
-        const y = scrollY;
-        if (Math.abs(y - prior) < 6) return;
-        $("nav").classList.toggle(
-          "away",
-          y > prior &&
-            y > 90 &&
-            y + innerHeight < document.documentElement.scrollHeight - 12,
-        );
-        prior = y;
-      },
-      { passive: true },
-    );
     function tooltip(e) {
-      const trigger = e.target.closest?.(".tool,nav a,.bookmark");
+      const trigger = e.target.closest?.(".tool,.bookmark");
       const tip = $("#tip");
       if (
         !trigger ||

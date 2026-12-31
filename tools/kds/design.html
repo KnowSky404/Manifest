@@ -1339,8 +1339,13 @@
         "</span></div></div>"
       );
     }
-    function guide() {
-      return '<div class="title"><div><h1>设计规范</h1><p>KnowSky404 Design System · 界面与交互</p></div></div><div id="rules"></div><p><a href="https://github.com/KnowSky404/Manifest/blob/main/docs/DESIGN_SYSTEM.zh-CN.md">阅读完整 KDS 规范 ↗</a>　<a href="/round-3#delete">试用删除确认 →</a></p>';
+    function guide(web) {
+      return (
+        '<div class="title"><div><h1>设计规范</h1><p>KnowSky404 Design System · 界面与交互</p></div></div><div id="rules"></div>' +
+        (web
+          ? '<p><a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2 ↗</a>　<a href="#library">返回配色库 →</a></p>'
+          : '<p><a href="https://github.com/KnowSky404/Manifest/blob/main/docs/DESIGN_SYSTEM.zh-CN.md">阅读完整 KDS 规范 ↗</a>　<a href="/round-3#delete">试用删除确认 →</a></p>')
+      );
     }
     function tests() {
       return (
@@ -1592,19 +1597,14 @@
       };
     }
     function guidePage(web) {
-      root.innerHTML = guide()
-        .replace(
-          '<div id="rules">',
-          '<div class="switch"><a class="btn ' +
-            (!web ? "primary" : "") +
-            '" href="#guide">通用规范</a><a class="btn ' +
-            (web ? "primary" : "") +
-            '" href="#web">Web 规范</a></div><div id="rules">',
-        )
-        .replace(
-          "DESIGN_SYSTEM.zh-CN",
-          web ? "WEB_DESIGN.zh-CN" : "DESIGN_SYSTEM.zh-CN",
-        );
+      root.innerHTML = guide(web).replace(
+        '<div id="rules">',
+        '<div class="switch"><a class="btn ' +
+          (!web ? "primary" : "") +
+          '" href="#guide">通用规范</a><a class="btn ' +
+          (web ? "primary" : "") +
+          '" href="#web">Web 规范</a></div><div id="rules">',
+      );
       for (const [name, body] of web ? data.web : data.rules) {
         const row = document.createElement("section");
         row.className = "spec";

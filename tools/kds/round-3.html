@@ -467,6 +467,19 @@
     .menu .dialog {
       width: 196px;
     }
+    .anchored {
+      background: #16112e12;
+      padding: 0;
+    }
+    .anchored .dialog {
+      position: absolute;
+      width: min(292px, calc(100% - 16px));
+      border: 1px solid var(--line);
+    }
+    .anchored .danger {
+      background: var(--warn);
+      color: var(--paper);
+    }
     .menuItem {
       width: 100%;
       display: flex;
@@ -694,11 +707,11 @@
       [
         "确认",
         "永久删除前，怎样确认？",
-        ["居中弹窗", "底部面板", "原位确认"],
+        ["居中弹窗", "底部面板", "就近浮窗"],
         [
           "点首封邮件的垃圾桶，试试取消或确认删除。",
           "点垃圾桶，在底部确认或取消。",
-          "点垃圾桶，在邮件原位置确认或取消。",
+          "点垃圾桶，在原邮件旁的浮窗确认或取消，列表保持原位。",
         ],
       ],
       [
@@ -828,16 +841,50 @@
       el.innerHTML = "<span>" + msg + "</span>" + action;
     }
     function closeModal() {
-      draw();
+      const el = $("#modal");
+      const trigger = el.trigger;
+      el.replaceChildren();
+      el.className = "";
+      $("#surface").inert = false;
+      trigger?.focus({ preventScroll: true });
     }
-    function popup(content, kind = "") {
+    function positionConfirmation() {
+      const mask = $(".anchored");
+      if (!mask) return;
+      const rect = mask.getBoundingClientRect();
+      const row = mask.trigger.closest(".mail").getBoundingClientRect();
+      const right = mask.trigger.getBoundingClientRect().right - rect.left;
+      const box = mask.firstElementChild;
+      const below = rect.bottom - row.bottom - 16;
+      const above = row.top - rect.top - 16;
+      const up = below < box.scrollHeight + 2 && above > below;
+      box.style.maxHeight = Math.max(0, up ? above : below) + "px";
+      box.style.left =
+        Math.max(
+          8,
+          Math.min(right - box.offsetWidth, rect.width - box.offsetWidth - 8),
+        ) + "px";
+      box.style.top =
+        (up
+          ? row.top - rect.top - box.offsetHeight - 8
+          : row.bottom - rect.top + 8) + "px";
+    }
+    window.addEventListener("resize", positionConfirmation);
+    function popup(content, kind = "", trigger = document.activeElement) {
       const el = $("#modal");
       el.className = "mask " + kind;
       el.innerHTML =
         '<div class="paper dialog" role="dialog" aria-modal="true">' +
         content +
         "</div>";
+      el.trigger = trigger;
+      if (el.querySelector("h2"))
+        el.firstElementChild.setAttribute(
+          "aria-label",
+          el.querySelector("h2").textContent,
+        );
       $("#surface").inert = true;
+      positionConfirmation();
       el.querySelector("button").focus();
       el.onclick = (e) => {
         if (e.target === el) closeModal();
@@ -905,12 +952,9 @@
       );
     }
     const warning =
-      '<h2>永久删除这封邮件？</h2><p>「周六沿城墙骑一圈？」将无法恢复。</p><div class="flex"><button onclick="expanded=false;draw()">取消</button><button class="danger" onclick="deleted=true;draw();notify(\'已永久删除模拟邮件\')">永久删除</button></div>';
-    function confirmDelete() {
-      if (v === 2) {
-        expanded = true;
-        draw();
-      } else popup(warning, v ? "bottom" : "");
+      '<h2>永久删除这封邮件？</h2><p>「周六沿城墙骑一圈？」将无法恢复。</p><div class="flex"><button onclick="closeModal()">取消</button><button class="danger" onclick="deleted=true;draw();notify(\'已永久删除模拟邮件\')">永久删除</button></div>';
+    function confirmDelete(trigger) {
+      popup(warning, ["", "bottom", "anchored"][v], trigger);
     }
     function leave(discard = false) {
       compose = false;
@@ -979,8 +1023,6 @@
     }
     function item(m, i) {
       let first = i === 0 && folder === 0;
-      if (first && q === 5 && expanded)
-        return '<div class="paper dialog">' + warning + "</div>";
       let actions = first
         ? [
             btn("left", "模拟左滑", "swipe()"),
@@ -988,7 +1030,7 @@
             btn("more", "更多操作", "menu()"),
             "",
             "",
-            btn("trash", "永久删除", "confirmDelete()"),
+            btn("trash", "永久删除", "confirmDelete(this)"),
             "",
           ][q]
         : "";
@@ -1335,6 +1377,9 @@
       const i = ABC.indexOf(e.key.toUpperCase());
       if (i >= 0) trial(i);
     });
-    go(q);
+    if (location.hash === "#delete") {
+      go(5);
+      trial(2);
+    } else go(q);
   </script>
 </html>

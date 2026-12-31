@@ -5,5 +5,5 @@
   "routes": [{ "pattern": "kds-preferences.knowsky404.com", "custom_domain": true }],
   "workers_dev": true,
   "preview_urls": false,
-  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": false }]
+  "rules": [{ "type": "Text", "globs": ["**/*.html", "**/*.md"], "fallthrough": false }]
 }

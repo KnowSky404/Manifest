@@ -54,9 +54,13 @@ Round 3 compares seven interaction patterns in a simulated mailbox. Switching va
 
 第三轮用模拟邮箱比较七组交互方案。切换方案会重置场景，试用后单独确认选择。可从汇总页返回修改并复制结果。所有操作仅影响模拟数据。
 
-Choices and notes stay in this browser on this origin under the local storage keys `kds-pref-01`, `kds-pref-02` and `kds-pref-03`. There is no submission endpoint or analytics script. Clear site data to reset. Copy the report before switching devices or clearing storage.
+[Round 4 / 第四轮](https://kds-preferences.knowsky404.com/round-4) compares eight Web choices in a simulated 1280 px workspace. Switch variants before confirming. Review the combination, revisit items and copy a plain-text report. Unset, skipped and neutral choices use the middle preview only. Use 1:1 for spacing or typography. No survey updates the baseline automatically.
 
-选择和备注保存在当前浏览器的当前站点，三轮独立保存。没有提交接口或统计脚本。切换设备或清除站点数据前请复制结果。清除站点数据可重置进度。
+第四轮在 1280 px 模拟桌面中逐项比较八组 Web 偏好。切换预览后单独确认，可回看组合并复制报告。未答、跳过与无偏好仅在预览时使用 B。判断字号和间距时建议使用原寸。结果不会自动修改规范。
+
+Choices and notes stay in this browser on this origin under the local storage keys `kds-pref-01`, `kds-pref-02`, `kds-pref-03` and `kds-pref-04`. There is no submission endpoint or analytics script. Clear site data to reset. Copy the report before switching devices or clearing storage.
+
+选择和备注保存在当前浏览器的当前站点，四轮独立保存。没有提交接口或统计脚本。切换设备或清除站点数据前请复制结果。清除站点数据可重置进度。
 
 The old workers.dev origin stays enabled for retrieving earlier results. Browser storage does not transfer between domains.
 
@@ -64,7 +68,7 @@ The old workers.dev origin stays enabled for retrieving earlier results. Browser
 
 ## Maintenance / 维护
 
-Open `index.html`, `round-2.html` or `round-3.html` directly for isolated previews. Use the Worker for cross-round links. Check narrow and wide displays, both themes, motion replay, notes, reloading and copying. From this directory with Wrangler 4 and Node.js 24, run `wrangler dev` to verify the Worker and `wrangler deploy` with the intended Workers account after review. Deployments are manual.
+Open `index.html`, `round-2.html`, `round-3.html` or `round-4.html` directly for isolated previews. Use the Worker for cross-round links. Check narrow and wide displays, both themes, motion replay, notes, reloading and copying. From this directory with Wrangler 4 and Node.js 24, run `wrangler dev` to verify the Worker and `wrangler deploy` with the intended Workers account after review. Deployments are manual.
 
 可直接打开本地 HTML。检查宽窄屏、明暗主题、动效重播、备注、刷新和复制。在本目录使用上述工具预览，核对账户并审核版本后手动部署。GitHub 提交不会自动发布。
 

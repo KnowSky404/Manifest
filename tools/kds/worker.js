@@ -4,6 +4,7 @@ import webGuide from "../../docs/WEB_DESIGN.zh-CN.md";
 import { catalog, css, library } from "./palettes.js";
 import page from "./index.html";
 import second from "./round-2.html";
+import fourth from "./round-4.html";
 import third from "./round-3.html";
 
 const styles = Object.fromEntries(
@@ -44,6 +45,7 @@ const pages = new Map([
   ["/round-1", page],
   ["/round-2", second],
   ["/round-3", third],
+  ["/round-4", fourth],
 ]);
 export default {
   fetch(request) {

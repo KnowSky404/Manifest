@@ -686,6 +686,9 @@
         min-width: 0;
       }
     }
+    @media (min-width: 961px) {
+      .grid.tests { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    }
     @media (prefers-reduced-motion: reduce) {
       .card,
       .test {
@@ -1241,6 +1244,8 @@
       ],
     };
     function art(id) {
+      if (id === "web")
+        return '<svg class="art" aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice"><rect width="400" height="190" fill="#fde1c6"/><g transform="rotate(-12 200 100)"><rect x="42" y="48" width="306" height="186" rx="18" fill="#d15532"/><rect x="59" y="67" width="272" height="12" rx="6" fill="#fff1df"/><path fill="#ffa46b" d="M60 96h64v128H60zM138 96h192v128H138z"/></g></svg>';
       const colors = cropArtwork[id];
       let shapes = "";
       if (id === "pinora")
@@ -1349,18 +1354,19 @@
     }
     function tests() {
       return (
-        '<div class="title"><div><h1>偏好测评</h1><p>三轮共 24 项。已有记录保存在当前浏览器，可以继续调整。</p></div></div><div class="grid tests">' +
+        '<div class="title"><div><h1>偏好测评</h1><p>四轮共 32 项。已有记录保存在当前浏览器，可以继续调整。</p></div></div><div class="grid tests">' +
         [
           ["基础偏好", "密度、留白、字号、配色、圆角与动效。", 8],
           ["导航与交互", "图标、材质、卡片、浮层与转场。", 9],
           ["操作体验", "用模拟邮箱试用手势、撤销与恢复。", 7],
+          ["Web 专项视觉", "用同一素材库比较版心、导航、卡片与详情。", 8],
         ]
           .map(
             ([t, s, n], i) =>
               '<a class="test" href="/round-' +
               (i + 1) +
               '">' +
-              art(["pinora", "pitchlab", "flaremail"][i]) +
+              art(["pinora", "pitchlab", "flaremail", "web"][i]) +
               '<div class="meta"><small>第 ' +
               (i + 1) +
               " 轮　·　" +

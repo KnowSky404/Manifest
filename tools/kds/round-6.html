@@ -1,0 +1,1442 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KDS 06 · 通用组件与控件</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      --bg: #faf9f7;
+      --paper: #fff;
+      --fg: #212122;
+      --muted: #66636b;
+      --line: #dedde2;
+      --wash: #f2f1f5;
+      --accent: #6739be;
+      --soft: #f0eaff;
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+    }
+    body.dark {
+      color-scheme: dark;
+      --bg: #141416;
+      --paper: #202025;
+      --fg: #f3f2f5;
+      --muted: #bbb9c5;
+      --line: #404048;
+      --wash: #2c2c34;
+      --accent: #c2a6ff;
+      --soft: #3e3059;
+    }
+    button,
+    a {
+      color: inherit;
+      font: inherit;
+      background: none;
+      border: 0;
+      text-decoration: none;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 12px;
+      border-radius: 11px;
+    }
+    a:hover,
+    button:hover {
+      background: var(--wash);
+    }
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+    }
+    main,
+    nav {
+      width: min(1282px, 94%);
+      margin: auto;
+    }
+    nav,
+    .row,
+    .bar,
+    .actions,
+    .options,
+    .rail,
+    .strip,
+    .tilefoot {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    nav {
+      min-height: 64px;
+    }
+    nav a {
+      font-weight: 750;
+      padding-left: 0;
+    }
+    nav b {
+      font-size: 22px;
+    }
+    nav span,
+    small,
+    p {
+      color: var(--muted);
+    }
+    .push {
+      margin-left: auto;
+    }
+    svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+      flex: none;
+    }
+    main {
+      padding: 22px 0 58px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(22px, 2vw, 30px);
+      letter-spacing: -0.5px;
+    }
+    h2 {
+      font-size: 19px;
+    }
+    p {
+      margin-top: 5px;
+      font-size: 14px;
+    }
+    .steps {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .steps button {
+      font: 600 14px monospace;
+      width: 44px;
+      border: 1px solid var(--line);
+    }
+    .steps .done {
+      color: var(--accent);
+      background: var(--soft);
+    }
+    .steps [aria-current],
+    .primary,
+    .primary:hover {
+      color: var(--bg);
+      background: var(--fg);
+    }
+    .row,
+    .actions {
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .options {
+      margin: 19px 0 14px;
+      gap: 12px;
+    }
+    .options button {
+      flex: 1;
+      min-height: 58px;
+      justify-content: flex-start;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      font-weight: 600;
+      gap: 12px;
+    }
+    .options b {
+      font: 600 14px monospace;
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: var(--wash);
+    }
+    .options [aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--soft);
+      color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .options [aria-pressed="true"] b {
+      background: var(--accent);
+      color: var(--paper);
+    }
+    h1:focus {
+      outline: none;
+    }
+    body {
+      --bg: #f8f8f8;
+      --paper: #fff;
+      --fg: #242424;
+      --accent: #7234df;
+      --soft: #f0eafb;
+      --on: white;
+      --danger: #9d2a30;
+      --warn: #ffebeb;
+    }
+    body.dark {
+      --bg: #171719;
+      --paper: #222225;
+      --fg: #f3f3f3;
+      --accent: #b08ded;
+      --soft: #372e46;
+      --on: black;
+      --danger: #ffb7b7;
+      --warn: #482a30;
+    }
+    main,
+    nav {
+      width: min(1080px, 94%);
+    }
+    .options [aria-pressed="true"] b,
+    .steps button[aria-current],
+    .primary,
+    .primary:hover {
+      color: var(--on);
+      background: var(--accent);
+    }
+    .primary:hover {
+      filter: brightness(1.06);
+    }
+    .options button:hover {
+      border-color: var(--accent);
+    }
+    #stage {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: 0 6px 18px #15122d08;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .stagebar,
+    .line,
+    .group,
+    .pair,
+    .pick,
+    .tile {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .stagebar {
+      padding: 8px 18px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .stagebar button {
+      width: 44px;
+    }
+    .stagebar svg {
+      width: 19px;
+    }
+    .logo {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      transform: rotate(-12deg);
+    }
+    .logo i {
+      border-radius: 6px 1px;
+      background: var(--accent);
+    }
+    .logo i:nth-child(2) {
+      opacity: 0.45;
+    }
+    .logo i:nth-child(3) {
+      opacity: 0.7;
+    }
+    .logo i:last-child {
+      opacity: 0.25;
+    }
+    #demo {
+      min-height: 325px;
+      display: grid;
+      align-content: center;
+      justify-items: stretch;
+      max-width: 590px;
+      margin: auto;
+      padding: 26px;
+      font-size: 14px;
+    }
+    h2 {
+      font-size: 21px;
+      margin-bottom: 15px;
+    }
+    #demo button {
+      font-weight: 550;
+    }
+    #demo input:not([type="radio"], [type="checkbox"]),
+    select {
+      display: block;
+      background: var(--paper);
+      border: 1px solid var(--muted);
+      padding: 12px;
+      border-radius: 10px;
+      color: inherit;
+      font: inherit;
+      font-size: 16px;
+      min-width: 0;
+      width: 100%;
+      margin: 6px 0;
+    }
+    #demo input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    #demo input.fill {
+      background: var(--wash) !important;
+      border-color: transparent !important;
+    }
+    #demo input.under {
+      border-width: 0 0 1px !important;
+      border-radius: 0 !important;
+      padding-left: 0 !important;
+    }
+    #demo input[aria-invalid="true"] {
+      border: 2px solid var(--danger) !important;
+    }
+    #demo .line {
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    #demo small {
+      font-size: 13px;
+    }
+    #demo .line h2 {
+      margin: 0;
+    }
+    .group {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pick {
+      cursor: pointer;
+      min-height: 46px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      gap: 8px;
+    }
+    input[type="checkbox"],
+    input[type="radio"] {
+      accent-color: var(--accent);
+      width: 18px;
+      height: 18px;
+      margin: 0;
+    }
+    .block .pick {
+      padding-left: 3px;
+    }
+    .chips .pick,
+    .cards .pick,
+    .segment .pick {
+      border: 1px solid var(--line);
+      flex: 1;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .chips .pick {
+      border-radius: 24px;
+      flex: initial;
+    }
+    .chips input,
+    .segment input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .pick:has(:focus-visible) {
+      outline: 2px solid var(--accent);
+    }
+    .pick:has(:checked) {
+      background: var(--soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .chips .pick:has(:checked):before,
+    .segment .pick:has(:checked):before {
+      content: "✓";
+    }
+    .cards .pick {
+      flex-direction: column;
+      min-height: 92px;
+    }
+    .tile {
+      border-bottom: 1px solid var(--line);
+      min-height: 58px;
+      padding: 6px 2px;
+    }
+    .tile:last-child {
+      border: 0;
+    }
+    .palette {
+      width: 64px;
+      height: 32px;
+      display: flex;
+      overflow: hidden;
+      border-radius: 8px;
+      flex: none;
+    }
+    .palette i {
+      flex: 1;
+    }
+    #response {
+      margin-top: 12px;
+      min-height: 22px;
+      color: var(--muted);
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+    #response.error {
+      color: var(--danger);
+    }
+    #demo .danger {
+      background: var(--warn);
+      color: var(--danger);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    #demo .note {
+      background: var(--soft);
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 12px;
+    }
+    #demo .tray {
+      background: var(--fg);
+      color: var(--paper);
+      border-radius: 12px;
+      box-shadow: 0 6px 12px #0001;
+      padding: 8px 14px;
+    }
+    .tray button:hover {
+      background: #8884;
+    }
+    #demo .center {
+      text-align: center;
+    }
+    #demo .center svg {
+      width: 54px;
+      height: 54px;
+      color: var(--accent);
+      margin: 6px auto 14px;
+    }
+    #demo .center button {
+      margin-top: 18px;
+    }
+    #demo .switch {
+      min-width: 50px;
+      padding: 0;
+    }
+    .track {
+      display: flex;
+      width: 49px;
+      padding: 3px;
+      background: var(--muted);
+      border-radius: 22px;
+    }
+    .track i {
+      display: block;
+      width: 21px;
+      height: 21px;
+      background: white;
+      color: #502792;
+      border-radius: 50%;
+      transition: transform 0.16s;
+    }
+    [aria-checked="true"] .track {
+      background: var(--accent);
+    }
+    [aria-checked="true"] .track i {
+      transform: translateX(22px);
+    }
+    .lean .track {
+      height: 17px;
+      align-items: center;
+      padding-left: 1px;
+    }
+    .lean .track i {
+      width: 25px;
+      height: 25px;
+      box-shadow: 0 1px 5px #0005;
+      border: 1px solid var(--line);
+    }
+    .skeleton {
+      background: var(--wash);
+      border-radius: 7px;
+      height: 48px;
+      margin: 6px 0;
+      animation: pulse 0.8s infinite alternate;
+    }
+    .spinner {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--line);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    progress {
+      width: 100%;
+      height: 10px;
+      accent-color: var(--accent);
+    }
+    @keyframes pulse {
+      to {
+        opacity: 0.45;
+      }
+    }
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+    .toolrow {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin: 44px 0 12px;
+    }
+    .tool {
+      position: relative;
+    }
+    .tool button {
+      width: 48px;
+      border: 1px solid var(--line);
+    }
+    .bubble {
+      position: absolute;
+      bottom: calc(100% + 7px);
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 13px;
+      background: var(--fg);
+      color: var(--paper);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+    .bubble kbd {
+      border: 1px solid currentColor;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    .below {
+      bottom: auto;
+      top: calc(100% + 7px);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    td,
+    th {
+      height: 44px;
+      border-bottom: 1px solid var(--line);
+    }
+    th button {
+      padding: 0;
+    }
+    #demo .pager {
+      margin: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .pager button {
+      min-width: 44px;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    button[aria-current="page"] {
+      background: var(--soft);
+      color: var(--accent);
+    }
+    details {
+      color: var(--muted);
+      margin-top: 15px;
+      font-size: 14px;
+    }
+    summary {
+      cursor: pointer;
+    }
+    details a {
+      padding: 0;
+      text-decoration: underline;
+    }
+    @media (max-width: 900px) {
+      .steps {
+        display: grid !important;
+        grid-template-columns: repeat(10, 1fr);
+      }
+      .steps button {
+        min-width: 0 !important;
+      }
+      .options button {
+        min-width: 0;
+      }
+      .actions button {
+        padding: 0 5px !important;
+        font-size: 14px;
+      }
+      #demo {
+        padding: 16px;
+        min-height: 300px;
+      }
+      .pick {
+        padding: 6px;
+      }
+      .stagebar {
+        padding: 4px 12px;
+      }
+      .actions .primary {
+        min-width: 96px !important;
+      }
+    }
+    @media (max-width: 420px) {
+      .steps {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .options {
+        margin: 10px 0;
+      }
+      .group {
+        gap: 4px;
+      }
+      .actions {
+        margin: 8px 0 !important;
+      }
+      main {
+        padding-top: 12px;
+      }
+      .tile {
+        gap: 7px;
+      }
+      .palette {
+        width: 41px;
+      }
+      .toolrow {
+        gap: 6px;
+      }
+    }
+
+    dialog {
+      width: min(460px, 92vw);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      background: var(--paper);
+      color: var(--fg);
+    }
+    dialog::backdrop {
+      background: #14111e66;
+    }
+    dialog .pair input {
+      min-width: 0;
+    }
+    #demo .pair button {
+      flex: none;
+    }
+    #demo .pick:has(:checked) {
+      color: var(--fg);
+    }
+    #demo .pick:has(:checked) input {
+      accent-color: #7234df;
+    }
+    #demo #live {
+      min-height: 64px;
+    }
+    @media (max-width: 740px) {
+      .actions {
+        position: sticky;
+        bottom: 0;
+        background: var(--bg);
+        padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+        margin: 6px 0;
+        z-index: 1;
+      }
+      .actions .primary {
+        min-width: 98px;
+      }
+      .actions button {
+        padding: 0 5px;
+        font-size: 14px;
+      }
+      .top strong {
+        font-size: 18px;
+      }
+    }
+    .actions {
+      margin: 14px 0;
+    }
+    .actions .primary {
+      min-width: 158px;
+    }
+    #report {
+      width: 100%;
+      font: 14px/1.65 monospace;
+      background: var(--paper);
+      color: var(--fg);
+      border: 1px solid var(--line);
+      padding: 14px;
+      border-radius: 12px;
+      resize: vertical;
+    }
+    #notice {
+      color: var(--accent);
+      font-size: 14px;
+    }
+    .review {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 18px 0;
+    }
+    .review button {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      justify-content: space-between;
+    }
+    @media (max-width: 900px) {
+      .steps {
+        width: 100%;
+        gap: 3px;
+      }
+      .steps button {
+        flex: 1;
+        width: auto;
+        padding: 0;
+        min-width: 30px;
+      }
+      nav span {
+        display: none;
+      }
+      .options {
+        gap: 6px;
+      }
+      .options button {
+        padding: 6px 2px;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 14px;
+      }
+      .actions {
+        gap: 2px;
+      }
+      .actions button {
+        padding: 0 8px;
+      }
+      .actions .primary {
+        min-width: 110px;
+      }
+      .review {
+        grid-template-columns: 1fr;
+      }
+      .dots {
+        display: none;
+      }
+      .bar {
+        padding: 0 6px;
+        gap: 3px;
+      }
+      .bar button {
+        padding: 0 6px;
+      }
+      nav {
+        gap: 3px;
+      }
+      nav button {
+        padding: 0 8px;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <a href="/#tests"><b>K</b> KDS</a><span> /　06　通用组件与控件</span
+      ><a class="push" href="/#tests">全部测评</a
+      ><button id="summary">汇总</button
+      ><button
+        id="theme"
+        aria-label="切换明暗主题"
+        title="切换明暗主题"
+      ></button>
+    </nav>
+  </header>
+  <main>
+    <div id="panel"></div>
+    <div id="notice" role="status"></div>
+    <details>
+      <summary>设计参考与测评说明</summary>
+      <p>
+        控件采用 KDS
+        配色与模拟数据。点右上角重置可重复操作；切换方案会重置样例。只保存已确认的偏好，不保存输入内容。
+      </p>
+      <p>
+        <a
+          href="https://carbondesignsystem.com/components/search/usage/"
+          target="_blank"
+          rel="noopener"
+          >IBM Carbon · 搜索</a
+        >　<a
+          href="https://carbondesignsystem.com/components/data-table/usage/"
+          target="_blank"
+          rel="noopener"
+          >数据表格</a
+        >
+      </p>
+      <p>
+        <a
+          href="https://fluent2.microsoft.design/components/web/react/core/switch/usage"
+          target="_blank"
+          rel="noopener"
+          >Microsoft Fluent 2 · 开关</a
+        >　<a
+          href="https://fluent2.microsoft.design/components/web/react/core/skeleton/usage"
+          target="_blank"
+          rel="noopener"
+          >骨架屏</a
+        >　<a
+          href="https://fluent2.microsoft.design/components/web/react/core/tooltip/usage"
+          target="_blank"
+          rel="noopener"
+          >工具提示</a
+        >
+      </p>
+    </details>
+  </main>
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const paths = {
+      reset: "M3 11a9 9 0 1 1 2 7M3 4v7h7",
+      grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+      heart: "M12 21 4 13C-3 6 7 0 12 7c5-7 15-1 8 6Z",
+      clock: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2",
+      search: "M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0M15 15l6 6",
+      filter: "M3 6h18M6 12h12M9 18h6",
+      plus: "M5 12h14M12 5v14",
+      moon: "M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z",
+      sun: "M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2",
+    };
+    function icon(k) {
+      return (
+        '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+        paths[k] +
+        '"/></svg>'
+      );
+    }
+    const questions = [
+      [
+        "field",
+        "输入框",
+        "试着修改名称，再清空输入，看看哪种边界最容易识别。",
+        "细描边",
+        "浅底填充",
+        "底部线条",
+      ],
+      [
+        "search",
+        "搜索入口",
+        "搜索「紫」并清除，比较进入搜索的方式。",
+        "常驻搜索框",
+        "图标展开",
+        "独立浮窗",
+      ],
+      [
+        "single",
+        "单选控件",
+        "把导出格式切到 SVG，比较查看和切换选项的成本。",
+        "下拉选择",
+        "分段控件",
+        "单选列表",
+      ],
+      [
+        "multi",
+        "多选控件",
+        "同时选中浅色和深色，比较哪种样式更容易确认。",
+        "复选列表",
+        "胶囊标签",
+        "选项卡片",
+      ],
+      [
+        "switch",
+        "设置开关",
+        "反复切换自动预览，注意开关状态是否一眼可辨。",
+        "标准滑块",
+        "内嵌符号",
+        "细轨滑块",
+      ],
+      [
+        "loading",
+        "加载过程",
+        "点重新加载，对比同样等待时长下的反馈。",
+        "旋转指示",
+        "骨架占位",
+        "进度条",
+      ],
+      [
+        "empty",
+        "空状态",
+        "尝试从无结果页恢复列表，比较提示方式。",
+        "简短文字",
+        "图标引导",
+        "推荐条目",
+      ],
+      [
+        "retry",
+        "失败与重试",
+        "模拟导出失败，试试哪个位置最方便重试。",
+        "行内提示",
+        "顶部横幅",
+        "底部提示",
+      ],
+      [
+        "hint",
+        "图标提示",
+        "悬停、聚焦或点按图标查看提示，按 Esc 收起。",
+        "上方文字",
+        "文字与按键",
+        "下方文字",
+      ],
+      [
+        "pages",
+        "表格翻页",
+        "按名称排序，再找到第 7 条记录，比较浏览方式。",
+        "数字分页",
+        "上页与下页",
+        "加载更多",
+      ],
+    ];
+    const library = __KDS_CONTROLS__;
+    const key = "kds-pref-06",
+      codes = "ABC",
+      blank = () => questions.map(() => ""),
+      total = questions.length;
+    let timer, interval;
+    function clearDemo() {
+      clearTimeout(timer);
+      clearInterval(interval);
+    }
+    function tile(p) {
+      return `<div class="tile"><span class="palette" aria-hidden="true">${p.ramp.map((c) => '<i style="background:' + c + '"></i>').join("")}</span><strong>${p.title}</strong><small class="push">${p.id}</small></div>`;
+    }
+    function preview() {
+      clearDemo();
+      if (index === total) return;
+      const box = $("#demo"),
+        v = choice;
+      box.innerHTML =
+        '<div id="task"></div><div id="response" role="status"></div>';
+      const task = $("#task"),
+        say = (s) => ($("#response").textContent = s);
+      const list = (items = library.slice(0, 3)) => items.map(tile).join("");
+      const title = (t) => "<h2>" + t + "</h2>";
+      const action = (id, t) =>
+        '<button class="primary" id="' + id + '">' + t + "</button>";
+      const clear = '<button id="clear">清除</button>';
+      switch (index) {
+        case 0: {
+          task.innerHTML =
+            title("编辑配色") +
+            tile(library[1]) +
+            `<label for="name">配色名称</label><input id="name" maxlength="24" class="${["outline", "fill", "under"][v]}" aria-describedby="response" value="声律紫" autocomplete="off">`;
+          const field = $("#name");
+          field.oninput = () => {
+            const valid = !!field.value.trim();
+            field.setAttribute("aria-invalid", !valid);
+            $("#response").classList.toggle("error", !valid);
+            say(valid ? field.value.length + " / 24 字符" : "请填写配色名称");
+          };
+          field.oninput();
+          break;
+        }
+        case 1: {
+          const field =
+            '<div class="pair"><input id="query" aria-label="搜索配色" type="search" placeholder="搜索名称或英文标识" autocomplete="off">' +
+            clear +
+            "</div>";
+          task.innerHTML =
+            '<div class="line"><h2>配色库</h2>' +
+            (v
+              ? '<button id="open" aria-label="搜索" title="搜索">' +
+                icon("search") +
+                "</button>"
+              : "") +
+            "</div>" +
+            (v === 2
+              ? '<dialog aria-label="搜索配色"><div class="line"><strong>搜索配色</strong><button id="close">关闭</button></div>' +
+                field +
+                '<div id="hits" aria-live="polite"></div></dialog>'
+              : '<div id="bar" ' +
+                (v ? "hidden" : "") +
+                ">" +
+                field +
+                "</div>") +
+            '<div id="results">' +
+            list() +
+            "</div>";
+          const input = $("#query"),
+            update = () => {
+              const query = input.value.trim().toLowerCase(),
+                found = library.filter((p) => (p.title + p.id).includes(query));
+              $(v === 2 ? "#hits" : "#results").innerHTML =
+                list(found.slice(0, 3)) || "<p>没有匹配的配色</p>";
+              if (v !== 2) say("共 " + found.length + " 项，最多显示前三项");
+            };
+          input.oninput = update;
+          $("#clear").onclick = () => {
+            input.value = "";
+            update();
+            input.focus();
+          };
+          if (v)
+            $("#open").onclick = () => {
+              if (v === 2) $("dialog").showModal();
+              else $("#bar").hidden = false;
+              input.focus();
+            };
+          if (v === 2) $("#close").onclick = () => $("dialog").close();
+          if (v === 1)
+            input.onkeydown = (e) => {
+              if (e.key === "Escape") {
+                $("#bar").hidden = true;
+                $("#open").focus();
+              }
+            };
+          update();
+          break;
+        }
+        case 2:
+        case 3: {
+          const many = index === 3,
+            opts = many ? ["浅色", "深色", "高对比"] : ["CSS", "JSON", "SVG"];
+          const heading = many ? "导出主题" : "导出格式";
+          const options = opts
+            .map(
+              (o, i) =>
+                `<label class="pick"><input type="${many ? "checkbox" : "radio"}" name="item" value="${o}" ${i ? "" : "checked"}>${o}</label>`,
+            )
+            .join("");
+          task.innerHTML =
+            title(heading) +
+            (many || v
+              ? `<div role="group" aria-label="${heading}" class="${many ? ["block", "chips group", "cards group"][v] : v === 1 ? "group segment" : "block"}">${options}</div>`
+              : '<select aria-label="导出格式">' +
+                opts.map((x) => "<option>" + x + "</option>").join("") +
+                "</select>");
+          task.onchange = () =>
+            say(
+              "当前选择　" +
+                ([...task.querySelectorAll(":checked")]
+                  .map((e) => e.value)
+                  .join("、") || "未选择"),
+            );
+          task.onchange();
+          break;
+        }
+        case 4: {
+          task.innerHTML =
+            title("显示设置") +
+            '<div class="line"><strong>自动预览</strong><button class="switch ' +
+            (v === 2 ? "lean" : "") +
+            '" role="switch" aria-label="自动预览" aria-checked="true"><span class="track"><i></i></span></button></div><div id="live"></div>';
+          const sw = $(".switch");
+          function toggle(on) {
+            sw.setAttribute("aria-checked", on);
+            $(".track i").textContent = v === 1 ? (on ? "✓" : "−") : "";
+            $("#live").innerHTML = on ? tile(library[1]) : "";
+            say("自动预览已" + (on ? "开启" : "关闭"));
+          }
+          sw.onclick = () => toggle(sw.getAttribute("aria-checked") !== "true");
+          toggle(true);
+          break;
+        }
+        case 5: {
+          task.innerHTML =
+            '<div class="line"><h2>最近使用</h2><button id="load">重新加载</button></div><div id="records"></div>';
+          const load = () => {
+            clearDemo();
+            say("正在加载…");
+            const area = $("#records");
+            area.innerHTML = [
+              '<div class="center"><span class="spinner"></span></div>',
+              '<div class="skeleton"></div>'.repeat(3),
+              '<progress aria-label="加载进度" max="100" value="0"></progress>',
+            ][v];
+            const start = performance.now();
+            if (v === 2)
+              interval = setInterval(() => {
+                $("progress").value = Math.min(
+                  100,
+                  (performance.now() - start) / 18,
+                );
+              }, 60);
+            timer = setTimeout(() => {
+              clearInterval(interval);
+              area.innerHTML = list();
+              say("已加载 3 项");
+            }, 1800);
+          };
+          $("#load").onclick = load;
+          load();
+          break;
+        }
+        case 6: {
+          const reset = action("restore", "清除筛选");
+          task.innerHTML =
+            title("搜索结果") +
+            '<p>筛选条件　紫色 · 未收藏</p><div class="center">' +
+            (v === 1 ? icon("search") : "") +
+            "<strong>没有匹配的配色</strong>" +
+            (v === 2 ? "<p>你可能喜欢</p>" + tile(library[1]) : "") +
+            "<br>" +
+            reset +
+            "</div>";
+          $("#restore").onclick = () => {
+            task.innerHTML = title("全部配色") + list();
+            say("已清除筛选。点击右上角重置可再试。");
+            $("#reset").focus();
+          };
+          break;
+        }
+        case 7: {
+          const warning = `<div role="alert" class="line ${["danger", "danger", "tray"][v]}"><strong>导出失败，请重试</strong><button id="retry">重试</button></div>`;
+          const body =
+            title("导出队列") +
+            tile(library[1]) +
+            (v === 0 ? warning : "") +
+            tile(library[0]);
+          task.innerHTML =
+            (v === 1 ? warning : "") + body + (v === 2 ? warning : "");
+          $("#retry").onclick = () => {
+            task.innerHTML =
+              title("导出队列") + tile(library[1]) + tile(library[0]);
+            say("模拟重试成功，未生成真实文件。");
+            $("#reset").focus();
+          };
+          break;
+        }
+        case 8: {
+          const names = ["收藏", "最近", "搜索"];
+          task.innerHTML =
+            title("工具栏") +
+            '<div class="toolrow">' +
+            ["heart", "clock", "search"]
+              .map(
+                (key, i) =>
+                  `<div class="tool"><button aria-label="${names[i]}" aria-describedby="tip${i}">${icon(key)}</button><span id="tip${i}" hidden role="tooltip" class="bubble ${v === 2 ? "below" : ""}">${names[i]}${v === 1 ? " <kbd>" + (i + 1) + "</kbd>" : ""}</span></div>`,
+              )
+              .join("") +
+            "</div>";
+          const btns = [...task.querySelectorAll("button")];
+          const show = (b) =>
+            btns.forEach((x) => (x.nextElementSibling.hidden = x !== b));
+          for (const b of btns) {
+            b.onfocus = b.onmouseenter = b.onclick = () => show(b);
+            b.onblur = () => show(null);
+            b.parentElement.onmouseleave = () => {
+              if (document.activeElement !== b) show(null);
+            };
+          }
+          task.onkeydown = (e) => {
+            if (e.key === "Escape") show(null);
+            if (v === 1 && /^[123]$/.test(e.key)) {
+              btns[+e.key - 1].focus();
+              show(btns[+e.key - 1]);
+            }
+          };
+          say(
+            v === 1
+              ? "聚焦工具栏后按 1、2、3 试用快捷键。"
+              : "图标仅演示提示，不执行实际操作。",
+          );
+          break;
+        }
+        case 9: {
+          let page = 0,
+            order = 0;
+          const draw = (focus) => {
+            const rows = [...library];
+            if (order)
+              rows.sort((a, b) => a.title.localeCompare(b.title, "zh") * order);
+            task.innerHTML =
+              '<table><thead><tr><th>序号</th><th aria-sort="' +
+              (order === 1
+                ? "ascending"
+                : order === -1
+                  ? "descending"
+                  : "none") +
+              '"><button id="sort">名称 ' +
+              (order === 1 ? "↑" : order === -1 ? "↓" : "↕") +
+              "</button></th><th>主色</th></tr></thead><tbody>" +
+              rows
+                .slice(v === 2 ? 0 : page * 3, page * 3 + 3)
+                .map(
+                  (p, i) =>
+                    "<tr><td>" +
+                    ((v === 2 ? 0 : page * 3) + i + 1) +
+                    "</td><td>" +
+                    p.title +
+                    "</td><td>" +
+                    p.light.primary +
+                    "</td></tr>",
+                )
+                .join("") +
+              '</tbody></table><div class="pager">' +
+              (v === 0
+                ? [0, 1, 2]
+                    .map(
+                      (n) =>
+                        '<button data-page="' +
+                        n +
+                        '" ' +
+                        (page === n ? 'aria-current="page"' : "") +
+                        ">" +
+                        (n + 1) +
+                        "</button>",
+                    )
+                    .join("")
+                : (v === 1
+                    ? '<button id="before" ' +
+                      (!page ? "disabled" : "") +
+                      ">上一页</button> " +
+                      (page + 1) +
+                      " / 3 "
+                    : "") +
+                  '<button id="after" ' +
+                  (page === 2 ? "disabled" : "") +
+                  ">" +
+                  (v === 2
+                    ? page === 2
+                      ? "已全部加载"
+                      : "加载更多"
+                    : "下一页") +
+                  "</button>") +
+              "</div>";
+            $("#sort").onclick = () => {
+              order = order === 1 ? -1 : 1;
+              page = 0;
+              draw("#sort");
+            };
+            task.querySelectorAll("[data-page]").forEach(
+              (b) =>
+                (b.onclick = () => {
+                  page = +b.dataset.page;
+                  draw("[aria-current=page]");
+                }),
+            );
+            if ($("#before"))
+              $("#before").onclick = () => {
+                page--;
+                draw(page ? "#before" : "#after");
+              };
+            if ($("#after"))
+              $("#after").onclick = () => {
+                page++;
+                draw(page === 2 ? (v === 1 ? "#before" : "#sort") : "#after");
+              };
+            say("共 9 条，已显示至第 " + (page * 3 + 3) + " 条");
+            if (focus) task.querySelector(focus).focus({ preventScroll: true });
+          };
+          draw();
+          break;
+        }
+      }
+    }
+    let answers = blank(),
+      dark = false,
+      limited = false,
+      index = 0,
+      choice = 1;
+    try {
+      const a = JSON.parse(localStorage.getItem(key));
+      if (Array.isArray(a))
+        answers = questions.map((_, i) =>
+          typeof a[i] === "string" && /^[ABCX-]$/.test(a[i]) ? a[i] : "",
+        );
+      dark = localStorage.getItem("kds-shell") === "dark";
+    } catch {
+      limited = true;
+    }
+    function save() {
+      try {
+        localStorage.setItem(key, JSON.stringify(answers));
+      } catch {
+        limited = true;
+      }
+    }
+    function notice(msg = "") {
+      $("#notice").textContent =
+        msg + (limited ? " 当前浏览器无法可靠保存，请在离开前复制结果。" : "");
+    }
+    function appearance() {
+      document.body.classList.toggle("dark", dark);
+      $("#theme").innerHTML = icon(dark ? "sun" : "moon");
+    }
+    $("#theme").onclick = () => {
+      dark = !dark;
+      appearance();
+      try {
+        localStorage.setItem("kds-shell", dark ? "dark" : "light");
+      } catch {
+        limited = true;
+        notice();
+      }
+    };
+    function label(i) {
+      let v = answers[i];
+      return !v
+        ? "未答"
+        : v === "-"
+          ? "跳过"
+          : v === "X"
+            ? "无偏好"
+            : v + " " + questions[i][3 + codes.indexOf(v)];
+    }
+    function go(i) {
+      const hash = i === total ? "summary" : questions[i][0];
+      if (location.hash === "#" + hash) render();
+      else location.hash = hash;
+    }
+    $("#summary").onclick = () => go(total);
+    function choose(j) {
+      choice = j;
+      document
+        .querySelectorAll("[data-choice]")
+        .forEach((b, i) => b.setAttribute("aria-pressed", i === j));
+      $("#confirm").textContent = "选 " + codes[j] + "　→";
+      preview();
+    }
+    function commit(code) {
+      answers[index] = code;
+      save();
+      const next = answers.findIndex((v, i) => !v && i > index);
+      go(
+        next < 0 && answers.includes("")
+          ? answers.indexOf("")
+          : next < 0
+            ? total
+            : next,
+      );
+    }
+    function render() {
+      clearDemo();
+      let id = location.hash.slice(1);
+      index =
+        id === "summary" ? total : questions.findIndex((q) => q[0] === id);
+      if (index < 0) index = answers.includes("") ? answers.indexOf("") : total;
+      if (!id)
+        history.replaceState(
+          null,
+          "",
+          "#" + (index === total ? "summary" : questions[index][0]),
+        );
+      const done = index === total,
+        q = questions[index],
+        count = answers.filter(Boolean).length;
+      document.title = "KDS 06 · " + (done ? "测评汇总" : q[1]);
+      const head = done
+        ? `<div><h1>测评汇总 · ${count}/${total}</h1><p>点击任一项可重新试用。复制报告后粘贴回对话。</p></div>`
+        : `<div><h1>${String(index + 1).padStart(2, "0")}　${q[1]}</h1><p>${q[2]}</p></div><div class="steps" aria-label="题目">${questions.map((v, i) => `<button data-go="${i}" class="${answers[i] ? "done" : ""}" ${i === index ? 'aria-current="step"' : ""} aria-label="${v[1]} · ${label(i)}">${answers[i] || i + 1}</button>`).join("")}</div>`;
+      const opts = done
+        ? ""
+        : `<div class="options">${q
+            .slice(3)
+            .map(
+              (v, i) =>
+                `<button data-choice="${i}"><b>${codes[i]}</b>${v}</button>`,
+            )
+            .join("")}</div>`;
+      const panel = $("#panel");
+      panel.innerHTML =
+        `<div class="row">${head}</div>${opts}${done ? "" : '<section id="stage"><div class="stagebar"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong>色彩工作室</strong><small class="push">交互样例</small><button id="reset" title="重置样例" aria-label="重置样例">' + icon("reset") + '</button></div><div id="demo"></div></section>'}` +
+        (done
+          ? `<div class="actions"><button id="resume">返回测评</button><button class="primary" id="copy">复制结果</button></div><div class="review">${questions.map((v, i) => `<button data-go="${i}">${i + 1}　${v[1]}<strong>${label(i)}</strong></button>`).join("")}</div><textarea id="report" rows="11" readonly aria-label="测评报告"></textarea>`
+          : `<div class="actions"><button id="prev">${index ? "← 上一题" : "查看汇总"}</button><div><button id="skip">跳过</button><button id="neutral">无偏好</button></div><button class="primary" id="confirm"></button></div><p>切换 A / B / C 后试用控件，再确认选择。样例不会变更真实设置。</p>`);
+      if (!done) $("#reset").onclick = preview;
+      panel
+        .querySelectorAll("[data-go]")
+        .forEach((b) => (b.onclick = () => go(+b.dataset.go)));
+      if (done) {
+        $("#resume").onclick = () => go(Math.max(0, answers.indexOf("")));
+        const field = $("#report");
+        field.value =
+          "KDS 06 · " +
+          answers.map((a) => a || "?").join("") +
+          "\n" +
+          questions
+            .map((v, i) => i + 1 + " " + v[1] + " · " + label(i))
+            .join("\n");
+        $("#copy").onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(field.value);
+            notice("已复制测评结果。");
+            $("#copy").textContent = "已复制";
+          } catch {
+            field.focus();
+            field.select();
+            notice("复制受限，请手动复制已选中的报告。");
+          }
+        };
+      } else {
+        panel
+          .querySelectorAll("[data-choice]")
+          .forEach((b) => (b.onclick = () => choose(+b.dataset.choice)));
+        $("#prev").onclick = () => go(index ? index - 1 : total);
+        $("#skip").onclick = () => commit("-");
+        $("#neutral").onclick = () => commit("X");
+        $("#confirm").onclick = () => commit(codes[choice]);
+        choose(
+          answers[index] && codes.includes(answers[index])
+            ? codes.indexOf(answers[index])
+            : index % 3,
+        );
+      }
+
+      const heading = $("h1");
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      scrollTo(0, 0);
+      notice();
+    }
+    addEventListener("hashchange", render);
+    addEventListener("keydown", (e) => {
+      if (index === total || e.ctrlKey || e.altKey || e.metaKey) return;
+      let j = codes.indexOf(e.key.toUpperCase());
+      if (
+        j >= 0 &&
+        j < questions[index].length - 3 &&
+        !e.isComposing &&
+        !e.target.closest("#demo,textarea,input,select")
+      )
+        choose(j);
+    });
+    appearance();
+    render();
+  </script>
+</html>

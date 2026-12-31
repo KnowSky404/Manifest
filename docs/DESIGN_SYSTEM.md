@@ -2,9 +2,17 @@
 
 English · [简体中文](DESIGN_SYSTEM.zh-CN.md)
 
-Shared baseline · 1.4.0. Adopt per project on web, mobile and desktop. Measurements come from web samples. Use native metrics, type scaling and accessibility settings on each platform. Preserve product branding and platform conventions.
+Shared baseline · 1.5.0. Adopt per project on web, mobile and desktop. Measurements come from web samples. Use native metrics, type scaling and accessibility settings on each platform. Preserve product branding and platform conventions.
 
-## Visuals and navigation
+## Choose a design style by task
+
+Choose per surface or flow. Identify what the user wants to learn or accomplish. Record the reason and keep navigation stable within a flow.
+
+- Content sites (content) support reading, exploration and reference. Examples include [ziteng.li](https://ziteng.li/) and the [KDS handbook](https://kds.knowsky404.com/). Use top text navigation, heading hierarchy, whitespace and hairlines. Start with Paper White, using #0D0D0D text on white in light mode and #F9F9F9 on #0D0D0D in dark mode. Preserve the colors of works and samples.
+- Tool applications (tool) support repeated operations on objects, editing or task execution. Examples include Pinora capture, PitchLab practice and FlareMail triage. Favor icons for frequent actions, use accents sparingly and preserve working context. The workspace, app color and scroll-to-collapse defaults below apply to these surfaces.
+- Map mixed products by area. Use content for a help center and tool for its editor. Search, favorites and export can reuse tool controls inside the handbook while retaining content navigation. Apply shared controls, accessibility, recovery and destructive safeguards to both styles wherever relevant. Preserve approved brand and platform differences and migrate existing products within the reviewed scope.
+
+## Tool application visuals and navigation
 
 Select rules by task and platform. Use the [Web guidelines](WEB_DESIGN.md) for desktop Web workspaces and the next section for Windows and macOS native workspaces. For hybrid apps, choose by interaction context and document approved exceptions.
 
@@ -24,9 +32,9 @@ Share the defaults below while respecting each platform’s window behavior, men
 - Center quick previews and searchable command panels. Offer clickable triggers. On dismissal, restore trigger focus, selection and scroll positions in both the content and outer window. Keep contextual menus and permanent deletion confirmation anchored to the trigger.
 - Place the retry overlay at the top right of the content area, clear of title bars and active controls. If constrained, reposition along the top without displacing content. Keep success feedback and undo at the bottom.
 
-## Default colors
+## Tool application default colors
 
-Start new projects with neutral grays, a soft white canvas (#F8F8F8) in light mode and charcoal (#171719) in dark mode. Use #FFFFFF and #222225 for cards, with #242424 and #F3F3F3 for body text respectively.
+Start new tool surfaces with neutral grays, a soft white canvas (#F8F8F8) in light mode and charcoal (#171719) in dark mode. Use #FFFFFF and #222225 for cards, with #242424 and #F3F3F3 for body text respectively.
 
 Use a medium-saturation Iris Violet primary (#7234DF), brightened to #B08DED in dark mode. Limit accents to primary actions, selected items and a few key data points. Pair solid primary buttons with white foregrounds in light mode and black foregrounds in dark mode. Give status messages tinted surfaces with text and symbols. Preserve distinct success, warning and error meanings.
 
@@ -50,7 +58,7 @@ These are composed interface defaults. Keep original library families intact and
 | Drafts | Autosave and allow resuming after leaving. Preserve input and flag unsaved changes on failure. |
 | Retry | Show the cause, retry and dismiss actions in a nonmodal overlay at the top. Keep it out of content flow and clear of window controls. Preserve focus, input, scroll position and selection. Prevent duplicate submissions. Check uncertain send outcomes before retrying. |
 | Permanent deletion | Use the anchored confirmation below. |
-| Reading | Collapse navigation when scrolling down and restore it on reverse scroll. Preserve list position, filters and selection on return. |
+| Reading in tools | Collapse navigation when scrolling down and restore it on reverse scroll. Preserve list position, filters and selection on return. |
 
 ## Permanent deletion
 

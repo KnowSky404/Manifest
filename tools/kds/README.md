@@ -4,9 +4,9 @@
 
 ## Handbook navigation / 手册导航
 
-The handbook follows [ziteng.li](https://ziteng.li/) with centered text navigation, a monochrome canvas and hairline dividers. Narrow screens keep the menu in a second header row. This content-site layout is scoped to the handbook. KDS app defaults and survey answers stay unchanged. Press / or Ctrl/Command + K on the gallery to search names, products and HEX values. Open a palette in the centered dialog and use Esc or Back to return. A direct URL can be closed with Esc or the close button. The guide version comes from the bundled KDS standard.
+The handbook follows [ziteng.li](https://ziteng.li/) with centered text navigation, a monochrome canvas and hairline dividers. Narrow screens keep the menu in a second header row. The handbook applies the [KDS content site style](../../docs/DESIGN_SYSTEM.md). Search, favorites and export reuse tool interactions within that navigation. The tool application style still governs workspaces. Survey answers stay unchanged. Press / or Ctrl/Command + K on the gallery to search names, products and HEX values. Open a palette in the centered dialog and use Esc or Back to return. A direct URL can be closed with Esc or the close button. The guide version comes from the bundled KDS standard.
 
-手册参考 [ziteng.li](https://ziteng.li/) 的黑白底色、细线分区和顶部文字菜单，窄屏将菜单移至页头第二行。仅手册采用此内容站布局，应用默认规范和测评结果保持不变。在配色库按 / 或 Ctrl/Command + K 打开独立搜索浮窗。详情支持 Esc 关闭与浏览器返回。收藏和外观沿用旧存储键。存储受限时可重试，当前页面仍可使用。
+手册参考 [ziteng.li](https://ziteng.li/) 的黑白底色、细线分区和顶部文字菜单，窄屏将菜单移至页头第二行。手册采用 [KDS 内容型网站风格](../../docs/DESIGN_SYSTEM.zh-CN.md)，搜索、收藏和导出在原导航下复用工具交互。工作区沿用工具型应用风格，保留已有测评结果。在配色库按 / 或 Ctrl/Command + K 打开独立搜索浮窗。详情支持 Esc 关闭与浏览器返回。收藏和外观沿用旧存储键。存储受限时可重试，当前页面仍可使用。
 
 ## Color library / 配色库
 

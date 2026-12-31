@@ -865,6 +865,7 @@
       if (index === 7) fail();
     }
     function draw() {
+      restoreView();
       const mac = platform === "mac",
         v = choice,
         doc = index === 5;
@@ -961,18 +962,41 @@
       layer.style.right = Math.max(0, win.right - bounds.right) + "px";
     }
     addEventListener("resize", fitNotification);
+    let priorView;
+    function restoreView() {
+      if (!priorView) return;
+      const { desk, left, top, x, y } = priorView;
+      priorView = null;
+      if (desk !== $("#desk")) return;
+      desk.scrollTo(left, top);
+      window.scrollTo(x, y);
+    }
     function closeLayer(focus = true) {
       $("#layer").replaceChildren();
+      restoreView();
       if (focus) $(previous || "#win")?.focus({ preventScroll: true });
     }
     function show(markup, trigger, focus) {
+      const desk = $("#desk");
+      if (priorView?.desk !== desk) priorView = null;
       previous = trigger;
       $("#layer").innerHTML = markup;
       const panel = $("#layer").firstElementChild;
       $("#layer").removeAttribute("style");
       $("#desk").onscroll = fitNotification;
-      if (panel.classList.contains("message")) fitNotification();
-      else panel.scrollIntoView({ block: "nearest", inline: "nearest" });
+      if (panel.classList.contains("message")) {
+        restoreView();
+        fitNotification();
+      } else {
+        priorView ??= {
+          desk,
+          left: desk.scrollLeft,
+          top: desk.scrollTop,
+          x: scrollX,
+          y: scrollY,
+        };
+        panel.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
       if (focus) $(focus).focus({ preventScroll: true });
       if ($("#close")) $("#close").onclick = () => closeLayer();
     }

@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>KDS 02 · 导航与交互</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f7f7fa;
+      color: #20202b;
+      font:
+        14px/1.5 system-ui,
+        "PingFang SC",
+        "Microsoft Yahei",
+        sans-serif;
+      --purple: #7442c7;
+      --muted: #696778;
+      --line: #dedee7;
+      --paper: white;
+      --tint: #f1ecff;
+      --soft: #f7f7fa;
+      --wash: #eeedf6;
+      --trans: #ffffffb5;
+      --glass: #ffffff52;
+      color-scheme: light;
+    }
+    body.dark {
+      background: #121219;
+      color: #f4f3fa;
+      --paper: #22222d;
+      --muted: #b6b4c4;
+      --line: #42424f;
+      --purple: #be99ff;
+      --tint: #40315b;
+      --soft: #191922;
+      --wash: #2f2d3e;
+      --trans: #21212cbc;
+      --glass: #28283766;
+      color-scheme: dark;
+    }
+    main {
+      max-width: 1150px;
+      margin: auto;
+      padding: 0 28px 42px;
+    }
+    header,
+    .line,
+    .actions,
+    .entry,
+    .choices,
+    .tools,
+    .caption,
+    .dock,
+    .sheet,
+    .item,
+    .title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header,
+    .line,
+    .caption,
+    .actions,
+    .title {
+      justify-content: space-between;
+    }
+    header {
+      height: 76px;
+      border-bottom: 1px solid var(--line);
+    }
+    strong {
+      font-size: 18px;
+      letter-spacing: -0.5px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: -0.6px;
+    }
+    .mark {
+      display: inline-grid;
+      grid-template-columns: repeat(2, 10px);
+      gap: 2px;
+      transform: rotate(-12deg);
+      margin: 0 4px;
+    }
+    .mark i {
+      height: 10px;
+      border-radius: 3px;
+      background: var(--purple);
+    }
+    .mark i:nth-child(2) {
+      opacity: 0.45;
+    }
+    small,
+    p,
+    .dim,
+    a {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    a {
+      text-underline-offset: 4px;
+    }
+    button,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+    button {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      min-height: 42px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-weight: 550;
+    }
+    button:hover {
+      border-color: var(--purple);
+    }
+    button:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--purple);
+      outline-offset: 2px;
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.45;
+    }
+    svg {
+      width: 21px;
+      height: 21px;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .square {
+      width: 42px;
+      padding: 0;
+    }
+    .primary {
+      background: var(--purple);
+      color: var(--paper);
+      border-color: transparent;
+      min-width: 106px;
+    }
+    nav {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 7px;
+      margin: 22px 0 27px;
+    }
+    nav button {
+      border: 0;
+      border-radius: 0;
+      background: none;
+      text-align: left;
+      padding: 8px 0;
+      border-top: 3px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    nav .answered {
+      border-color: color-mix(in srgb, var(--purple) 48%, var(--line));
+    }
+    nav [aria-current="step"] {
+      border-color: var(--purple);
+      color: var(--purple);
+      font-weight: 700;
+    }
+    h1 {
+      font-size: clamp(22px, 3vw, 30px);
+      margin: 0;
+      letter-spacing: -0.6px;
+    }
+    p {
+      margin: 6px 0 20px;
+      font-size: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .option {
+      padding: 0;
+      border-radius: 19px;
+      overflow: hidden;
+      text-align: left;
+      display: block;
+      min-width: 0;
+      font-weight: 400;
+      box-shadow: 0 5px 12px #17123004;
+    }
+    .caption {
+      height: 57px;
+      padding: 0 16px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+    }
+    .caption b {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--wash);
+      display: grid;
+      place-items: center;
+      font: 600 14px monospace;
+    }
+    .check {
+      margin-left: auto;
+      width: 19px;
+      height: 19px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+    }
+    [aria-pressed="true"] {
+      border-color: var(--purple);
+      color: var(--purple);
+      background: var(--tint);
+    }
+    .option[aria-pressed="true"] {
+      box-shadow: 0 0 0 2px var(--purple);
+    }
+    [aria-pressed="true"] .check {
+      background: var(--purple);
+      box-shadow: inset 0 0 0 4px var(--paper);
+    }
+    .demo {
+      position: relative;
+      overflow: hidden;
+      height: 367px;
+      background: var(--soft);
+      color: var(--fg);
+      --fg: #20202b;
+      text-align: left;
+      font-weight: 400;
+      font-size: 14px;
+      isolation: isolate;
+    }
+    .dark .demo {
+      --fg: #f4f3fa;
+    }
+    .feed {
+      position: absolute;
+      inset: 0;
+      background: var(--paper);
+      padding: 16px 20px 0;
+    }
+    .title {
+      height: 37px;
+    }
+    .tools {
+      color: var(--muted);
+      gap: 16px;
+    }
+    .item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      height: 66px;
+      gap: 12px;
+    }
+    .item div {
+      min-width: 0;
+      flex: 1;
+    }
+    .item span {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .item small {
+      float: right;
+      font-size: 11px;
+      margin-top: 3px;
+    }
+    .avatar {
+      background: var(--tint);
+      color: var(--purple);
+      border-radius: 50%;
+      min-width: 34px;
+      line-height: 34px;
+      text-align: center;
+      font-weight: 650;
+    }
+    .item:nth-child(3n) .avatar {
+      background: #d7efee;
+      color: #256758;
+    }
+    .item:nth-child(3n + 1) .avatar {
+      background: #ffe5cb;
+      color: #995226;
+    }
+    .dock {
+      position: absolute;
+      z-index: 2;
+      justify-content: space-around;
+      gap: 0;
+      height: 60px;
+      bottom: 14px;
+      left: 6%;
+      right: 6%;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 6px 20px #17132d20;
+    }
+    .dock span {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      color: var(--muted);
+    }
+    .dock svg {
+      width: 23px;
+      height: 23px;
+    }
+    .dock.flat {
+      bottom: 0;
+      left: 0;
+      right: 0;
+      border-width: 1px 0 0;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    .dock.pill {
+      border-radius: 40px;
+      left: 13%;
+      right: 13%;
+    }
+    .dock.frost {
+      background: var(--trans);
+      backdrop-filter: blur(15px);
+    }
+    .dock.glass {
+      background: var(--glass);
+      backdrop-filter: blur(7px) saturate(180%);
+      border-color: #ffffffaa;
+      box-shadow:
+        inset 0 1px 3px #fff9,
+        inset 0 -1px 2px #fff7,
+        0 4px 14px #2d205c24;
+    }
+    .dock span:first-child {
+      color: var(--purple);
+    }
+    .dock.fill span:first-child {
+      background: var(--tint);
+    }
+    .dock.solid span:first-child {
+      background: var(--purple);
+      color: var(--paper);
+    }
+    .scene {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 66% at 90% 87%, #bf99fa, transparent 75%),
+        radial-gradient(ellipse at 0 105%, #6fc5de, transparent 65%),
+        var(--soft);
+    }
+    .scene .unit {
+      margin: 20px;
+      background: var(--paper);
+      padding: 20px 14px;
+      text-align: center;
+      border-radius: 12px;
+    }
+    .wave {
+      height: 98px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--purple);
+    }
+    .wave i {
+      width: 4px;
+      border-radius: 8px;
+      background: currentColor;
+    }
+    .desk {
+      position: absolute;
+      inset: 18px 9px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .desk .feed {
+      padding: 6px 10px;
+      top: 55px;
+    }
+    .desk .item {
+      height: 52px;
+    }
+    .desk .avatar {
+      display: none;
+    }
+    .desk .dock {
+      top: 7px;
+      bottom: auto;
+      left: 15%;
+      right: 15%;
+      height: 46px;
+      border-radius: 30px;
+      box-shadow: none;
+      background: var(--soft);
+    }
+    .desk .dock.low {
+      bottom: 8px;
+      top: auto;
+    }
+    .low + .feed {
+      top: 0;
+    }
+    .desk .rail {
+      bottom: 0;
+      top: 0;
+      height: auto;
+      left: 0;
+      width: 50px;
+      flex-direction: column;
+      border: 0;
+      border-radius: 0;
+      justify-content: flex-start;
+      padding-top: 8px;
+      gap: 9px;
+    }
+    .rail + .feed {
+      left: 50px;
+      top: 0;
+    }
+    .group {
+      background: var(--soft);
+    }
+    .group .item {
+      background: var(--paper);
+      padding-inline: 10px;
+    }
+    .group .item:nth-child(2) {
+      border-radius: 12px 12px 0 0;
+    }
+    .group .item:last-child {
+      border-radius: 0 0 12px 12px;
+    }
+    .cards .item {
+      border: 0;
+      border-radius: 12px !important;
+      margin-bottom: 8px;
+    }
+    .sheet {
+      position: absolute;
+      top: 115px;
+      left: 9%;
+      right: 9%;
+      background: var(--paper);
+      padding: 14px;
+      border-radius: 12px;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .sheet div {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 6px;
+    }
+    .edge {
+      border: 1px solid var(--line);
+    }
+    .shade {
+      box-shadow: 0 6px 22px #18123025;
+    }
+    .float {
+      box-shadow: 0 18px 38px #18123040;
+    }
+    .toast {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 85px;
+      background: var(--fg);
+      color: var(--paper);
+      border-radius: 12px;
+      white-space: nowrap;
+      padding: 10px 16px;
+    }
+    .center {
+      bottom: 45%;
+    }
+    .inline {
+      color: var(--purple);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .article {
+      position: absolute;
+      inset: 0;
+      padding: 20px;
+      background: var(--paper);
+    }
+    .article p {
+      color: inherit;
+      line-height: 1.8;
+    }
+    .actions {
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+    .choices {
+      display: none;
+    }
+    details {
+      margin: 20px 0;
+      color: var(--muted);
+    }
+    summary {
+      cursor: pointer;
+    }
+    textarea {
+      background: var(--paper);
+      width: 100%;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0;
+      color: inherit;
+    }
+    #status {
+      color: var(--purple);
+    }
+    .result {
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    #play {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      white-space: nowrap;
+    }
+    @media (max-width: 930px) {
+      main {
+        padding-inline: 15px;
+      }
+      .grid {
+        gap: 10px;
+      }
+      .feed {
+        padding-inline: 12px;
+      }
+      .item {
+        gap: 7px;
+      }
+      nav button {
+        font-size: 12px;
+      }
+      .desk .tools {
+        gap: 5px;
+      }
+      .caption {
+        padding-inline: 10px;
+      }
+    }
+    @media (max-width: 759px) {
+      main {
+        max-width: 510px;
+      }
+      header {
+        height: 60px;
+      }
+      .logo {
+        font-size: 16px;
+      }
+      .tools {
+        gap: 12px;
+      }
+      header a {
+        display: none;
+      }
+      nav {
+        margin: 16px 0;
+        gap: 4px;
+      }
+      nav button {
+        font-size: 0;
+        min-height: 33px;
+        text-align: center;
+      }
+      nav button span {
+        font-size: 13px;
+      }
+      .grid {
+        display: block;
+      }
+      .option {
+        display: none;
+        width: 100%;
+      }
+      .option.view {
+        display: block;
+      }
+      .caption {
+        height: 46px;
+      }
+      .choices {
+        display: flex;
+        margin: 0 0 10px;
+        gap: 6px;
+      }
+      .choices button {
+        flex: 1;
+        padding: 5px 1px;
+        font-size: 13px;
+      }
+      .actions {
+        margin-top: 14px;
+        gap: 5px;
+      }
+      .actions button {
+        padding: 8px 10px;
+      }
+      .actions .entry {
+        gap: 4px;
+      }
+      .primary {
+        min-width: 85px;
+      }
+      .result {
+        margin-bottom: 14px;
+      }
+      .demo {
+        height: 340px;
+      }
+      p {
+        margin-bottom: 12px;
+      }
+      .title {
+        gap: 4px;
+      }
+      .line {
+        flex-wrap: wrap;
+      }
+      .feed {
+        padding-top: 10px;
+      }
+      .item {
+        height: 62px;
+      }
+      .desk .item {
+        height: 47px;
+      }
+      details {
+        margin: 16px 0;
+      }
+      .scene .unit {
+        margin: 14px;
+      }
+      .sheet {
+        top: 98px;
+      }
+    }
+    .desk {
+      inset: 50% 8px auto;
+      transform: translateY(-50%);
+      aspect-ratio: 1.38;
+    }
+    .desk .item {
+      height: 46px;
+    }
+    .desk .feed {
+      padding-top: 0;
+    }
+    .desk .low + .feed {
+      bottom: 58px;
+      overflow: hidden;
+    }
+    .desk .title {
+      height: 34px;
+    }
+    .dark .shade {
+      box-shadow: 0 6px 22px #0008;
+    }
+    .dark .float {
+      box-shadow: 0 18px 38px #000d;
+    }
+    @media (max-width: 759px) {
+      .desk {
+        max-width: 425px;
+        margin: auto;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div class="logo">
+        <span class="mark"><i></i><i></i><i></i><i></i></span>KDS
+        <small>第二轮</small>
+      </div>
+      <div class="entry">
+        <a href="/">第一轮</a><small id="count"></small
+        ><button id="theme" class="square"></button
+        ><button id="review">看组合</button>
+      </div>
+    </header>
+    <nav aria-label="题目"></nav>
+    <div id="status" role="status"></div>
+    <div id="content"></div>
+    <div class="line">
+      <small>答案仅保存在当前浏览器</small><a href="/">返回第一轮</a>
+    </div>
+  </main>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      letters = "ABC",
+      key = "kds-pref-02";
+    const questions = [
+      [
+        "形状",
+        "底部导航，哪种外形最顺眼？",
+        "四个入口都只用图标。先看轮廓和位置，下一题再比较材质。",
+        "贴底通栏",
+        "悬浮矩形",
+        "悬浮胶囊",
+      ],
+      [
+        "材质",
+        "导航栏应该透出多少背景？",
+        "在同一块彩色背景上比较。玻璃效果为网页模拟，可切换深色查看。",
+        "实色",
+        "磨砂",
+        "通透玻璃",
+      ],
+      [
+        "选中",
+        "哪个选中状态最容易认出？",
+        "当前位于收件箱，留意第一个图标。",
+        "强调色",
+        "浅色底",
+        "实色底",
+      ],
+      [
+        "线条",
+        "图标的线条多粗最合适？",
+        "图标大小相同，同时观察右上角和底栏。",
+        "细线",
+        "常规",
+        "粗线",
+      ],
+      [
+        "宽屏",
+        "平板横屏时，导航放哪里？",
+        "这里是宽屏布局缩略图。比较位置和对内容的遮挡，不评估实际触控尺寸。",
+        "顶部",
+        "左侧",
+        "底部",
+      ],
+      [
+        "分组",
+        "邮件之间怎样分隔？",
+        "同一组邮件，观察列表的边界与层级。",
+        "平铺",
+        "整组容器",
+        "逐条卡片",
+      ],
+      [
+        "浮层",
+        "更多操作菜单怎样浮在页面上？",
+        "只比较菜单边缘与背景的区分方式。",
+        "细边框",
+        "轻阴影",
+        "深阴影",
+      ],
+      [
+        "反馈",
+        "归档完成，去哪里看反馈？",
+        "点击重播，比较提示的位置。动画时长为 160 ms。",
+        "行内",
+        "底部",
+        "居中",
+      ],
+      [
+        "转场",
+        "打开邮件时，喜欢哪种过渡？",
+        "点击重播，观察从列表进入正文的过程。",
+        "直接切换",
+        "淡入",
+        "侧滑",
+      ],
+    ];
+    const paths = {
+      mail: "M3 5h18v14H3z M3 6l9 7 9-7",
+      star: "m12 2 3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1z",
+      edit: "M15 5l4 4M4 16 17 3l4 4L8 20l-5 1z",
+      user: "M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0",
+      search: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6",
+      more: "M5 12h.2M12 12h.2M19 12h.2",
+      moon: "M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z",
+      sun: "M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1",
+      back: "m15 5-7 7 7 7",
+      play: "M5 4v6h6M5 10a8 8 0 1 1 0 6",
+      check: "m4 12 5 5L20 6",
+      archive: "M3 4h18v5H3zM5 9v11h14V9M10 13h4",
+    };
+    function icon(name, weight = 1.8) {
+      return (
+        '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' +
+        (name === "more" ? weight + 1 : weight) +
+        '" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+        paths[name] +
+        '"/></svg>'
+      );
+    }
+    let answers = Array(9).fill(null),
+      notes = Array(9).fill(""),
+      dark = false,
+      pos = 0;
+    try {
+      const v = JSON.parse(localStorage.getItem(key));
+      if (
+        v &&
+        Array.isArray(v.answers) &&
+        v.answers.length === 9 &&
+        v.answers.every((x) => [null, 0, 1, 2, 3].includes(x)) &&
+        Array.isArray(v.notes) &&
+        v.notes.length === 9 &&
+        v.notes.every((x) => typeof x === "string")
+      ) {
+        answers = v.answers;
+        notes = v.notes;
+        dark = !!v.dark;
+        pos = answers.findIndex((x) => x === null);
+        if (pos < 0) pos = 9;
+      }
+    } catch {}
+    function save() {
+      try {
+        localStorage.setItem(key, JSON.stringify({ answers, notes, dark }));
+      } catch {
+        $("#status").textContent = "无法保存进度，请在关闭前复制结果。";
+      }
+    }
+    const mail = [
+      ["林夏", "周末骑行路线确认", "09:42"],
+      ["PitchLab", "本周听音练习记录", "09:18"],
+      ["苏禾", "十二月的街头摄影", "昨天"],
+      ["Pinora", "截图工具新版试用", "周一"],
+      ["小满", "跨年聚会时间调整", "周一"],
+    ];
+    function sample(type, v) {
+      const [shape, mat, active, weight, wide, group, depth, feedback] = v;
+      const ic = (n) => icon(n, [1.3, 1.8, 2.4][weight]);
+      const dock =
+        '<div class="dock ' +
+        [
+          type === 4 ? "" : ["flat", "", "pill"][shape],
+          ["", "frost", "glass"][mat],
+          ["", "fill", "solid"][active],
+          type === 4 ? ["high", "rail", "low"][wide] : "",
+        ].join(" ") +
+        '">' +
+        ["mail", "star", "edit", "user"]
+          .map((n) => "<span>" + ic(n) + "</span>")
+          .join("") +
+        "</div>";
+      const feed =
+        '<div class="feed ' +
+        ["", "group", "group cards"][group] +
+        '"><div class="title"><strong>收件箱</strong><div class="tools">' +
+        ic("search") +
+        ic("more") +
+        "</div></div>" +
+        mail
+          .map(
+            ([name, subject, time], k) =>
+              '<div class="item"><b class="avatar">' +
+              name[0] +
+              "</b><div><small>" +
+              time +
+              "</small><b>" +
+              name +
+              "</b><span>" +
+              subject +
+              "</span></div></div>",
+          )
+          .join("") +
+        "</div>";
+      const drawer =
+        '<div class="sheet ' +
+        ["edge", "shade", "float"][depth] +
+        '">' +
+        ["标记为未读", "加入星标", "归档邮件"]
+          .map(
+            (s, k) =>
+              "<div>" + ic(["mail", "star", "archive"][k]) + s + "</div>",
+          )
+          .join("") +
+        "</div>";
+      const ack =
+        '<div class="toast ' +
+        (feedback === 2 ? "center" : "") +
+        '">' +
+        ic("check") +
+        " 已归档</div>";
+      const article =
+        '<div class="article"><div class="title">' +
+        ic("back") +
+        ic("more") +
+        "</div><strong>周末骑行路线确认</strong><p>林夏　·　09:42</p><p>周六八点在南门集合，沿着城墙骑到东门，再去附近吃早餐。</p><p>带上相机吧，清晨的光线应该很漂亮。</p></div>";
+      let html = feed + dock;
+      if (type === 1)
+        html =
+          '<div class="scene"><div class="unit"><strong>PitchLab</strong><div class="wave">' +
+          Array.from(
+            { length: 26 },
+            (_, i) =>
+              '<i style="height:' +
+              (9 + Math.abs(Math.sin(i * 0.33) * Math.cos(i * 0.74)) * 62) +
+              'px"></i>',
+          ).join("") +
+          "</div><small>单音练习　·　06 / 10</small></div></div>" +
+          dock;
+      if (type === 4) html = '<div class="desk">' + dock + feed + "</div>";
+      if (type === 6) html += drawer;
+      if (type === 7)
+        html = feedback
+          ? html + ack
+          : html.replace(
+              '<div class="tools">',
+              '<div class="tools"><span class="inline">' +
+                ic("check") +
+                "已归档</span>",
+            );
+      if (type === 8) html += article;
+      return '<div class="demo" aria-hidden="true">' + html + "</div>";
+    }
+
+    function paint() {
+      document.body.classList.toggle("dark", dark);
+      $("#theme").innerHTML = icon(dark ? "sun" : "moon");
+      $("#theme").title = dark ? "切换为浅色" : "切换为深色";
+      $("#theme").setAttribute("aria-label", $("#theme").title);
+      $("#count").textContent =
+        answers.filter((x) => x !== null).length + " / 9";
+      $("nav").innerHTML = questions
+        .map(
+          ([s], i) =>
+            '<button aria-label="' +
+            (i + 1) +
+            " " +
+            s +
+            '" aria-current="' +
+            (pos === i ? "step" : "false") +
+            '" class="' +
+            (answers[i] === null ? "" : "answered") +
+            '" onclick="go(' +
+            i +
+            ')"><span>' +
+            (answers[i] === null ? "0" + (i + 1) : "✓") +
+            "</span> " +
+            s +
+            "</button>",
+        )
+        .join("");
+    }
+    function go(i) {
+      pos = i;
+      render();
+      scrollTo(0, 0);
+    }
+    function preview(i) {
+      document
+        .querySelectorAll(".option")
+        .forEach((b, j) => b.classList.toggle("view", j === i));
+      document
+        .querySelectorAll(".choices button")
+        .forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+    }
+    function choose(i) {
+      answers[pos] = i;
+      save();
+      paint();
+      document
+        .querySelectorAll(".option")
+        .forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+      $("#none").setAttribute("aria-pressed", i === 3);
+      $("#next").textContent =
+        pos === 8 ? "看组合 →" : i === null ? "跳过 →" : "下一项 →";
+      if (i !== null && i < 3) preview(i);
+      $("#hint").textContent =
+        i === null
+          ? "未选择 · 点选样例确认偏好"
+          : i === 3
+            ? "已选无偏好"
+            : "已选 " + letters[i] + " · " + questions[pos][3 + i];
+    }
+    function replay() {
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.querySelectorAll(".article,.toast,.inline").forEach((el) => {
+        const j = Number(el.closest("[data-index]").dataset.index);
+        el.getAnimations().forEach((a) => a.cancel());
+        const article = el.matches(".article");
+        const first =
+          article && j === 2 && !reduced
+            ? { transform: "translateX(100%)" }
+            : { opacity: 0 };
+        el.animate([first, {}], {
+          duration: reduced || (article && j === 0) ? 0 : 160,
+          delay: 550,
+          fill: "backwards",
+          easing: "ease-out",
+        });
+      });
+    }
+    function report() {
+      const base = answers.map((x) => (x === null || x === 3 ? 1 : x));
+      const scenes = [0, 1, 4, 6, 7, 8];
+      $("#content").innerHTML =
+        '<h1>第二轮组合预览</h1><p>未选和无偏好暂用 B 展示。点击上方题号可修改，结果保留实际选择。</p><div class="grid">' +
+        scenes
+          .map(
+            (k) =>
+              "<div><h3>" +
+              [
+                "手机导航",
+                "训练面板",
+                "",
+                "",
+                "平板布局",
+                "",
+                "更多菜单",
+                "归档提示",
+                "阅读转场",
+              ][k] +
+              '</h3><div class="result" data-index="' +
+              base[k] +
+              '">' +
+              sample(k, base) +
+              "</div></div>",
+          )
+          .join("") +
+        '</div><div class="actions"><button onclick="replay()">重播动效</button><button class="primary" id="copy">复制结果</button></div><textarea id="report" aria-label="测评结果" rows="11" readonly></textarea><p>将以上记录粘贴回对话即可。备注不会自动上传。</p>';
+      $("#report").value =
+        "KDS 02 · " +
+        answers
+          .map((x) => (x === null ? "-" : x === 3 ? "X" : letters[x]))
+          .join("") +
+        "\n" +
+        questions
+          .map(([s, , , a, b, c], j) => {
+            let x = answers[j];
+            return (
+              j +
+              1 +
+              " " +
+              s +
+              " · " +
+              (x === null
+                ? "待定"
+                : x === 3
+                  ? "无偏好"
+                  : letters[x] + " " + [a, b, c][x]) +
+              (notes[j] ? "（" + notes[j] + "）" : "")
+            );
+          })
+          .join("\n");
+      $("#copy").onclick = async () => {
+        const box = $("#report");
+        let ok = false;
+        try {
+          await navigator.clipboard.writeText(box.value);
+          ok = true;
+        } catch {
+          box.focus();
+          box.select();
+          try {
+            ok = document.execCommand("copy");
+          } catch {}
+        }
+        $("#copy").textContent = ok ? "已复制" : "请手动复制";
+      };
+    }
+    function render() {
+      paint();
+      if (pos === 9) return report();
+      const [name, q, h, ...opts] = questions[pos];
+      const mobile = matchMedia("(max-width:759px)").matches;
+      $("#content").innerHTML =
+        '<div class="line"><h1>' +
+        q +
+        "</h1>" +
+        (pos > 6
+          ? '<button id="play" onclick="replay()">' +
+            icon("play") +
+            "重播</button>"
+          : "") +
+        "</div><p>" +
+        h +
+        '</p><div class="choices">' +
+        opts
+          .map(
+            (s, j) =>
+              '<button onclick="choose(' +
+              j +
+              ')">' +
+              letters[j] +
+              " " +
+              s +
+              "</button>",
+          )
+          .join("") +
+        '</div><div class="grid">' +
+        opts
+          .map((s, j) => {
+            const v = [2, 0, 1, 1, 0, 0, 1, 1, 1];
+            v[pos] = j;
+            return (
+              '<button class="option" data-index="' +
+              j +
+              '" onclick="choose(' +
+              j +
+              ')"><div class="caption"><b>' +
+              letters[j] +
+              "</b>" +
+              s +
+              '<span class="check"></span></div>' +
+              sample(pos, v) +
+              "</button>"
+            );
+          })
+          .join("") +
+        '</div><div class="actions"><div class="entry"><button ' +
+        (pos === 0 ? "disabled" : "") +
+        ' onclick="go(pos-1)">上一步</button><button id="none" onclick="choose(3)">无偏好</button><button onclick="choose(null)">清除</button></div><button id="next" class="primary" onclick="go(pos+1)"></button></div><p role="status" id="hint" style="margin-top:12px;color:var(--purple)"></p><details><summary>补充偏好或平台差异</summary><textarea rows="2" aria-label="备注" placeholder="例如，手机适合悬浮胶囊，平板适合贴边"></textarea></details><p class="dim">' +
+        (mobile
+          ? "上方 A/B/C 切换并选择，点样例也可确认。"
+          : "点选样例或按 A / B / C 确认，方向键翻页。") +
+        "各题独立比较，最后查看组合。</p>";
+      $("textarea").value = notes[pos];
+      $("details").open = !!notes[pos];
+      $("textarea").oninput = (e) => {
+        notes[pos] = e.target.value;
+        save();
+      };
+      preview(0);
+      choose(answers[pos]);
+    }
+    $("#theme").onclick = () => {
+      dark = !dark;
+      save();
+      paint();
+    };
+    $("#review").onclick = () => go(9);
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "TEXTAREA" || e.altKey || e.metaKey || e.ctrlKey)
+        return;
+      const j = letters.indexOf(e.key.toUpperCase());
+      if (pos < 9 && j >= 0) choose(j);
+      if (e.key === "ArrowLeft" && pos > 0) go(pos - 1);
+      if (e.key === "ArrowRight" && pos < 9) go(pos + 1);
+    });
+    render();
+  </script>
+</html>

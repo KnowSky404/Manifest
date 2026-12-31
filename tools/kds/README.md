@@ -1,6 +1,12 @@
 # KDS · Design handbook / 设计手册
 
-[Color library / 配色库](https://kds-preferences.knowsky404.com/) · [Guidelines / 规范](https://kds-preferences.knowsky404.com/#guide) · [Surveys / 测评](https://kds-preferences.knowsky404.com/#tests)
+[Color library / 配色库](https://kds.knowsky404.com/) · [Guidelines / 规范](https://kds.knowsky404.com/#guide) · [Surveys / 测评](https://kds.knowsky404.com/#tests)
+
+## Handbook navigation / 手册导航
+
+The desktop Web view uses an icon rail and a four-column grid where space permits. Tablets use a top capsule and phones use a floating bottom bar. Press / or Ctrl/Command + K on the gallery to search names, products and HEX values. Open a palette in the centered dialog and use Esc or Back to return. A direct URL can be closed with Esc or the close button. The guide version comes from the bundled KDS standard.
+
+桌面采用侧边图标栏与响应式四列网格，平板使用顶部胶囊，手机使用悬浮底栏。在配色库按 / 或 Ctrl/Command + K 打开独立搜索浮窗。详情支持 Esc 关闭与浏览器返回。收藏和外观沿用旧存储键。存储受限时可重试，当前页面仍可使用。
 
 ## Color library / 配色库
 
@@ -10,9 +16,9 @@ Browse by color. Select a swatch to copy its HEX value or open a name for role v
 
 | Palette / 配色 | Usage / 采用范围 | Reference / 行业参考 |
 | --- | --- | --- |
-| [Forest Green · 森林绿](https://kds-preferences.knowsky404.com/#forest) | [Pinora Windows](https://github.com/KnowSky404/Pinora/blob/main/apps/windows/src/Pinora.App/App.xaml) · light brushes / 浅色画笔 | [Lightroom](https://helpx.adobe.com/lightroom/desktop/introduction/customize-lightroom-workspace.html) |
-| [Iris Violet · 声律紫](https://kds-preferences.knowsky404.com/#iris) | [PitchLab Web](https://github.com/KnowSky404/PitchLab/blob/main/src/styles/app.css) · themes / 明暗主题 | [Ableton Live](https://www.ableton.com/en/manual/first-steps/) |
-| [Mist Gray · 雾石灰](https://kds-preferences.knowsky404.com/#mist) | [FlareMail Web](https://github.com/KnowSky404/FlareMail/blob/main/src/app.css) · reading and actions / 阅读与操作 | [Outlook](https://support.microsoft.com/en-gb/outlook/mail/dark-mode-in-outlook) |
+| [Forest Green · 森林绿](https://kds.knowsky404.com/#forest) | [Pinora Windows](https://github.com/KnowSky404/Pinora/blob/main/apps/windows/src/Pinora.App/App.xaml) · light brushes / 浅色画笔 | [Lightroom](https://helpx.adobe.com/lightroom/desktop/introduction/customize-lightroom-workspace.html) |
+| [Iris Violet · 声律紫](https://kds.knowsky404.com/#iris) | [PitchLab Web](https://github.com/KnowSky404/PitchLab/blob/main/src/styles/app.css) · themes / 明暗主题 | [Ableton Live](https://www.ableton.com/en/manual/first-steps/) |
+| [Mist Gray · 雾石灰](https://kds.knowsky404.com/#mist) | [FlareMail Web](https://github.com/KnowSky404/FlareMail/blob/main/src/app.css) · reading and actions / 阅读与操作 | [Outlook](https://support.microsoft.com/en-gb/outlook/mail/dark-mode-in-outlook) |
 
 Six candidates have no recorded adoption. Preview scenes do not imply usage. The site does not update product themes.
 
@@ -28,7 +34,7 @@ Legacy product hashes, `/palettes.json` and `/palettes/{id}.{css,json}` remain a
 
 旧产品链接和导出继续兼容，新接入使用下方配色库接口。
 
-[palettes.js](palettes.js) owns role values and the catalog version. The Worker serves [all palettes](https://kds-preferences.knowsky404.com/library.json) and individual exports such as [graphite.json](https://kds-preferences.knowsky404.com/library/graphite.json) and [graphite.css](https://kds-preferences.knowsky404.com/library/graphite.css). Save reviewed exports locally and record the Manifest commit, catalog version and palette ID. Avoid a live dependency on this site.
+[palettes.js](palettes.js) owns role values and the catalog version. The Worker serves [all palettes](https://kds.knowsky404.com/library.json) and individual exports such as [graphite.json](https://kds.knowsky404.com/library/graphite.json) and [graphite.css](https://kds.knowsky404.com/library/graphite.css). Save reviewed exports locally and record the Manifest commit, catalog version and palette ID. Avoid a live dependency on this site.
 
 在审阅过的提交上导出两种主题，保留版本与配色 ID。按角色映射到本地样式、Swift 颜色资产或 XAML 资源。导出 CSS 后按以下方式使用，浅色移除 data-theme 即可。
 
@@ -44,7 +50,7 @@ Run `node --test palettes.test.mjs` with Node.js 24. The tests cover six opaque 
 
 ## Surveys / 偏好测评
 
-[Round 1 / 第一轮](https://kds-preferences.knowsky404.com/round-1) · [Round 2 / 第二轮](https://kds-preferences.knowsky404.com/round-2) · [Round 3 / 第三轮](https://kds-preferences.knowsky404.com/round-3)
+[Round 1 / 第一轮](https://kds.knowsky404.com/round-1) · [Round 2 / 第二轮](https://kds.knowsky404.com/round-2) · [Round 3 / 第三轮](https://kds.knowsky404.com/round-3)
 
 Round 1 has eight comparisons. Round 2 has nine, covering icon-only navigation, materials, grouping, feedback and transitions. Glass and tablet views are browser simulations. Choose A/B/C, skip (-) or mark no preference (X). Review the combined preview and copy the results. B is a visual fallback for unanswered items only. This tool collects design input. It does not change project standards.
 
@@ -54,23 +60,23 @@ Round 3 compares seven interaction patterns in a simulated mailbox. Switching va
 
 第三轮用模拟邮箱比较七组交互方案。切换方案会重置场景，试用后单独确认选择。可从汇总页返回修改并复制结果。所有操作仅影响模拟数据。
 
-[Round 4 / 第四轮](https://kds-preferences.knowsky404.com/round-4) compares eight Web choices in a simulated 1280 px workspace. Switch variants before confirming. Review the combination, revisit items and copy a plain-text report. Unset, skipped and neutral choices use the middle preview only. Use 1:1 for spacing or typography. No survey updates the baseline automatically.
+[Round 4 / 第四轮](https://kds.knowsky404.com/round-4) compares eight Web choices in a simulated 1280 px workspace. Switch variants before confirming. Review the combination, revisit items and copy a plain-text report. Unset, skipped and neutral choices use the middle preview only. Use 1:1 for spacing or typography. No survey updates the baseline automatically.
 
 第四轮在 1280 px 模拟桌面中逐项比较八组 Web 偏好。切换预览后单独确认，可回看组合并复制报告。未答、跳过与无偏好仅在预览时使用 B。判断字号和间距时建议使用原寸。结果不会自动修改规范。
 
-[Round 5 / 第五轮](https://kds-preferences.knowsky404.com/round-5) compares seven color decisions against fixed B controls, followed by nine library families (A–I). The summary adapts the chosen light primary to those decisions. Use the Worker to inject the current palette data. Keep the displayed order stable for existing answers. Validate contrast again before adoption.
+[Round 5 / 第五轮](https://kds.knowsky404.com/round-5) compares seven color decisions against fixed B controls, followed by nine library families (A–I). The summary adapts the chosen light primary to those decisions. Use the Worker to inject the current palette data. Keep the displayed order stable for existing answers. Validate contrast again before adoption.
 
 第五轮先对比七项用色，再从九套配色中选择一套。组合预览使用所选浅色主色与前七项偏好，未答、跳过和无偏好以 B 预览。通过 Worker 加载配色库，保留选项顺序。正式采用前复核对比度。
 
 References / 设计参考 · [Linear](https://linear.app/now/how-we-redesigned-the-linear-ui) · [GitHub](https://github.blog/changelog/new-github-themes-for-vs-code/) · [Atlassian](https://atlassian.design/foundations/color/)
 
-[Round 6 / 第六轮](https://kds-preferences.knowsky404.com/round-6) uses ten interactive tasks with synthetic data. Open through the Worker. Initial previews rotate through A/B/C. Reset or change the variant to replay a task. Only explicit decisions persist. Typed values and simulated settings stay in memory.
+[Round 6 / 第六轮](https://kds.knowsky404.com/round-6) uses ten interactive tasks with synthetic data. Open through the Worker. Initial previews rotate through A/B/C. Reset or change the variant to replay a task. Only explicit decisions persist. Typed values and simulated settings stay in memory.
 
 第六轮用十个可操作样例比较输入、搜索、选择、开关、加载、空状态、重试、提示与表格。通过 Worker 打开。初始预览轮换展示，切换选项或重置后可重复试用。只保存确认结果，输入内容与模拟设置不写入存储。
 
 References / 设计参考 · [Carbon search](https://carbondesignsystem.com/components/search/usage/) · [Carbon table](https://carbondesignsystem.com/components/data-table/usage/) · [Fluent switch](https://fluent2.microsoft.design/components/web/react/core/switch/usage) · [Fluent skeleton](https://fluent2.microsoft.design/components/web/react/core/skeleton/usage) · [Fluent tooltip](https://fluent2.microsoft.design/components/web/react/core/tooltip/usage)
 
-[Round 7 / 第七轮](https://kds-preferences.knowsky404.com/round-7) compares eight desktop patterns independently on [Windows](https://kds-preferences.knowsky404.com/round-7#win) and [macOS](https://kds-preferences.knowsky404.com/round-7#mac). Each platform resumes its own answers. Both appear in one report. The title controls and materials are simulated. No OS commands or actual exports run. Verify window controls, shortcuts and focus on each native platform before adoption.
+[Round 7 / 第七轮](https://kds.knowsky404.com/round-7) compares eight desktop patterns independently on [Windows](https://kds.knowsky404.com/round-7#win) and [macOS](https://kds.knowsky404.com/round-7#mac). Each platform resumes its own answers. Both appear in one report. The title controls and materials are simulated. No OS commands or actual exports run. Verify window controls, shortcuts and focus on each native platform before adoption.
 
 第七轮在浏览器中模拟桌面图库。分别选择两个平台的八项偏好，可在同一题切换系统，汇总同时包含两组结果。顶部重试采用脱离布局的非模态浮窗，检查出现、关闭与重试前后列表位置。真实窗口控件、系统快捷键与焦点需原生验收。
 

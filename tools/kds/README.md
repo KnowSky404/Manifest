@@ -2,6 +2,12 @@
 
 [Color library / 配色库](https://kds-preferences.knowsky404.com/) · [Guidelines / 规范](https://kds-preferences.knowsky404.com/#guide) · [Surveys / 测评](https://kds-preferences.knowsky404.com/#tests)
 
+## Handbook navigation / 手册导航
+
+The desktop Web view uses an icon rail and a four-column grid where space permits. Tablets use a top capsule and phones use a floating bottom bar. Press / or Ctrl/Command + K on the gallery to search names, products and HEX values. Open a palette in the centered dialog and use Esc or Back to return. A direct URL can be closed with Esc or the close button. The guide version comes from the bundled KDS standard.
+
+桌面采用侧边图标栏与响应式四列网格，平板使用顶部胶囊，手机使用悬浮底栏。在配色库按 / 或 Ctrl/Command + K 打开独立搜索浮窗。详情支持 Esc 关闭与浏览器返回。收藏和外观沿用旧存储键。存储受限时可重试，当前页面仍可使用。
+
 ## Color library / 配色库
 
 Browse by color. Select a swatch to copy its HEX value or open a name for role values, application examples and product usage. Favorites are local to the browser. Existing picks seed the new collection. The five-step ramps are for exploration. Use light and dark semantic roles for UI components.

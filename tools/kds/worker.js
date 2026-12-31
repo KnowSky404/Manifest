@@ -38,6 +38,8 @@ const sections = (guide) =>
 const home = design.replace("__KDS_DATA__", () =>
   JSON.stringify({
     ...library,
+    baseline:
+      guide.match(/共享基线 · ([0-9.]+)/)?.[1]?.replace(/\.$/, "") ?? "",
     styles,
     rules: sections(guide),
     web: sections(webGuide),

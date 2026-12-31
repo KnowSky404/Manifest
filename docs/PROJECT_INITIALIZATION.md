@@ -2,7 +2,7 @@
 
 English | [简体中文](PROJECT_INITIALIZATION.zh-CN.md)
 
-Status: shared baseline · Version: 1.1.0
+Status: shared baseline · Version: 1.2.0
 
 ## 1. Scope and authority
 
@@ -40,6 +40,13 @@ Each row must be satisfied, justified not applicable, or reported as blocked. A 
 For material features, record problem, scope/non-goals, constraints, interfaces/data behavior, failure paths, acceptance tests, and risk before coding. Keep durable product specs in the project's own docs, not Manifest. Maintain ADRs for consequential choices: context, decision/status, alternatives, trade-offs, consequences and supersession. PR/issue acceptance can suffice for small changes. Keep machine-verifiable contracts in code, schemas and tests, avoiding duplicate rules.
 
 Adopt the [multi-agent standard](MULTI_AGENT_DEVELOPMENT.md) at the same commit. Keep lead duties, delegation triggers, write boundaries, independent review and fallback rules concise in AGENTS.md. Use the existing development guide or tracker to identify roles, contract ownership and where acceptance evidence lives. Adapt the [task template](../templates/base/spec-task-plan.md) when useful. Report coordination scenarios and distinguish observed capabilities from assumptions.
+
+### 4.1 Adopt KDS for graphical interfaces
+
+1. Inspect deliverables. For web, mobile, desktop or embedded graphical interfaces, adopt [KDS](DESIGN_SYSTEM.md) and [workflow section 5.1](AI_NATIVE_DEVELOPMENT_WORKFLOW.md) by default from the same reviewed commit. Scope mixed repositories to affected surfaces. For pure APIs, non-graphical CLIs, libraries without UI and documentation alone, record the reason for non-applicability.
+2. In the existing development guide, record the source URL and SHA, surfaces, platforms, frequent tasks, essential visual and interaction rules, verification methods, platform differences and approved exceptions. Map to existing components, themes and tests first. Preserve branding, user settings and stronger accessibility requirements. Adoption alone grants no authority to redesign screens, migrate stacks or add dependencies.
+3. Put essential rules, real preview and test entry points and evidence requirements in local AGENTS.md. Adapt spec and PR templates. For existing projects compare the prior revision, preserve decisions, deduplicate and report conflicts. Routine work must function without remote policy loads.
+4. Pilot a frequent flow and exercise the missing-render verdict. If no UI runs yet, define criteria for the first UI task and leave visual acceptance pending. Report applicability, exceptions, results and gaps. A repeat adoption with no differences leaves files unchanged.
 
 ## 5. Verification and adoption report
 

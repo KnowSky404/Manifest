@@ -2,7 +2,7 @@
 
 English · [简体中文](DESIGN_SYSTEM.zh-CN.md)
 
-Shared baseline · 1.2.0. Adopt per project on web, mobile and desktop. Measurements come from web samples. Use native metrics, type scaling and accessibility settings on each platform. Preserve product branding and platform conventions.
+Shared baseline · 1.3.0. Adopt per project on web, mobile and desktop. Measurements come from web samples. Use native metrics, type scaling and accessibility settings on each platform. Preserve product branding and platform conventions.
 
 ## Visuals and navigation
 
@@ -22,6 +22,14 @@ Use a medium-saturation Iris Violet primary (#7234DF), brightened to #B08DED in 
 
 These are composed interface defaults. Keep original library families intact and allow existing products to retain their branding. Check text, graphics and focus contrast on actual surfaces.
 
+## Shared controls
+
+- Use softly filled fields with persistent labels and clear focus. Open search in a separate floating panel and restore the trigger and prior view on close.
+- Prefer segmented controls for a few exclusive options, toggle chips for multiple selection and thin-track switches for immediate settings. Expose selection visually and programmatically. Preserve generous hit areas.
+- Reserve the final layout with skeletons during loading. Use static placeholders under reduced motion. Explain relevant recommendations in empty states and retain a clear-filter or create action.
+- Show concise text above icons on hover and focus. Reposition if needed. Prefer numbered table pagination and correct the page after filtering.
+- Use the top retry overlay below. Compare content bounds and scroll offsets before, during and after dismissal or retry. The notification must never shift content. Keep undo at the bottom.
+
 ## Frequent actions
 
 | Scenario | Default behavior |
@@ -30,7 +38,7 @@ These are composed interface defaults. Keep original library families intact and
 | Undo | Show the result and undo at the bottom, clear of navigation, keyboard and safe areas. Restore the item and its position. |
 | More actions | Anchor a menu near the trigger. Preserve the list and selection. |
 | Drafts | Autosave and allow resuming after leaving. Preserve input and flag unsaved changes on failure. |
-| Retry | Keep existing content visible and offer the reason and retry at the bottom. Prevent duplicate submissions. Check uncertain send outcomes before retrying. |
+| Retry | Show the cause, retry and dismiss actions in a nonmodal overlay at the top. Keep it out of content flow and clear of window controls. Preserve focus, input, scroll position and selection. Prevent duplicate submissions. Check uncertain send outcomes before retrying. |
 | Permanent deletion | Use the anchored confirmation below. |
 | Reading | Collapse navigation when scrolling down and restore it on reverse scroll. Preserve list position, filters and selection on return. |
 

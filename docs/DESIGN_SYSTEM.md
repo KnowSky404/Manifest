@@ -2,7 +2,7 @@
 
 English · [简体中文](DESIGN_SYSTEM.zh-CN.md)
 
-Shared baseline · 1.5.0. Adopt per project on web, mobile and desktop. Measurements come from web samples. Use native metrics, type scaling and accessibility settings on each platform. Preserve product branding and platform conventions.
+Shared baseline · 1.6.0. Adopt per project on web, mobile and desktop. Measurements come from web samples. Use native metrics, type scaling and accessibility settings on each platform. Preserve product branding and platform conventions.
 
 ## Choose a design style by task
 
@@ -11,6 +11,16 @@ Choose per surface or flow. Identify what the user wants to learn or accomplish.
 - Content sites (content) support reading, exploration and reference. Examples include [ziteng.li](https://ziteng.li/) and the [KDS handbook](https://kds.knowsky404.com/). Use top text navigation, heading hierarchy, whitespace and hairlines. Start with Paper White, using #0D0D0D text on white in light mode and #F9F9F9 on #0D0D0D in dark mode. Preserve the colors of works and samples.
 - Tool applications (tool) support repeated operations on objects, editing or task execution. Examples include Pinora capture, PitchLab practice and FlareMail triage. Favor icons for frequent actions, use accents sparingly and preserve working context. The workspace, app color and scroll-to-collapse defaults below apply to these surfaces.
 - Map mixed products by area. Use content for a help center and tool for its editor. Search, favorites and export can reuse tool controls inside the handbook while retaining content navigation. Apply shared controls, accessibility, recovery and destructive safeguards to both styles wherever relevant. Preserve approved brand and platform differences and migrate existing products within the reviewed scope.
+
+## Reuse by scenario
+
+Nine reference scenarios sit under two styles. Define the task, then select layout, interactions and palette independently. Compose examples while preserving approved branding and platform conventions.
+
+- Content covers personal blogs (ziteng.li), handbooks (KDS) and tool directories (PureTools home).
+- Tool covers desktop capture (Pinora), focused practice (PitchLab), triage (FlareMail), monitoring (SingDeck), input and output (PureTools JSON) and personal records (GistLedger).
+- Start with Jade Teal (jade) for monitoring, Indigo Violet (indigo) for developer tools and Ledger Slate (ledger) for records. These [library](../tools/kds/README.md) adaptations preserve Iris Violet as the general default. Distinguish original values, adaptations and display ramps. Record source, version and rationale for changes.
+- Name chart series separately from business roles. Label upload and download, income and expenses with units, values and line styles or symbols. Keep success, warnings, errors and destructive actions independent of transaction direction. Check text on its actual background before using any chart color for type.
+- Specify units, dates, precision and locale for entry. Preview consequences, preserve failed input and prevent duplicate writes on retry. Use the same filtered scope for summaries, details and exports. Use synthetic data for examples and evaluation.
 
 ## Tool application visuals and navigation
 

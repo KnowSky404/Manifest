@@ -93,3 +93,34 @@ test("palette keys, ramps and product usage", () => {
     );
   }
 });
+
+import { palettes as english, references } from "./english.js";
+import { svg, ico } from "./favicon.js";
+
+test("English copy covers each palette and linked product", () => {
+  assert.deepEqual(
+    Object.keys(english).sort(),
+    Object.keys(library.palettes).sort(),
+  );
+  for (const p of Object.values(library.palettes)) {
+    const copy = english[p.id];
+    for (const key of [
+      "caption",
+      "guide",
+      "mood",
+      ...(p.usage.length ? ["scope", "note"] : []),
+    ])
+      assert.ok(copy[key]?.trim(), p.id + " " + key);
+    assert.ok(references[p.example]?.trim(), p.example);
+  }
+});
+test("favicon has a vector mark and a 32 px PNG in its ICO fallback", () => {
+  assert.match(svg, /viewBox="0 0 32 32"/);
+  const b = Buffer.from(ico, "base64");
+  assert.deepEqual([...b.subarray(0, 8)], [0, 0, 1, 0, 1, 0, 32, 32]);
+  const offset = b.readUInt32LE(18);
+  assert.equal(b.readUInt32LE(14) + offset, b.length);
+  assert.equal(b.readUInt32BE(offset), 0x89504e47);
+  assert.equal(b.readUInt32BE(offset + 16), 32);
+  assert.equal(b.readUInt32BE(offset + 20), 32);
+});

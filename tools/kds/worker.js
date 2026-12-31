@@ -1,4 +1,5 @@
 import page from "./index.html";
+import third from "./round-3.html";
 import second from "./round-2.html";
 
 export default {
@@ -11,7 +12,13 @@ export default {
     }
     const path = new URL(request.url).pathname;
     const html =
-      path === "/" ? page : /^\/round-2\/?$/.test(path) ? second : null;
+      path === "/"
+        ? page
+        : /^\/round-2\/?$/.test(path)
+          ? second
+          : /^\/round-3\/?$/.test(path)
+            ? third
+            : null;
     if (!html) {
       return new Response(null, { status: 404 });
     }

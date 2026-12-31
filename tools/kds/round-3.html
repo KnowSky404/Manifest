@@ -1,0 +1,1340 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="robots" content="noindex,nofollow" />
+  <title>KDS 03 · 操作体验</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      --bg: #f7f7fb;
+      --fg: #222130;
+      --sub: #696679;
+      --paper: white;
+      --line: #e3e2eb;
+      --accent: #7442c7;
+      --tint: #efe9fc;
+      --glass: #ffffffa6;
+      --warn: #b42d3b;
+      --shade: 0 5px 18px #21184b12;
+      background: var(--bg);
+      color: var(--fg);
+      font:
+        14px/1.55 system-ui,
+        "PingFang SC",
+        "Microsoft YaHei",
+        sans-serif;
+    }
+    body.dark {
+      color-scheme: dark;
+      --bg: #14131c;
+      --paper: #24232e;
+      --fg: #f6f4ff;
+      --sub: #c0bacf;
+      --line: #403c4e;
+      --accent: #be99ff;
+      --tint: #43355e;
+      --glass: #252432b8;
+      --warn: #ffa7b4;
+      --shade: 0 5px 18px #0003;
+    }
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 24px 28px;
+    }
+    .flex,
+    header,
+    footer,
+    .bar,
+    .mail,
+    .dock,
+    .snack,
+    .between,
+    .brand,
+    .segment,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header,
+    footer,
+    .bar,
+    .between,
+    .snack,
+    .row {
+      justify-content: space-between;
+    }
+    header {
+      height: 76px;
+      border-bottom: 1px solid var(--line);
+    }
+    footer {
+      margin-top: 18px;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 19px;
+      letter-spacing: -0.6px;
+      font-weight: 750;
+    }
+    .mark {
+      display: grid;
+      grid-template-columns: 10px 10px;
+      gap: 2px;
+      transform: rotate(-12deg);
+      margin: 4px;
+    }
+    .mark i {
+      height: 10px;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+    .mark i:nth-child(2) {
+      opacity: 0.4;
+    }
+    button,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 14px;
+      min-height: 42px;
+      font-weight: 550;
+    }
+    button:hover {
+      border-color: var(--accent);
+    }
+    button:focus-visible,
+    a:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    button:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+    button.primary {
+      background: var(--accent);
+      color: var(--paper);
+      border-color: transparent;
+    }
+    .link {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      padding: 5px 8px;
+    }
+    small,
+    p,
+    footer,
+    a,
+    summary {
+      color: var(--sub);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+    a {
+      text-underline-offset: 4px;
+    }
+    svg {
+      width: 21px;
+      height: 21px;
+      vertical-align: middle;
+      flex: none;
+    }
+    .icon {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: none;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .icon:hover,
+    .icon[aria-pressed="true"] {
+      background: var(--tint);
+      color: var(--accent);
+    }
+    nav {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 7px;
+      margin: 22px 0 30px;
+    }
+    nav button {
+      border-radius: 0;
+      border: 0;
+      border-top: 3px solid var(--line);
+      background: none;
+      padding: 8px 0;
+      text-align: left;
+      color: var(--sub);
+      font-size: 13px;
+    }
+    nav .done {
+      border-color: color-mix(in srgb, var(--accent) 40%, var(--paper));
+    }
+    nav [aria-current="step"] {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: clamp(22px, 4vw, 54px);
+      align-items: start;
+    }
+    h1 {
+      font-size: clamp(22px, 2.4vw, 29px);
+      line-height: 1.35;
+      letter-spacing: -0.6px;
+      margin: 10px 0;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 0;
+    }
+    p {
+      margin: 8px 0 14px;
+      font-size: 14px;
+    }
+    .panel {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .stage {
+      grid-column: 1;
+      grid-row: 1;
+      min-width: 0;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 650;
+      font-size: 13px;
+    }
+    .segment {
+      gap: 5px;
+      padding: 4px;
+      background: var(--line);
+      border-radius: 14px;
+    }
+    .segment button {
+      padding: 6px 2px;
+      border: 0;
+      background: none;
+      flex: 1;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+    .segment [aria-pressed="true"] {
+      background: var(--paper);
+      color: var(--accent);
+      box-shadow: var(--shade);
+    }
+    .instruction {
+      min-height: 66px;
+      padding: 12px 0;
+      margin: 0;
+      color: inherit;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .actions .primary {
+      flex: 1;
+    }
+    details {
+      margin: 16px 0;
+    }
+    summary {
+      cursor: pointer;
+    }
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper);
+      margin-top: 10px;
+      resize: vertical;
+    }
+    .stage {
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 18% 5%, #9665df29, transparent 58%),
+        radial-gradient(ellipse at 88% 93%, #5eafe329, transparent 68%),
+        var(--bg);
+      height: 526px;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    .dock {
+      border-radius: 40px;
+      background: var(--glass);
+      border: 1px solid #ffffff88;
+      box-shadow:
+        var(--shade),
+        inset 0 1px 2px #ffffff66;
+      backdrop-filter: blur(14px) saturate(165%);
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 10px;
+      gap: 16px;
+      z-index: 2;
+    }
+    .scroll {
+      position: absolute;
+      inset: 78px 0 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+      padding: 0 20px 80px;
+    }
+    .bar {
+      height: 52px;
+    }
+    .bar .flex {
+      gap: 0;
+    }
+    .slot {
+      margin-bottom: 9px;
+      position: relative;
+      border-radius: 12px;
+      background: var(--accent);
+      overflow: hidden;
+    }
+    .slot:not(:has(.reveal)) {
+      background: transparent;
+    }
+    .mail:has([aria-label^="阅读"]) {
+      cursor: pointer;
+    }
+    .mail {
+      position: relative;
+      background: var(--paper);
+      padding: 12px;
+      min-height: 72px;
+      touch-action: pan-y;
+      user-select: none;
+      gap: 10px;
+      border-radius: 12px;
+    }
+    .mail > div {
+      flex: 1;
+      min-width: 0;
+    }
+    .subject {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      display: block;
+    }
+    .mail small {
+      float: right;
+      font-size: 12px;
+    }
+    .avatar {
+      width: 36px;
+      line-height: 36px;
+      border-radius: 50%;
+      text-align: center;
+      background: var(--tint);
+      color: var(--accent);
+      flex: none;
+    }
+    .slot:nth-child(3n) .avatar {
+      background: #d3f1e6;
+      color: #226553;
+    }
+    .slot:nth-child(3n + 1) .avatar {
+      background: #ffe1cd;
+      color: #99522a;
+    }
+    .reveal {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      color: white;
+    }
+    .reveal button {
+      color: white;
+    }
+    .paper,
+    .banner {
+      background: var(--paper);
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: var(--shade);
+      overflow-wrap: anywhere;
+    }
+    .paper p {
+      color: inherit;
+      line-height: 1.8;
+    }
+    .paper textarea {
+      min-height: 94px;
+    }
+    .banner {
+      margin: 8px 0;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .banner button {
+      flex: none;
+    }
+    .snack {
+      position: absolute;
+      bottom: 18px;
+      left: 5%;
+      right: 5%;
+      background: var(--fg);
+      color: var(--paper);
+      border-radius: 12px;
+      padding: 8px 14px;
+      min-height: 52px;
+      box-shadow: var(--shade);
+      z-index: 3;
+    }
+    .snack button {
+      color: inherit;
+      background: transparent;
+      border: 0;
+      padding: 6px;
+      min-width: 55px;
+    }
+    .mask {
+      position: absolute;
+      inset: 0;
+      background: #1511293d;
+      display: grid;
+      place-items: center;
+      z-index: 4;
+      padding: 14px;
+    }
+    .dialog {
+      width: min(330px, 100%);
+      max-height: 100%;
+      overflow: auto;
+    }
+    .dialog .flex {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .danger {
+      color: var(--warn);
+    }
+    .bottom {
+      align-items: end;
+    }
+    .bottom .dialog {
+      width: 100%;
+    }
+    .menu {
+      align-items: start;
+      justify-items: end;
+      padding-top: 110px;
+      background: #16112e12;
+    }
+    .menu .dialog {
+      width: 196px;
+    }
+    .menuItem {
+      width: 100%;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      border: 0;
+    }
+    .menuItem:hover {
+      background: var(--tint);
+    }
+    .slide {
+      animation: slide 160ms ease-out;
+    }
+    @keyframes slide {
+      from {
+        transform: translateX(35%);
+        opacity: 0.4;
+      }
+    }
+    .row {
+      width: 100%;
+      margin-bottom: 6px;
+    }
+    .row span {
+      color: var(--accent);
+    }
+    #alert {
+      color: var(--warn);
+    }
+    #results {
+      max-width: 760px;
+      margin: auto;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .slide {
+        animation: none;
+      }
+    }
+    @media (max-width: 760px) {
+      main {
+        padding: 0 14px 20px;
+        max-width: 550px;
+      }
+      header {
+        height: 58px;
+      }
+      .brand {
+        font-size: 16px;
+      }
+      .flex,
+      .brand {
+        gap: 6px;
+      }
+      header button {
+        padding: 6px 10px;
+      }
+      nav {
+        margin: 12px 0 8px;
+        gap: 4px;
+      }
+      nav button {
+        font-size: 0;
+        min-height: 30px;
+        padding: 3px 0;
+        text-align: center;
+      }
+      nav span {
+        font-size: 13px;
+      }
+      .layout {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .panel {
+        display: contents;
+      }
+      .stage {
+        width: 100%;
+        height: clamp(340px, 46dvh, 435px);
+        border-radius: 18px;
+        order: 2;
+      }
+      .intro,
+      .actions,
+      .extra {
+        width: 100%;
+      }
+      .actions {
+        order: 3;
+        margin-top: 12px;
+        gap: 4px;
+      }
+      .actions button {
+        padding: 7px 9px;
+        font-size: 13px;
+      }
+      .extra {
+        order: 4;
+      }
+      .eyebrow {
+        display: none;
+      }
+      h1 {
+        margin: 4px 0 8px;
+      }
+      .instruction {
+        min-height: 0;
+        padding: 9px 0;
+        font-size: 13px;
+      }
+      .dock {
+        bottom: 10px;
+        top: auto;
+        gap: 10px;
+      }
+      .scroll {
+        inset: 0;
+        padding: 4px 12px 125px;
+      }
+      .snack {
+        bottom: 74px;
+      }
+      .slot:not(:has(.reveal)) {
+        background: transparent;
+      }
+      .mail:has([aria-label^="阅读"]) {
+        cursor: pointer;
+      }
+      .mail {
+        padding: 10px;
+        gap: 6px;
+      }
+      .avatar {
+        width: 30px;
+        line-height: 30px;
+      }
+      .menu {
+        padding-top: 48px;
+      }
+      .bar {
+        height: 46px;
+      }
+      .segment button {
+        font-size: 12px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div class="brand">
+        <span class="mark"><i></i><i></i><i></i><i></i></span>KDS
+        <small>第三轮</small>
+      </div>
+      <div class="flex">
+        <small id="count"></small><button class="icon" id="theme"></button
+        ><button onclick="go(7)">看结果</button>
+      </div>
+    </header>
+    <nav aria-label="测评题目"></nav>
+    <div id="alert" role="alert"></div>
+    <div id="app"></div>
+    <footer>
+      <div class="flex">
+        <a href="/">第一轮</a> · <a href="/round-2">第二轮</a>
+      </div>
+      <small>模拟邮箱 · 操作不会发送邮件或修改真实数据</small>
+    </footer>
+  </main>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      ABC = "ABC",
+      key = "kds-pref-03";
+    const qs = [
+      [
+        "滑动",
+        "左滑一封邮件，怎样归档？",
+        ["直接归档", "露出操作", "分段滑动"],
+        [
+          "向左拖动第一封邮件，松开即归档。",
+          "左滑第一封邮件，再点露出的归档图标。",
+          "短滑露出操作，滑过一半直接归档。",
+        ],
+      ],
+      [
+        "撤销",
+        "归档后，怎样反悔最方便？",
+        ["底部撤销", "原位撤销", "操作记录"],
+        [
+          "点首封右侧的归档图标，再点底部撤销。",
+          "归档首封邮件，在原来的位置撤销。",
+          "归档后，点右上角的历史图标，找回刚才的邮件。",
+        ],
+      ],
+      [
+        "菜单",
+        "更多操作，放在哪里顺手？",
+        ["就近菜单", "底部面板", "行内展开"],
+        [
+          "点首封邮件的三个点，再选择一项操作。",
+          "点首封邮件的三个点，从底部面板选择操作。",
+          "点首封邮件的三个点，试用展开的快捷工具。",
+        ],
+      ],
+      [
+        "草稿",
+        "离开编辑页，怎样保留草稿？",
+        ["自动保存", "离开询问", "收起浮条"],
+        [
+          "改写正文，点左上角返回，再打开草稿。",
+          "改写正文并返回，选择保存、放弃或继续编辑。",
+          "改写正文并返回，从底部浮条恢复编辑。",
+        ],
+      ],
+      [
+        "重试",
+        "同步失败后，怎样恢复？",
+        ["原位重试", "底部重试", "自动重试"],
+        [
+          "模拟首次同步失败。点列表上方的重试，查看新邮件。",
+          "模拟首次同步失败。点底部重试，查看新邮件。",
+          "模拟首次同步失败。保留列表，2 秒后自动重试，也可以立即重试。",
+        ],
+      ],
+      [
+        "确认",
+        "永久删除前，怎样确认？",
+        ["居中弹窗", "底部面板", "原位确认"],
+        [
+          "点首封邮件的垃圾桶，试试取消或确认删除。",
+          "点垃圾桶，在底部确认或取消。",
+          "点垃圾桶，在邮件原位置确认或取消。",
+        ],
+      ],
+      [
+        "切换",
+        "从列表进入阅读，导航要留下吗？",
+        ["持续显示", "阅读隐藏", "滚动收起"],
+        [
+          "打开第一封邮件，尝试切换文件夹或返回。",
+          "打开第一封邮件，阅读时仅保留返回入口。",
+          "打开第一封邮件，向下滚动收起导航，向上滚动恢复。",
+        ],
+      ],
+    ];
+    const paths = {
+      mail: "M3 5h18v14H3zM3 6l9 7 9-7",
+      star: "m12 2 3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1z",
+      archive: "M3 4h18v5H3zM5 9v11h14V9M10 13h4",
+      edit: "M15 5l4 4M4 16 17 3l4 4L8 20l-5 1z",
+      more: "M5 12h.2M12 12h.2M19 12h.2",
+      back: "m15 5-7 7 7 7",
+      reset: "M5 4v6h6M5 10a8 8 0 1 1 0 6",
+      history: "M3 4v6h6M3 10a9 9 0 1 1 2 9M12 7v6l4 2",
+      trash: "M3 6h18M9 3h6M6 6l1 15h10l1-15M10 10v7m4-7v7",
+      moon: "M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z",
+      sun: "M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1",
+      left: "M21 12H3m7-7-7 7 7 7",
+      open: "m9 5 7 7-7 7",
+    };
+    const icon = (k) =>
+      '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="' +
+      (k === "more" ? 3 : 1.8) +
+      '"><path d="' +
+      paths[k] +
+      '"/></svg>';
+    const btn = (k, label, action, selected = false) =>
+      '<button class="icon" title="' +
+      label +
+      '" aria-label="' +
+      label +
+      '" ' +
+      (selected ? 'aria-pressed="true"' : "") +
+      ' onclick="' +
+      action +
+      '">' +
+      icon(k) +
+      "</button>";
+    let answers = Array(7).fill(null),
+      notes = Array(7).fill(""),
+      dark = false,
+      q = 0,
+      v = 0,
+      timer;
+    try {
+      let s = JSON.parse(localStorage.getItem(key));
+      if (
+        s &&
+        Array.isArray(s.a) &&
+        s.a.length === 7 &&
+        s.a.every((x) => [0, 1, 2, 3, null].includes(x)) &&
+        Array.isArray(s.n) &&
+        s.n.length === 7 &&
+        s.n.every((x) => typeof x === "string")
+      ) {
+        answers = s.a;
+        notes = s.n;
+        dark = !!s.d;
+        q = answers.indexOf(null);
+        if (q < 0) q = 7;
+      }
+    } catch {}
+    function save() {
+      try {
+        localStorage.setItem(
+          key,
+          JSON.stringify({ a: answers, n: notes, d: dark }),
+        );
+      } catch {
+        $("#alert").textContent =
+          "当前浏览器无法保存进度，请在离开前复制结果。";
+      }
+    }
+    const mails = [
+      ["林夏", "周六沿城墙骑一圈？", "09:42"],
+      ["PitchLab", "本周听音练习报告", "09:18"],
+      ["苏禾", "十二月的街头摄影", "昨天"],
+      ["Pinora", "截图工具试用邀请", "周一"],
+      ["小满", "跨年聚会时间调整", "周一"],
+      ["季风", "新年音乐会节目单", "周日"],
+    ];
+    let removed,
+      starred,
+      folder,
+      expanded,
+      revealed,
+      compose,
+      draft,
+      synced,
+      deleted,
+      readIndex,
+      changed;
+    const original = "好呀，周六八点南门见！记得带相机。";
+    function reset() {
+      clearTimeout(timer);
+      removed = false;
+      starred = false;
+      folder = 0;
+      expanded = false;
+      revealed = false;
+      compose = q === 3;
+      draft = original;
+      synced = false;
+      deleted = false;
+      readIndex = -1;
+      changed = false;
+      draw();
+      if (q === 4 && v === 2) timer = setTimeout(syncNow, 2000);
+    }
+    function syncNow() {
+      clearTimeout(timer);
+      synced = true;
+      draw();
+      notify("同步成功，收到 1 封新邮件");
+    }
+    function notify(msg, action = "") {
+      const el = $("#notice");
+      el.className = "snack";
+      el.innerHTML = "<span>" + msg + "</span>" + action;
+    }
+    function closeModal() {
+      draw();
+    }
+    function popup(content, kind = "") {
+      const el = $("#modal");
+      el.className = "mask " + kind;
+      el.innerHTML =
+        '<div class="paper dialog" role="dialog" aria-modal="true">' +
+        content +
+        "</div>";
+      $("#surface").inert = true;
+      el.querySelector("button").focus();
+      el.onclick = (e) => {
+        if (e.target === el) closeModal();
+      };
+      el.onkeydown = (e) => {
+        if (e.key === "Escape") closeModal();
+        if (e.key === "Tab") {
+          const b = el.querySelectorAll("button");
+          if (e.shiftKey && document.activeElement === b[0]) {
+            e.preventDefault();
+            b[b.length - 1].focus();
+          } else if (
+            !e.shiftKey &&
+            document.activeElement === b[b.length - 1]
+          ) {
+            e.preventDefault();
+            b[0].focus();
+          }
+        }
+      };
+    }
+    function move() {
+      removed = true;
+      expanded = revealed = false;
+      draw();
+      if (q !== 1 || v === 0)
+        notify("已归档", '<button onclick="undo()">撤销</button>');
+      else if (v === 2) notify("已归档，可从操作记录恢复");
+    }
+    function undo() {
+      removed = false;
+      folder = 0;
+      draw();
+      notify("已放回收件箱");
+    }
+    function historyBox() {
+      popup(
+        "<h2>操作记录</h2><p>" +
+          (removed ? "已归档「周六沿城墙骑一圈？」" : "还没有操作") +
+          '</p><div class="flex"><button onclick="draw()">关闭</button>' +
+          (removed ? '<button onclick="undo()">撤销归档</button>' : "") +
+          "</div>",
+      );
+    }
+    function star() {
+      starred = !starred;
+      expanded = revealed = false;
+      draw();
+      notify(starred ? "已添加星标" : "已取消星标");
+    }
+    function menu() {
+      if (v === 2) {
+        expanded = !expanded;
+        draw();
+        return;
+      }
+      popup(
+        '<button class="menuItem" onclick="star()">' +
+          icon("star") +
+          (starred ? "取消星标" : "添加星标") +
+          '</button><button class="menuItem" onclick="move()">' +
+          icon("archive") +
+          '归档邮件</button><button class="menuItem" onclick="draw()">取消</button>',
+        v ? "bottom" : "menu",
+      );
+    }
+    const warning =
+      '<h2>永久删除这封邮件？</h2><p>「周六沿城墙骑一圈？」将无法恢复。</p><div class="flex"><button onclick="expanded=false;draw()">取消</button><button class="danger" onclick="deleted=true;draw();notify(\'已永久删除模拟邮件\')">永久删除</button></div>';
+    function confirmDelete() {
+      if (v === 2) {
+        expanded = true;
+        draw();
+      } else popup(warning, v ? "bottom" : "");
+    }
+    function leave(discard = false) {
+      compose = false;
+      if (discard) draft = "";
+      changed = true;
+      draw();
+    }
+    function back() {
+      if (q === 3 && v === 1)
+        popup(
+          '<h2>保留这份草稿？</h2><p>放弃后将清除本次编辑。</p><button class="menuItem" onclick="leave()">保存草稿</button><button class="menuItem" onclick="draw()">继续编辑</button><button class="menuItem danger" onclick="leave(true)">放弃草稿</button>',
+          "bottom",
+        );
+      else leave();
+    }
+    function switchTo(i) {
+      folder = i;
+      readIndex = -1;
+      expanded = revealed = false;
+      draw();
+    }
+    let listY = 0;
+    function returnToList() {
+      switchTo(folder);
+      $(".scroll").scrollTop = listY;
+    }
+    function openMail(i) {
+      listY = $(".scroll").scrollTop;
+      readIndex = i;
+      draw();
+    }
+    function swipe(long = false) {
+      if (v === 0 || (v === 2 && long)) move();
+      else {
+        revealed = !revealed;
+        draw();
+      }
+    }
+    function drag(el) {
+      let start = null;
+      el.onpointerdown = (e) => {
+        if (e.target.closest("button") || e.button !== 0) return;
+        start = e.clientX;
+        el.setPointerCapture(e.pointerId);
+      };
+      el.onpointermove = (e) => {
+        if (start !== null)
+          el.style.transform =
+            "translateX(" +
+            Math.min(0, e.clientX - start - (revealed ? 92 : 0)) +
+            "px)";
+      };
+      el.onpointercancel = () => {
+        start = null;
+        draw();
+      };
+      el.onpointerup = (e) => {
+        if (start === null) return;
+        let dx = start - e.clientX;
+        start = null;
+        if (dx > el.offsetWidth * 0.5 && v === 2) move();
+        else if (dx > 32 && !revealed) swipe();
+        else if (dx < -20 && revealed) swipe();
+        else draw();
+      };
+    }
+    function item(m, i) {
+      let first = i === 0 && folder === 0;
+      if (first && q === 5 && expanded)
+        return '<div class="paper dialog">' + warning + "</div>";
+      let actions = first
+        ? [
+            btn("left", "模拟左滑", "swipe()"),
+            btn("archive", "归档", "move()"),
+            btn("more", "更多操作", "menu()"),
+            "",
+            "",
+            btn("trash", "永久删除", "confirmDelete()"),
+            "",
+          ][q]
+        : "";
+      let offer = first && q === 0;
+      let actionRow = offer
+        ? '<div class="reveal" ' +
+          (revealed ? "" : "inert") +
+          ">" +
+          btn("star", "星标", "star()") +
+          btn("archive", "归档", "move()") +
+          "</div>"
+        : "";
+      return (
+        '<div class="slot">' +
+        actionRow +
+        '<div class="mail" ' +
+        (offer
+          ? 'id="drag"' +
+            (revealed ? ' style="transform:translateX(-92px)"' : "")
+          : "") +
+        '><b class="avatar">' +
+        m[0][0] +
+        "</b><div><small>" +
+        m[2] +
+        "</small><b>" +
+        m[0] +
+        (i === 0 && starred ? " ★" : "") +
+        '</b><span class="subject">' +
+        m[1] +
+        "</span></div>" +
+        actions +
+        (q === 6 ? btn("open", "阅读" + m[1], "openMail(" + i + ")") : "") +
+        "</div></div>" +
+        (first && q === 2 && expanded
+          ? '<div class="banner">快捷操作<div class="flex">' +
+            btn("star", "星标", "star()", starred) +
+            btn("archive", "归档", "move()") +
+            "</div></div>"
+          : "")
+      );
+    }
+    function draw() {
+      const home = folder === 0;
+      let content = "";
+      if (compose) {
+        content =
+          '<div class="bar">' +
+          btn("back", "返回", "back()") +
+          '<h2>编辑草稿</h2><span></span></div><div class="paper slide"><b>回复林夏</b><textarea id="draft" aria-label="模拟草稿"></textarea><small>仅用于本次演示</small></div>';
+      } else if (readIndex >= 0) {
+        const m = mails[readIndex];
+        content =
+          '<div class="slide"><div class="bar">' +
+          btn("back", "返回列表", "returnToList()") +
+          '</div><div class="paper"><h2>' +
+          m[1] +
+          "</h2><small>" +
+          m[0] +
+          " · " +
+          m[2] +
+          "</small>" +
+          (readIndex === 0
+            ? [
+                "周六早上八点，我们在南门集合，沿着城墙往东骑。",
+                "第一段不用赶时间，碰到光线好的地方就停下来拍照。",
+                "骑到东门之后一起吃早餐。要是天气不错，就沿护城河再骑一会儿。",
+                "记得带上相机，我想试试拍一组冬日的街景。",
+                "返程时我们可以换一条路，从书院门附近穿过去。",
+                "你要是有更喜欢的路线，出发前告诉我。",
+                "周六见！",
+              ]
+            : [
+                [
+                  "",
+                  "本周共完成五组练习，高低判断正确率有所提升。",
+                  "这组照片拍摄于傍晚，街边的灯刚刚亮起。",
+                  "新版加入截图后的快速标注，欢迎试用。",
+                  "聚会改在晚上七点，原来的地点不变。",
+                  "音乐会将以一首钢琴独奏开场。",
+                ][readIndex],
+                "这是一封用于体验阅读导航的模拟邮件。",
+                "可以切换文件夹，或者回到刚才的列表位置。",
+                "继续向下滚动，观察导航是否占用阅读空间。",
+                "试着往上滚动，再检查返回入口是否容易找到。",
+                "感谢参与本次体验。",
+              ]
+          )
+            .map((t) => "<p>" + t + "</p>")
+            .join("") +
+          "</div></div>";
+      } else {
+        content =
+          '<div class="bar"><h2>' +
+          ["收件箱", "星标", "已归档"][folder] +
+          '</h2><div class="flex">' +
+          (q === 1 && v === 2
+            ? btn("history", "操作记录", "historyBox()")
+            : "") +
+          btn("reset", "重置场景", "reset()") +
+          "</div></div>";
+        if (home && q === 4)
+          content += synced
+            ? item(["阿林", "路线图已更新", "刚刚"], 9)
+            : v === 1
+              ? ""
+              : '<div class="banner" role="status">' +
+                (v === 2 ? "同步失败，2 秒后重试" : "同步失败，保留上次内容") +
+                '<button class="link" onclick="syncNow()">重试</button></div>';
+        if (q === 3 && changed && draft && v !== 2)
+          content +=
+            '<div class="banner">草稿 · 林夏<button class="link" onclick="compose=true;draw()">打开草稿</button></div>';
+        if (home && removed && q === 1 && v === 1)
+          content +=
+            '<div class="banner">已归档<button class="link" onclick="undo()">撤销</button></div>';
+        const rows = mails
+          .map((m, i) =>
+            (
+              home
+                ? i !== 0 || (!removed && !deleted)
+                : folder === 1
+                  ? i === 2 || (i === 0 && starred && !deleted)
+                  : i === 0 && removed
+            )
+              ? item(m, i)
+              : "",
+          )
+          .join("");
+        content += rows || "<p>这里还没有邮件</p>";
+      }
+      const showDock = !compose && (readIndex < 0 || v !== 1);
+      const dock = showDock
+        ? '<div class="dock">' +
+          ["mail", "star", "archive"]
+            .map((k, i) =>
+              btn(
+                k,
+                ["收件箱", "星标邮件", "归档箱"][i],
+                "switchTo(" + i + ")",
+                folder === i,
+              ),
+            )
+            .join("") +
+          "</div>"
+        : "";
+      $("#stage").innerHTML =
+        '<div id="surface">' +
+        dock +
+        '<div class="scroll">' +
+        content +
+        '</div><div id="notice" role="status"></div></div><div id="modal"></div>';
+      if ($("#draft")) {
+        $("#draft").value = draft;
+        $("#draft").oninput = (e) => (draft = e.target.value);
+      }
+      if (q === 6 && readIndex < 0)
+        document.querySelectorAll(".mail").forEach(
+          (row) =>
+            (row.onclick = (e) => {
+              if (!e.target.closest("button"))
+                row.querySelector("button")?.click();
+            }),
+        );
+      if (readIndex >= 0 || compose) $(".scroll").style.top = "0";
+      if (
+        readIndex >= 0 &&
+        showDock &&
+        !matchMedia("(max-width:760px)").matches
+      )
+        $(".scroll").style.top = "78px";
+      if ($("#drag")) drag($("#drag"));
+      if (q === 4 && !synced && v === 1 && home)
+        notify("同步失败", '<button onclick="syncNow()">重试</button>');
+      if (q === 3 && !compose && changed)
+        notify(
+          !draft ? "草稿已放弃" : v === 2 ? "已收起草稿" : "草稿已保存",
+          draft
+            ? '<button onclick="compose=true;draw()">恢复编辑</button>'
+            : "",
+        );
+      if (readIndex >= 0 && v === 2) {
+        let last = 0;
+        $(".scroll").onscroll = (e) => {
+          let y = e.target.scrollTop;
+          $(".dock").style.visibility =
+            y > last && y > 15 ? "hidden" : "visible";
+          last = y;
+        };
+      }
+    }
+    function paintHeader() {
+      document.body.classList.toggle("dark", dark);
+      $("#theme").innerHTML = icon(dark ? "sun" : "moon");
+      $("#theme").title = dark ? "切换浅色" : "切换深色";
+      $("#theme").setAttribute("aria-label", $("#theme").title);
+      $("#count").textContent =
+        answers.filter((a) => a !== null).length + " / 7";
+      $("nav").innerHTML = qs
+        .map(
+          ([name], i) =>
+            '<button class="' +
+            (answers[i] === null ? "" : "done") +
+            '" aria-current="' +
+            (q === i ? "step" : "false") +
+            '" aria-label="' +
+            (i + 1) +
+            " " +
+            name +
+            '" onclick="go(' +
+            i +
+            ')"><span>0' +
+            (i + 1) +
+            "</span> " +
+            name +
+            "</button>",
+        )
+        .join("");
+    }
+    function answer(i) {
+      return answers[i] === null
+        ? "待定"
+        : answers[i] === 3
+          ? "无偏好"
+          : ABC[answers[i]] + " " + qs[i][2][answers[i]];
+    }
+    function go(i) {
+      clearTimeout(timer);
+      q = i;
+      paintHeader();
+      scrollTo(0, 0);
+      if (q === 7) return results();
+      const [name, title, opts] = qs[q];
+      $("#app").innerHTML =
+        '<div class="layout"><div class="panel"><div class="intro"><div class="eyebrow">0' +
+        (q + 1) +
+        "　/　" +
+        name +
+        "</div><h1>" +
+        title +
+        '</h1><div class="segment">' +
+        opts
+          .map(
+            (s, j) =>
+              '<button onclick="trial(' +
+              j +
+              ')">' +
+              ABC[j] +
+              " " +
+              s +
+              "</button>",
+          )
+          .join("") +
+        '</div><p class="instruction"></p></div><div class="actions"><button id="confirm" class="primary" onclick="choose(v)"></button><button onclick="choose(3)">无偏好</button><button onclick="choose(null)">跳过</button></div><div class="extra"><div class="between"><small>已记录 · ' +
+        answer(q) +
+        '</small><button class="link" onclick="reset()">↻ 重试本方案</button></div><details><summary>补充偏好或平台差异</summary><textarea aria-label="备注" rows="2" placeholder="例如，桌面端希望保留快捷键"></textarea></details><small>切换 A / B / C 可试用不同方案。点「选这个」才会记录并继续。跳过会将本题设为待定。</small></div></div><div id="stage" class="stage" aria-label="模拟邮箱"></div></div>';
+      $(".extra textarea").value = notes[q];
+      $("details").open = !!notes[q];
+      $(".extra textarea").oninput = (e) => {
+        notes[q] = e.target.value;
+        save();
+      };
+      trial([0, 1, 2].includes(answers[q]) ? answers[q] : 0);
+    }
+    function trial(j) {
+      v = j;
+      document
+        .querySelectorAll(".segment button")
+        .forEach((b, i) => b.setAttribute("aria-pressed", i === j));
+      $(".instruction").textContent = qs[q][3][j];
+      $("#confirm").textContent = "选这个 · " + ABC[j] + " →";
+      reset();
+    }
+    function choose(j) {
+      answers[q] = j;
+      save();
+      go(q + 1);
+    }
+    function results() {
+      $("#app").innerHTML =
+        '<div id="results"><h1>第三轮 · 操作偏好</h1><p>点击任一行可重新试用。复制结果后粘贴回对话。</p>' +
+        qs
+          .map(
+            ([name], i) =>
+              '<button class="row" onclick="go(' +
+              i +
+              ')">0' +
+              (i + 1) +
+              "　" +
+              name +
+              "<span>" +
+              answer(i) +
+              " ›</span></button>",
+          )
+          .join("") +
+        '<textarea readonly id="report" rows="9" aria-label="测评结果"></textarea><button class="primary" id="copy">复制结果</button></div>';
+      $("#report").value =
+        "KDS 03 · " +
+        answers
+          .map((x) => (x === null ? "-" : x === 3 ? "X" : ABC[x]))
+          .join("") +
+        "\n" +
+        qs
+          .map(
+            ([name], i) =>
+              i +
+              1 +
+              " " +
+              name +
+              " · " +
+              answer(i) +
+              (notes[i] ? "（" + notes[i] + "）" : ""),
+          )
+          .join("\n");
+      $("#copy").onclick = async () => {
+        let ok = false;
+        const t = $("#report");
+        try {
+          await navigator.clipboard.writeText(t.value);
+          ok = true;
+        } catch {
+          t.focus();
+          t.select();
+          try {
+            ok = document.execCommand("copy");
+          } catch {}
+        }
+        $("#copy").textContent = ok ? "已复制" : "请手动复制";
+      };
+    }
+    $("#theme").onclick = () => {
+      dark = !dark;
+      save();
+      paintHeader();
+    };
+    document.addEventListener("keydown", (e) => {
+      if (
+        q === 7 ||
+        e.target.tagName === "TEXTAREA" ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey ||
+        $(".mask")
+      )
+        return;
+      const i = ABC.indexOf(e.key.toUpperCase());
+      if (i >= 0) trial(i);
+    });
+    go(q);
+  </script>
+</html>

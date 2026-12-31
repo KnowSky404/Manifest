@@ -1,0 +1,39 @@
+# KnowSky404 Design System (KDS)
+
+English · [简体中文](DESIGN_SYSTEM.zh-CN.md)
+
+First edition for review. Adopt per project on web, mobile and desktop. Measurements come from web samples. Use native metrics, type scaling and accessibility settings on each platform. Preserve product branding and platform conventions.
+
+## Visuals and navigation
+
+- Prefer icons alone for primary navigation, toolbars and frequent actions. Use regular strokes, accessible names, keyboard focus and desktop tooltips on hover and focus. Add text for ambiguous actions. Name the action in secondary menus, consequences and destructive confirmations.
+- Use moderate density and one card per independent item. Avoid nesting. Start with 12 px vertical padding per side, 20 px reading margins, 14 / 18 px body and heading type, and 12 px custom corners.
+- Prefer violet accents (#7442C7 in light mode, #BE99FF in dark mode). Mark selection with a tinted background and expose the selected state to assistive technology. Use a light shadow on overlays.
+- Use a floating translucent glass capsule. Try bottom placement on compact screens and prefer the top on wide screens. Allow the last item to scroll clear. Use an opaque fallback for reduced transparency or poor contrast.
+- Slide into detail views. Start brief feedback at 160 ms. State changes must remain clear with reduced motion.
+
+## Frequent actions
+
+| Scenario | Default behavior |
+| --- | --- |
+| Staged swipe | Reveal actions on a short swipe and perform a reversible default on a long swipe. Offer equivalent buttons or menus. Never permanently delete by swipe alone. |
+| Undo | Show the result and undo at the bottom, clear of navigation, keyboard and safe areas. Restore the item and its position. |
+| More actions | Anchor a menu near the trigger. Preserve the list and selection. |
+| Drafts | Autosave and allow resuming after leaving. Preserve input and flag unsaved changes on failure. |
+| Retry | Keep existing content visible and offer the reason and retry at the bottom. Prevent duplicate submissions. Check uncertain send outcomes before retrying. |
+| Permanent deletion | Use the anchored confirmation below. |
+| Reading | Collapse navigation when scrolling down and restore it on reverse scroll. Preserve list position, filters and selection on return. |
+
+## Permanent deletion
+
+Anchor a separate popover to the trigger above or below the original message row. Keep the target visible where possible. Flip placement or scroll inside the popover when constrained. Never replace a row, insert a confirmation row, expand the card or displace surrounding content.
+
+Identify the target and irreversible consequence. Label both Cancel and Permanently delete. Focus Cancel initially. Cancel, Escape and outside activation dismiss the popover and restore trigger focus. Only explicit confirmation executes deletion.
+
+## Adoption and verification
+
+Record a reviewed Manifest commit, applicable flows, platform exceptions and evidence locally. Pilot one frequent flow before expanding. Use synthetic data. Report builds, rendered checks and physical-device tests separately.
+
+- Check narrow and wide windows, enlarged text and supported themes for focus, readability, occlusion and alternative controls.
+- Within the same viewport, compare scroll offset and target and neighboring row bounds before opening, while open and after dismissal. All three must match. Cancellation deletes nothing and confirmation removes only the target.
+- Exercise save failure, sync failure, undo and return. Check input, item identity, position and duplicate actions. Flag missing rendered checks as pending visual review.

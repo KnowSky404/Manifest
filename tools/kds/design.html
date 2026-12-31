@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><meta name="robots" content="noindex,nofollow" />
+  <title>KDS · KnowSky404 设计手册</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      --fg: #19191b;
+      --sub: #65666c;
+      --bg: #fcfcfb;
+      --surface: #fff;
+      --line: #dededf;
+      --tint: #efefee;
+      background: var(--bg);
+      color: var(--fg);
+      margin: 0;
+      font:
+        15px/1.55 -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        "PingFang SC",
+        "Microsoft YaHei",
+        sans-serif;
+    }
+    body.dark {
+      color-scheme: dark;
+      --fg: #f3f3f4;
+      --sub: #b1b2bb;
+      --bg: #141416;
+      --surface: #1c1c20;
+      --line: #3a3b42;
+      --tint: #2a2a30;
+    }
+    button,
+    a,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+    a {
+      text-underline-offset: 4px;
+    }
+    button,
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 9px 14px;
+      min-height: 42px;
+      font-size: 14px;
+      font-weight: 550;
+    }
+    button:hover,
+    .btn:hover {
+      border-color: var(--fg);
+    }
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #9660ec;
+      outline-offset: 3px;
+    }
+    svg {
+      vertical-align: middle;
+      flex: none;
+    }
+    .wrap {
+      width: min(1152px, 92%);
+      margin: auto;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+    }
+    header .wrap {
+      height: 72px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+    .brand,
+    nav,
+    .line,
+    .actions,
+    .btn,
+    .title,
+    .choice,
+    .spec,
+    .item,
+    .role,
+    .strip,
+    .mini,
+    .label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand,
+    .btn,
+    nav a,
+    .card,
+    .test {
+      text-decoration: none;
+    }
+    .brand {
+      justify-self: start;
+      font-size: 21px;
+      letter-spacing: -0.7px;
+      font-weight: 750;
+    }
+    .brand svg {
+      width: 28px;
+      height: 28px;
+    }
+    nav {
+      height: 100%;
+      gap: 36px;
+    }
+    nav a {
+      display: grid;
+      align-items: center;
+      height: 100%;
+      color: var(--sub);
+      font-weight: 550;
+      border-bottom: 3px solid transparent;
+      padding: 3px 4px 0;
+    }
+    nav a[aria-current] {
+      color: var(--fg);
+      border-color: var(--fg);
+    }
+    #theme {
+      justify-self: end;
+      background: none;
+      border: 0;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+    }
+    #theme:hover,
+    .copy:hover {
+      background: var(--tint);
+    }
+    .line,
+    .title,
+    .choice {
+      justify-content: space-between;
+    }
+    .title {
+      margin: 42px 0 27px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(31px, 3.3vw, 43px);
+      line-height: 1.22;
+      letter-spacing: -1.3px;
+    }
+    h2 {
+      font-size: 24px;
+      letter-spacing: -0.6px;
+      line-height: 1.35;
+    }
+    h3 {
+      font-size: 18px;
+    }
+    p,
+    small {
+      color: var(--sub);
+    }
+    p {
+      margin-top: 8px;
+    }
+    small {
+      font-size: 13px;
+    }
+    .segment {
+      display: flex;
+      background: var(--tint);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 3px;
+    }
+    .segment button {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: center;
+      min-height: 36px;
+      min-width: 82px;
+      background: transparent;
+      border: none;
+      padding: 6px 10px;
+      color: var(--sub);
+      border-radius: 9px;
+    }
+    .segment [aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--fg);
+      box-shadow: 0 1px 5px #0002;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .card,
+    .test {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      overflow: hidden;
+      display: block;
+      transition:
+        transform 0.16s,
+        box-shadow 0.16s;
+    }
+    @media (hover: hover) {
+      .card:hover,
+      .test:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 16px #1111;
+      }
+    }
+    .card[aria-current] {
+      border-color: var(--fg);
+      box-shadow: 0 0 0 1.5px var(--fg);
+    }
+    .art {
+      width: 100%;
+      aspect-ratio: 2.1;
+      display: block;
+    }
+    .meta {
+      padding: 17px 19px 19px;
+    }
+    .meta strong {
+      font-size: 23px;
+      letter-spacing: -0.6px;
+      line-height: 1.3;
+    }
+    .meta p {
+      margin: 2px 0 16px;
+      font-size: 14px;
+    }
+    .strip {
+      gap: 6px;
+    }
+    .strip i {
+      flex: 1;
+      height: 32px;
+      border-radius: 7px;
+      box-shadow: inset 0 0 0 1px #73737a20;
+    }
+    .check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--fg);
+      color: var(--surface);
+    }
+    .detail {
+      margin-top: 36px;
+      border-top: 1px solid var(--line);
+      padding-top: 28px;
+      scroll-margin-top: 12px;
+    }
+    .mini {
+      gap: 14px;
+    }
+    .mini .art {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+    }
+    .actions {
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      justify-content: center;
+      gap: 7px;
+    }
+    .primary {
+      color: var(--surface);
+      background: var(--fg);
+      border-color: var(--fg);
+    }
+    .columns {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 36px;
+      margin-top: 24px;
+      align-items: start;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    td,
+    th {
+      text-align: left;
+      padding: 7px 4px;
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--sub);
+      padding-bottom: 12px;
+    }
+    td:last-child,
+    th:last-child {
+      text-align: right;
+    }
+    .swatch {
+      display: inline-block;
+      width: 35px;
+      height: 29px;
+      border: 1px solid #8e8e932c;
+      border-radius: 7px;
+      flex: none;
+    }
+    code,
+    pre,
+    .copy {
+      font:
+        13px/1.55 ui-monospace,
+        SFMono-Regular,
+        Consolas,
+        monospace;
+    }
+    .copy {
+      border: 0;
+      min-height: 38px;
+      background: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px;
+    }
+    .copy svg {
+      color: var(--sub);
+    }
+    .mock {
+      padding: 20px;
+      background: var(--kds-canvas);
+      color: var(--kds-ink);
+      border-radius: 16px;
+      border: 1px solid var(--kds-border);
+      margin-bottom: 14px;
+    }
+    .mock small,
+    .mock p {
+      color: var(--kds-muted);
+    }
+    .item {
+      padding: 12px 14px;
+      background: var(--kds-surface);
+      border-radius: 12px;
+      margin: 9px 0;
+      justify-content: space-between;
+    }
+    .item.active,
+    .soft {
+      background: var(--kds-selected);
+      color: var(--kds-primary);
+    }
+    .cta,
+    .soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      font-size: 14px;
+      border-radius: 10px;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .cta {
+      background: var(--kds-primary);
+      color: var(--kds-on-primary);
+    }
+    .mock .line:last-child {
+      margin-top: 18px;
+    }
+    .note {
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    details {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    pre {
+      overflow: auto;
+      padding: 12px;
+      border-radius: 9px;
+      background: var(--tint);
+    }
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--fg);
+      color: var(--surface);
+      border-radius: 26px;
+      box-shadow: 0 4px 22px #2222;
+      font-size: 14px;
+      white-space: nowrap;
+      z-index: 3;
+    }
+    #toast:not(:empty) {
+      padding: 11px 20px;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      margin: 44px auto 0;
+      padding: 22px 0 34px;
+      color: var(--sub);
+      font-size: 13px;
+    }
+    .spec {
+      padding: 23px 0;
+      border-top: 1px solid var(--line);
+      align-items: start;
+      gap: 24px;
+    }
+    .spec h3 {
+      width: 24%;
+      flex: none;
+    }
+    .spec p {
+      white-space: pre-line;
+      margin: 0;
+      line-height: 1.85;
+      max-width: 720px;
+    }
+    .test .meta {
+      padding: 23px;
+    }
+    .test h2 {
+      margin: 20px 0 4px;
+    }
+    .test p {
+      font-size: 14px;
+    }
+    .test .line {
+      margin-top: 26px;
+    }
+    @media (max-width: 920px) {
+      .grid {
+        gap: 13px;
+      }
+      .meta {
+        padding: 14px;
+      }
+      .columns {
+        gap: 18px;
+        grid-template-columns: 1.25fr 1fr;
+      }
+      .mini .art {
+        display: none;
+      }
+      .mini small {
+        display: block;
+        max-width: 350px;
+      }
+      .mock {
+        padding: 12px;
+      }
+      .actions {
+        gap: 6px;
+      }
+      .btn {
+        padding: 7px 10px;
+      }
+      .item {
+        padding: 10px;
+      }
+      .meta strong {
+        font-size: 20px;
+      }
+    }
+    @media (max-width: 740px) {
+      .wrap {
+        width: 91%;
+      }
+      header .wrap {
+        height: 61px;
+      }
+      .brand {
+        font-size: 17px;
+        gap: 5px;
+      }
+      .brand svg {
+        width: 22px;
+      }
+      nav {
+        gap: 14px;
+        font-size: 14px;
+      }
+      nav a {
+        padding-inline: 0;
+      }
+      .title {
+        margin: 27px 0 20px;
+        align-items: start;
+        position: relative;
+      }
+      .title p {
+        font-size: 13px;
+        max-width: 100%;
+        margin-top: 12px;
+      }
+      .segment {
+        position: absolute;
+        right: 0;
+        top: 0;
+      }
+      .segment button {
+        min-width: 50px;
+        min-height: 32px;
+        padding: 4px 7px;
+      }
+      .segment svg {
+        display: none;
+      }
+      .grid,
+      .columns {
+        grid-template-columns: 1fr;
+      }
+      .grid:not(.tests) {
+        gap: 10px;
+      }
+      .card {
+        display: grid;
+        grid-template-columns: 32% 1fr;
+        align-items: stretch;
+        border-radius: 13px;
+      }
+      .art {
+        height: 100%;
+        aspect-ratio: auto;
+      }
+      .meta {
+        padding: 10px 13px;
+      }
+      .meta strong {
+        font-size: 18px;
+      }
+      .meta p {
+        font-size: 12px;
+        margin: 1px 0 8px;
+      }
+      .strip i {
+        height: 18px;
+        border-radius: 4px;
+      }
+      .strip {
+        gap: 4px;
+      }
+      .detail {
+        margin-top: 24px;
+        padding-top: 20px;
+      }
+      .detail > .line {
+        align-items: start;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .actions {
+        width: 100%;
+      }
+      .actions > * {
+        flex: 1;
+      }
+      .mini small {
+        max-width: none;
+      }
+      .columns {
+        margin-top: 18px;
+      }
+      .mock {
+        padding: 18px;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      .spec {
+        display: block;
+      }
+      .spec h3 {
+        margin-bottom: 8px;
+      }
+      th,
+      td {
+        font-size: 13px;
+        padding-inline: 0;
+      }
+      .role {
+        gap: 6px;
+      }
+      .swatch {
+        width: 26px;
+      }
+      .copy {
+        gap: 5px;
+        padding-inline: 1px;
+      }
+      .title .btn {
+        white-space: nowrap;
+      }
+      .test .art {
+        aspect-ratio: 3;
+        height: auto;
+      }
+      .test h2 {
+        margin-top: 10px;
+      }
+      footer.line {
+        flex-wrap: wrap;
+      }
+      .columns > *,
+      .mini {
+        min-width: 0;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card,
+      .test {
+        transition: none;
+      }
+    }
+  </style>
+  <header>
+    <div class="wrap">
+      <a href="#pinora" class="brand" aria-label="KDS 首页"
+        ><svg viewBox="0 0 28 28" fill="currentColor">
+          <path d="M1 1h8v11L18 1h10L17 14l11 13H18L9 16v11H1Z" /></svg
+        >KDS</a
+      >
+      <nav>
+        <a href="#pinora" id="colors">配色</a
+        ><a href="#guide" id="guideTab">规范</a
+        ><a href="#tests" id="testsTab">测评</a>
+      </nav>
+      <button id="theme"></button>
+    </div>
+  </header>
+  <main class="wrap"></main>
+  <div class="wrap">
+    <footer class="line">
+      <span>KnowSky404 Design System · <span id="version"></span></span
+      ><a href="https://github.com/KnowSky404/Manifest/tree/main/tools/kds"
+        >GitHub ↗</a
+      >
+    </footer>
+  </div>
+  <div id="toast" role="status"></div>
+  <script>
+    const data = __KDS_DATA__;
+    const $ = (s) => document.querySelector(s);
+    const icon = (key, size = 18) =>
+      '<svg aria-hidden="true" width="' +
+      size +
+      '" height="' +
+      size +
+      '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="' +
+      {
+        moon: "M20 15A9 9 0 0 1 9 3a9 9 0 0 0 11 12Z",
+        sun: "M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1",
+        copy: "M8 8h13v13H8z M5 16H3V3h13v2",
+        download: "M4 16v5h16v-5M12 3v13M7 11l5 5 5-5",
+        tick: "M5 12l4 4L20 5",
+        arrow: "M4 12h16m-6-6 6 6-6 6",
+        plus: "M12 4v16M4 12h16",
+        play: "M7 4v16l13-8z",
+        crop: "M6 2v16h16M2 6h16v16",
+        mail: "M2 5h20v14H2zM2 6l10 8 10-8",
+      }[key] +
+      '"/></svg>';
+    const labels = {
+      canvas: "页面背景",
+      surface: "内容表面",
+      border: "分隔边界",
+      ink: "主要文字",
+      muted: "辅助文字",
+      primary: "主操作",
+      onPrimary: "按钮文字",
+      selected: "选中背景",
+    };
+    const cropArtwork = {
+      pinora: [
+        "#E2F9F0",
+        "#B5EED6",
+        "#7CD9AF",
+        "#3CB282",
+        "#18734E",
+        "#06472E",
+      ],
+      pitchlab: [
+        "#EEE6FF",
+        "#DDCCFF",
+        "#C2A4FF",
+        "#A477FA",
+        "#7440D6",
+        "#45217F",
+      ],
+      flaremail: [
+        "#EEF0F4",
+        "#DDE0E7",
+        "#B7BCC8",
+        "#858C9B",
+        "#525966",
+        "#272C36",
+      ],
+    };
+    function art(id) {
+      const colors = cropArtwork[id];
+      let shapes = "";
+      if (id === "pinora")
+        shapes = colors
+          .slice(1)
+          .map(
+            (c, i) =>
+              '<rect x="' +
+              [52, 104, 155, 198, 236][i] +
+              '" y="' +
+              [0, 32, 65, 98, 131][i] +
+              '" width="' +
+              [410, 338, 248, 170, 91][i] +
+              '" height="240" rx="' +
+              [85, 79, 63, 48, 29][i] +
+              '" fill="' +
+              c +
+              '"/>',
+          )
+          .join("");
+      if (id === "pitchlab")
+        shapes =
+          '<path fill="#D3BCFF" d="M0 105 C95 -15 126 48 204 110 S331 203 400 111Z"/><path fill="#9565F0" d="M0 132Q42 81 90 110 C146 150 164 220 223 110 S354 -34 400 63V110H0Z"/><path fill="#AA81FB" d="M90 110 C146 150 164 220 223 110Z"/>';
+      if (id === "flaremail")
+        shapes =
+          '<defs><linearGradient id="g' +
+          id +
+          '" x2="1" y2="1"><stop stop-color="#C4C9D3"/><stop offset="1" stop-color="#656D7B"/></linearGradient></defs><path fill="url(#g' +
+          id +
+          ')" d="M0 0h400v200H0z"/><path fill="#4D5563" d="M400 0 95 200H400Z"/><path fill="#9199A7" d="M0 200V176L177 61 400 200Z"/><path fill="#DDE0E6" d="M0 0H400L220 111Q200 124 180 111Z"/>';
+      return (
+        '<svg class="art" aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice"><rect width="400" height="190" fill="' +
+        colors[0] +
+        '"/>' +
+        shapes +
+        "</svg>"
+      );
+    }
+    const entries = Object.entries(data.palettes),
+      families = Object.keys(data.references);
+    let mode = "light",
+      night = false,
+      saved = {},
+      timer;
+    try {
+      night = localStorage.getItem("kds-shell") === "dark";
+      mode = night ? "dark" : "light";
+      const val = JSON.parse(localStorage.getItem("kds-picks-01"));
+      for (let f of families)
+        if (val && entries.some(([k, p]) => k === val[f] && p.family === f))
+          saved[f] = val[f];
+    } catch {}
+    function toast(s) {
+      clearTimeout(timer);
+      $("#toast").textContent = s;
+      timer = setTimeout(() => ($("#toast").textContent = ""), 2300);
+    }
+    async function copy(value) {
+      try {
+        await navigator.clipboard.writeText(value);
+        toast("已复制");
+      } catch {
+        prompt("请手动复制", value);
+      }
+    }
+    function ratio(a, b) {
+      const lum = (h) =>
+        h
+          .slice(1)
+          .match(/../g)
+          .map((x) => parseInt(x, 16) / 255)
+          .reduce(
+            (v, x, i) =>
+              v +
+              [0.2126, 0.7152, 0.0722][i] *
+                (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4),
+            0.05,
+          );
+      const x = lum(a),
+        y = lum(b);
+      return (Math.max(x, y) / Math.min(x, y)).toFixed(2);
+    }
+    function mock(p) {
+      const f = p.family,
+        c = p[mode],
+        mail = f === "flaremail",
+        pin = f === "pinora";
+      let body = pin
+        ? '<div class="scene"><div class="capture"><b>1280 × 720</b></div></div>'
+        : mail
+          ? '<div class="reading"><b>周六沿城墙骑一圈？</b><p>我们八点在南门集合，沿着城墙往东骑。别忘了带上相机。</p></div>'
+          : '<div class="wave">' +
+            Array.from(
+              { length: 26 },
+              (_, i) =>
+                '<i style="height:' +
+                (6 + Math.abs(Math.sin(i * 0.31) * Math.cos(i * 0.57)) * 54) +
+                'px"></i>',
+            ).join("") +
+            "</div>";
+      return (
+        '<div class="mock" style="' +
+        Object.entries(c)
+          .map(
+            ([k, v]) =>
+              "--kds-" +
+              k.replace(/[A-Z]/g, (x) => "-" + x.toLowerCase()) +
+              ":" +
+              v,
+          )
+          .join(";") +
+        '"><div class="line"><strong>' +
+        (pin ? "区域截图" : mail ? "收件箱" : "音高辨别") +
+        "</strong><small>" +
+        (pin ? "100%" : mail ? "林夏 · 09:42" : "06 / 10") +
+        "</small></div>" +
+        body +
+        '<div class="line"><span class="soft">' +
+        icon(pin ? "crop" : mail ? "mail" : "play", 16) +
+        (pin ? "选区" : mail ? "未读" : "单音") +
+        '</span><span class="cta">' +
+        (pin ? "复制截图" : mail ? "回复邮件" : "播放音频") +
+        "</span></div></div>"
+      );
+    }
+    function guide() {
+      return '<div class="title"><div><h1>设计规范</h1><p>KnowSky404 Design System · 界面与交互</p></div></div><div id="rules"></div><p><a href="https://github.com/KnowSky404/Manifest/blob/main/docs/DESIGN_SYSTEM.zh-CN.md">阅读完整 KDS 规范 ↗</a>　<a href="/round-3#delete">试用删除确认 →</a></p>';
+    }
+    function tests() {
+      return (
+        '<div class="title"><div><h1>偏好测评</h1><p>三轮共 24 项。已有记录保存在当前浏览器，可以继续调整。</p></div></div><div class="grid tests">' +
+        [
+          ["基础偏好", "密度、留白、字号、配色、圆角与动效。", 8],
+          ["导航与交互", "图标、材质、卡片、浮层与转场。", 9],
+          ["操作体验", "用模拟邮箱试用手势、撤销与恢复。", 7],
+        ]
+          .map(
+            ([t, s, n], i) =>
+              '<a class="test" href="/round-' +
+              (i + 1) +
+              '">' +
+              art(families[i]) +
+              '<div class="meta"><small>第 ' +
+              (i + 1) +
+              " 轮　·　" +
+              n +
+              " 项</small><h2>" +
+              t +
+              "</h2><p>" +
+              s +
+              '</p><div class="line">进入测评 ' +
+              icon("arrow") +
+              "</div></div></a>",
+          )
+          .join("") +
+        "</div>"
+      );
+    }
+    function render() {
+      let key = location.hash.slice(1),
+        page = ["guide", "tests"].includes(key) ? key : "colors";
+      const id = entries.some(([k]) => k === key) ? key : "pinora",
+        p = data.palettes[id],
+        f = p.family,
+        c = p[mode],
+        ref = data.references[f],
+        base = data.palettes[f];
+      document.body.classList.toggle("dark", night);
+      $("#theme").innerHTML = icon(night ? "sun" : "moon", 22);
+      $("#theme").title = night ? "网站切换到浅色" : "网站切换到深色";
+      $("#theme").setAttribute("aria-label", $("#theme").title);
+      $("#version").textContent = "配色草案 v" + data.version;
+      document.querySelectorAll("nav a").forEach((a) => {
+        if (a.id.replace("Tab", "") === page)
+          a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+      const root = $("main");
+      if (page === "guide") {
+        root.innerHTML = guide();
+        for (let [title, body] of data.rules) {
+          let row = document.createElement("article");
+          row.className = "spec";
+          row.innerHTML = "<h3></h3><p></p>";
+          row.firstChild.textContent = title;
+          row.lastChild.textContent = body;
+          $("#rules").append(row);
+        }
+        return;
+      }
+      if (page === "tests") {
+        root.innerHTML = tests();
+        return;
+      }
+      const variants = entries.filter(([k, x]) => x.family === f);
+      root.innerHTML = `<div class="title"><div><h1>产品配色</h1><p>选择参考产品，在同一场景对比三套明暗配色。</p></div><div class="segment" aria-label="样例外观">${["light", "dark"].map((m, i) => '<button data-mode="' + m + '" aria-pressed="' + (mode === m) + '">' + icon(i ? "moon" : "sun", 16) + (i ? "深色" : "浅色") + "</button>").join("")}</div></div>
+ <div class="grid">${families
+   .map((k) => {
+     let x = data.palettes[k];
+     return (
+       '<a class="card" href="#' +
+       k +
+       '" ' +
+       (k === f ? 'aria-current="true"' : "") +
+       ">" +
+       art(k) +
+       '<div class="meta"><div class="choice"><strong>' +
+       x.product +
+       "</strong>" +
+       (k === f ? '<span class="check">' + icon("tick", 14) + "</span>" : "") +
+       "</div><p>" +
+       x.title +
+       " · " +
+       x.use +
+       '</p><div class="strip">' +
+       ["surface", "canvas", "selected", "border", "primary", "ink"]
+         .map(
+           (r) =>
+             '<i title="' +
+             labels[r] +
+             " " +
+             x[mode][r] +
+             '" style="background:' +
+             x[mode][r] +
+             '"></i>',
+         )
+         .join("") +
+       "</div></div></a>"
+     );
+   })
+   .join("")}</div>
+ <section class="detail"><div class="line"><h2>${base.product} · 场景对比</h2><button id="picks" class="btn">${icon("copy")}复制偏好（${Object.keys(saved).length}/3）</button></div>
+ <p class="note">参考 <a href="${ref.url}" target="_blank" rel="noopener">${ref.name} ↗</a>　${ref.why}</p>
+ <div class="switches segment">${variants.map(([k, x], j) => '<button data-pick="' + k + '" aria-pressed="' + (k === id) + '">' + "ABC"[j] + " " + x.title + "</button>").join("")}</div><div class="grid comparisons">${variants.map(([k, x], j) => '<a class="variant" href="#' + k + '" ' + (id === k ? 'aria-current="true"' : "") + '><div class="choice"><strong>' + "ABC"[j] + "　" + x.title + "</strong><small>" + (saved[f] === k ? "已收藏" : j ? "候选" : "参考基线") + "</small></div>" + mock(x) + '<p class="note">' + x.guide + "</p></a>").join("")}</div>
+ <div class="pickbar"><small>每款产品可收藏一套。候选色由 KDS 设计，未直接取用参考品牌色。</small><button class="btn" id="save">${icon(saved[f] === id ? "tick" : "plus")}${saved[f] === id ? "取消收藏" : "收藏" + p.title}</button></div></section>
+ <section class="detail"><div class="line"><div class="mini"><div><h2>${p.product} · ${p.title}</h2><small>${mode === "light" ? "浅色" : "深色"} · 点击色值复制，整套导出包含两种模式</small></div></div>
+ <div class="actions"><button class="btn" id="css">${icon("copy")}复制 CSS</button><a class="btn primary" download="kds-${id}.json" href="/palettes/${id}.json">${icon("download")}导出 JSON</a></div></div>
+ <div class="columns"><table><thead><tr><th>颜色用途</th><th>Token</th><th>HEX</th></tr></thead><tbody>${Object.entries(
+   c,
+ )
+   .map(
+     ([k, h]) =>
+       '<tr><td><div class="role"><i class="swatch" style="background:' +
+       h +
+       '"></i>' +
+       labels[k] +
+       "</div></td><td><code>" +
+       k +
+       '</code></td><td><button class="copy" data-hex="' +
+       h +
+       '">' +
+       h +
+       icon("copy", 14) +
+       "</button></td></tr>",
+   )
+   .join("")}</tbody></table>
+ <div><h3>文字对比度</h3>${[
+   ["正文 / 内容表面", "ink", "surface"],
+   ["辅助文字 / 页面", "muted", "canvas"],
+   ["按钮文字 / 主操作", "onPrimary", "primary"],
+   ["主色 / 选中背景", "primary", "selected"],
+ ]
+   .map(
+     ([name, a, b]) =>
+       '<div class="metric line">' +
+       name +
+       "<code>" +
+       ratio(c[a], c[b]) +
+       " : 1</code></div>",
+   )
+   .join("")}
+ <p class="note">按 <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum">WCAG 2.2 ↗</a> 普通文字 4.5∶1 检查上述四组纯色。叠加玻璃或图片后需重新验证。</p>
+ <details open><summary>来源与使用</summary><p class="note">${id === f ? base.note : "此方案为设计探索，未应用到实际产品。"} <a href="https://github.com/KnowSky404/${base.product}/blob/main/${base.source}">查看产品源码 ↗</a></p>
+ <p class="note">将复制的 CSS 放到项目内，在容器上设置以下属性。浅色时移除 data-theme。</p><pre>data-kds="${id}" data-theme="dark"\ncolor: var(--kds-ink);</pre><a href="/palettes/${id}.css">查看 CSS</a>　<a href="/palettes.json">全部配色 JSON</a></details></div></div></section>`;
+      const list = $(".comparisons"),
+        chosen = list.querySelector("[aria-current]");
+      if (list.scrollWidth > list.clientWidth)
+        list.scrollLeft = chosen.offsetLeft - list.firstElementChild.offsetLeft;
+      document
+        .querySelectorAll("[data-pick]")
+        .forEach((b) => (b.onclick = () => (location.hash = b.dataset.pick)));
+      document.querySelectorAll("[data-mode]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            mode = b.dataset.mode;
+            render();
+          }),
+      );
+      document
+        .querySelectorAll("[data-hex]")
+        .forEach((b) => (b.onclick = () => copy(b.dataset.hex)));
+      $("#css").onclick = () => copy(data.styles[id]);
+      $("#save").onclick = () => {
+        if (saved[f] === id) delete saved[f];
+        else saved[f] = id;
+        try {
+          localStorage.setItem("kds-picks-01", JSON.stringify(saved));
+          toast("已更新本机偏好");
+        } catch {
+          toast("当前浏览器无法持久保存");
+        }
+        render();
+      };
+      $("#picks").onclick = () =>
+        copy(
+          "KDS 配色 v" +
+            data.version +
+            "\n" +
+            families
+              .map(
+                (k) =>
+                  data.palettes[k].product +
+                  " · " +
+                  (saved[k]
+                    ? data.palettes[saved[k]].title + " (" + saved[k] + ")"
+                    : "待定"),
+              )
+              .join("\n"),
+        );
+    }
+    $("#theme").onclick = () => {
+      night = !night;
+      mode = night ? "dark" : "light";
+      try {
+        localStorage.setItem("kds-shell", night ? "dark" : "light");
+      } catch {}
+      render();
+    };
+    window.addEventListener("hashchange", (e) => {
+      let previous = new URL(e.oldURL).hash.slice(1) || "pinora";
+      let a = data.palettes[previous],
+        b = data.palettes[location.hash.slice(1)];
+      render();
+      if (!a || !b || a.family !== b.family) scrollTo(0, 0);
+    });
+    render();
+  </script>
+  <style>
+    .switches {
+      display: none;
+    }
+    .comparisons {
+      margin-top: 23px;
+    }
+    .variant {
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      min-width: 0;
+    }
+    .variant .choice {
+      padding: 2px 4px 12px;
+    }
+    .variant[aria-current] {
+      box-shadow: 0 0 0 1px var(--fg);
+      border-color: var(--fg);
+    }
+    .variant:hover {
+      border-color: var(--fg);
+    }
+    .variant .note {
+      padding: 0 4px 3px;
+      font-size: 13px;
+    }
+    .variant .mock {
+      margin: 0;
+    }
+    .metric {
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      padding: 11px 0;
+    }
+    .pickbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      gap: 10px;
+    }
+    .pickbar .btn {
+      white-space: nowrap;
+    }
+    .scene,
+    .reading,
+    .wave {
+      margin: 14px 0;
+      background: var(--kds-surface);
+      border: 1px solid var(--kds-border);
+      border-radius: 10px;
+      height: 120px;
+      display: grid;
+      align-content: center;
+      padding: 12px;
+    }
+    .scene {
+      background:
+        linear-gradient(145deg, transparent 54%, #7e979e 54%),
+        linear-gradient(35deg, #587b72 37%, transparent 37%),
+        radial-gradient(circle at 65% 26%, #fff4ca 0 9%, transparent 9.6%),
+        #d6e9ea;
+    }
+    .capture {
+      border: 2px dashed var(--kds-primary);
+      height: 82px;
+      display: grid;
+      place-items: center;
+      width: 84%;
+      margin: auto;
+    }
+    .capture b {
+      padding: 3px 8px;
+      background: var(--kds-surface);
+      color: var(--kds-ink);
+      font: 12px monospace;
+      border-radius: 6px;
+    }
+    .wave {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .wave i {
+      width: 4px;
+      border-radius: 4px;
+      background: var(--kds-primary);
+    }
+    .reading {
+      height: auto;
+      min-height: 120px;
+      font-size: 14px;
+    }
+    .reading p {
+      font-size: 13px;
+    }
+    @media (max-width: 740px) {
+      .switches {
+        position: static;
+        display: flex;
+        margin: 12px 0;
+      }
+      .switches button {
+        flex: 1;
+        font-size: 12px;
+        padding-inline: 0;
+      }
+      .comparisons {
+        margin-top: 6px;
+      }
+      .comparisons {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 3px;
+        gap: 12px;
+      }
+      .variant {
+        min-width: min(88%, 350px);
+        scroll-snap-align: start;
+      }
+      .pickbar small {
+        font-size: 12px;
+      }
+      .comparisons .mock {
+        padding: 12px;
+      }
+      .detail > .line:has(#picks) {
+        align-items: center;
+        flex-direction: row;
+        gap: 3px;
+        flex-wrap: wrap;
+      }
+      #picks {
+        font-size: 12px;
+      }
+      .variant .soft,
+      .variant .cta {
+        padding: 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</html>

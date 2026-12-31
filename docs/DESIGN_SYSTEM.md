@@ -2,17 +2,27 @@
 
 English · [简体中文](DESIGN_SYSTEM.zh-CN.md)
 
-Shared baseline · 1.3.0. Adopt per project on web, mobile and desktop. Measurements come from web samples. Use native metrics, type scaling and accessibility settings on each platform. Preserve product branding and platform conventions.
+Shared baseline · 1.4.0. Adopt per project on web, mobile and desktop. Measurements come from web samples. Use native metrics, type scaling and accessibility settings on each platform. Preserve product branding and platform conventions.
 
 ## Visuals and navigation
 
-For desktop Web workspaces, use the [Web guidelines](WEB_DESIGN.md) for layout, type, navigation and quick views. The defaults below apply elsewhere.
+Select rules by task and platform. Use the [Web guidelines](WEB_DESIGN.md) for desktop Web workspaces and the next section for Windows and macOS native workspaces. For hybrid apps, choose by interaction context and document approved exceptions.
 
 - Prefer icons alone for primary navigation, toolbars and frequent actions. Use regular strokes, accessible names, keyboard focus and desktop tooltips on hover and focus. Add text for ambiguous actions. Name the action in secondary menus, consequences and destructive confirmations.
 - Use moderate density and one card per independent item. Avoid nesting. Start with 12 px vertical padding per side, 20 px reading margins, 14 / 18 px body and heading type, and 12 px custom corners.
 - Use the default color roles below. Mark selection with a tinted background and expose the selected state to assistive technology. Use a light shadow on overlays.
-- Use a floating translucent glass capsule. Try bottom placement on compact screens and prefer the top on wide screens. Allow the last item to scroll clear. Use an opaque fallback for reduced transparency or poor contrast.
-- Slide into detail views. Start brief feedback at 160 ms. State changes must remain clear with reduced motion.
+- On phones and tablets, prefer a floating glass capsule. Try bottom icons on phones and adjust for one-handed reach. Prefer top placement on landscape tablets. Allow the last item to scroll clear. Use an opaque fallback for reduced transparency or poor contrast.
+- Slide into full detail pages on mobile. Start brief feedback at 160 ms. State changes must remain clear with reduced motion.
+
+## Native Windows and macOS workspaces
+
+Share the defaults below while respecting each platform’s window behavior, menus, shortcuts and accessibility conventions. Apply only relevant features. A tool without documents can omit tabs.
+
+- Display the location or path and frequent icon tools in the title bar. Reserve system controls and drag regions. In narrow windows, shorten intermediate path segments first and move secondary actions to an overflow menu.
+- Allow sidebar collapse while retaining selection and keyboard focus. Use horizontal tabs for multiple documents. Restore each document’s selection and reading position on return.
+- Prefer system translucency for window chrome. Keep text and work content legible. Use opaque surfaces under reduced transparency, high contrast or distracting backgrounds.
+- Center quick previews and searchable command panels. Offer clickable triggers. On dismissal, restore trigger focus, selection and scroll positions in both the content and outer window. Keep contextual menus and permanent deletion confirmation anchored to the trigger.
+- Place the retry overlay at the top right of the content area, clear of title bars and active controls. If constrained, reposition along the top without displacing content. Keep success feedback and undo at the bottom.
 
 ## Default colors
 
@@ -44,7 +54,7 @@ These are composed interface defaults. Keep original library families intact and
 
 ## Permanent deletion
 
-Anchor a separate popover to the trigger above or below the original message row. Keep the target visible where possible. Flip placement or scroll inside the popover when constrained. Never replace a row, insert a confirmation row, expand the card or displace surrounding content.
+Anchor a separate popover to the trigger above or below the target row or card. Keep the target visible where possible. Flip placement or scroll inside the popover when constrained. Never replace a row, insert a confirmation row, expand the card or displace surrounding content.
 
 Identify the target and irreversible consequence. Label both Cancel and Permanently delete. Focus Cancel initially. Cancel, Escape and outside activation dismiss the popover and restore trigger focus. Only explicit confirmation executes deletion.
 
@@ -57,3 +67,5 @@ Record a reviewed Manifest commit, applicable flows, platform exceptions and evi
 - Check narrow and wide windows, enlarged text and supported themes for focus, readability, occlusion and alternative controls.
 - Within the same viewport, compare scroll offset and target and neighboring row bounds before opening, while open and after dismissal. All three must match. Cancellation deletes nothing and confirmation removes only the target.
 - Exercise save failure, sync failure, undo and return. Check input, item identity, position and duplicate actions. Flag missing rendered checks as pending visual review.
+- Verify resizing, system controls, dragging, sidebar collapse, tab switching and dismissal of quick views and command panels on Windows and macOS separately where supported. Test keyboard and pointer paths with visible focus. Record OS version, display scale and material fallback. Browser simulations inform preferences only. Mark untested native behavior pending.
+- Separate design decisions from product acceptance. Run targeted comparisons when a real task exposes a tradeoff the baseline cannot resolve. Fix verified defects directly and document platform exceptions locally.

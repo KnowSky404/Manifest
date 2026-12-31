@@ -29,7 +29,7 @@ Wrap toolbars and keep floating controls clear of safe areas and keyboards. Meas
 
 Maintain logical keyboard order and visible, unobscured focus. Provide accessible names and desktop tips for icon buttons. Offer touch alternatives to hover and drag. KDS recommends at least 44 × 44 CSS px for frequent touch targets.
 
-Provide visible and announced feedback for copying, saving and failures. Allow manual selection when clipboard access fails. Offer a clear action for empty searches. Keep session state and explain limitations if persistence fails.
+Provide visible and announced feedback for copying, saving and failures. Place success feedback and undo at the bottom. Use the shared nonmodal top overlay for retry without shifting content. Allow manual selection when clipboard access fails. Offer a clear action for empty searches. Keep session state and explain limitations if persistence fails.
 
 ## Color and motion
 

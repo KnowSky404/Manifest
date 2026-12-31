@@ -4,6 +4,7 @@ import webGuide from "../../docs/WEB_DESIGN.zh-CN.md";
 import { catalog, css, library } from "./palettes.js";
 import page from "./index.html";
 import second from "./round-2.html";
+import seventh from "./round-7.html";
 import sixth from "./round-6.html";
 import fifth from "./round-5.html";
 import fourth from "./round-4.html";
@@ -82,6 +83,7 @@ const pages = new Map([
   ["/round-4", fourth],
   ["/round-5", colorSurvey],
   ["/round-6", controls],
+  ["/round-7", seventh],
 ]);
 export default {
   fetch(request) {

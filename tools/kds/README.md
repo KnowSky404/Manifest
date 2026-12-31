@@ -70,9 +70,15 @@ References / 设计参考 · [Linear](https://linear.app/now/how-we-redesigned-t
 
 References / 设计参考 · [Carbon search](https://carbondesignsystem.com/components/search/usage/) · [Carbon table](https://carbondesignsystem.com/components/data-table/usage/) · [Fluent switch](https://fluent2.microsoft.design/components/web/react/core/switch/usage) · [Fluent skeleton](https://fluent2.microsoft.design/components/web/react/core/skeleton/usage) · [Fluent tooltip](https://fluent2.microsoft.design/components/web/react/core/tooltip/usage)
 
-Choices and notes stay in this browser on this origin under the local storage keys `kds-pref-01`, `kds-pref-02`, `kds-pref-03`, `kds-pref-04`, `kds-pref-05` and `kds-pref-06`. There is no submission endpoint or analytics script. Clear site data to reset. Copy the report before switching devices or clearing storage.
+[Round 7 / 第七轮](https://kds-preferences.knowsky404.com/round-7) compares eight desktop patterns independently on [Windows](https://kds-preferences.knowsky404.com/round-7#win) and [macOS](https://kds-preferences.knowsky404.com/round-7#mac). Each platform resumes its own answers. Both appear in one report. The title controls and materials are simulated. No OS commands or actual exports run. Verify window controls, shortcuts and focus on each native platform before adoption.
 
-选择和备注保存在当前浏览器的当前站点，六轮独立保存。没有提交接口或统计脚本。切换设备或清除站点数据前请复制结果。清除站点数据可重置进度。
+第七轮在浏览器中模拟桌面图库。分别选择两个平台的八项偏好，可在同一题切换系统，汇总同时包含两组结果。顶部重试采用脱离布局的非模态浮窗，检查出现、关闭与重试前后列表位置。真实窗口控件、系统快捷键与焦点需原生验收。
+
+References / 设计参考 · [Windows](https://learn.microsoft.com/en-us/windows/apps/design/basics/titlebar-design) · [Finder](https://support.apple.com/en-euro/guide/mac-help/mchlp3011/27/mac/27) · [Peek](https://learn.microsoft.com/en-us/windows/powertoys/peek) · [Quick Look](https://support.apple.com/en-gb/guide/mac-help/mh14119/27/mac/27) · [VS Code](https://code.visualstudio.com/docs/editing/getting-started/userinterface)
+
+Choices and notes stay in this browser on this origin under the local storage keys `kds-pref-01`, `kds-pref-02`, `kds-pref-03`, `kds-pref-04`, `kds-pref-05`, `kds-pref-06`, `kds-pref-07-win` and `kds-pref-07-mac`. There is no submission endpoint or analytics script. Clear site data to reset. Copy the report before switching devices or clearing storage.
+
+选择和备注保存在当前浏览器的当前站点，七轮独立保存。没有提交接口或统计脚本。切换设备或清除站点数据前请复制结果。清除站点数据可重置进度。
 
 The old workers.dev origin stays enabled for retrieving earlier results. Browser storage does not transfer between domains.
 

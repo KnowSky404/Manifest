@@ -4,23 +4,31 @@
 
 ## Color library / 配色库
 
-Each product has a source-based comparison and two original alternatives. All nine are evaluation palettes. The website does not change product themes. Source links identify the original role definitions. The illustration colors are decorative and excluded from exports.
+Browse by color. Select a swatch to copy its HEX value or open a name for role values, application examples and product usage. Favorites are local to the browser. Existing picks seed the new collection. The five-step ramps are for exploration. Use light and dark semantic roles for UI components.
 
-每款产品提供一套参考基线与两套原创候选。九套均供评审，未修改产品默认主题。图案为封面插画，实际取色以角色表和导出文件为准。
+从配色进入详情。点击色块复制 HEX，点击名称查看明暗语义色、预览与采用情况。收藏保存在当前浏览器，首次读取兼容旧选择。五级色阶供搭配，组件使用语义色。参见 [Web 规范](../../docs/WEB_DESIGN.zh-CN.md) · [Web guidelines](../../docs/WEB_DESIGN.md)。
 
-| Reference / 产品 | Source / 基线 | Alternatives / 候选 | Design reference / 参考方向 |
-| --- | --- | --- | --- |
-| [Pinora](https://kds-preferences.knowsky404.com/#pinora) | [Windows](https://github.com/KnowSky404/Pinora/blob/main/apps/windows/src/Pinora.App/App.xaml) · 森林绿 | 石墨蓝 / 蜂蜡黄 | [Lightroom](https://helpx.adobe.com/lightroom/desktop/introduction/customize-lightroom-workspace.html) · workspace contrast / 工作区对比 |
-| [PitchLab](https://kds-preferences.knowsky404.com/#pitchlab) | [Web](https://github.com/KnowSky404/PitchLab/blob/main/src/styles/app.css) · 声律紫 | 日落橘 / 深潭青 | [Ableton Live](https://www.ableton.com/en/manual/first-steps/) · tone and intensity / 冷暖与强度 |
-| [FlareMail](https://kds-preferences.knowsky404.com/#flaremail) | [Web](https://github.com/KnowSky404/FlareMail/blob/main/src/app.css) · 雾石灰 | 亚麻纸 / 墨黑 | [Outlook](https://support.microsoft.com/en-gb/outlook/mail/dark-mode-in-outlook) · reading surface / 阅读背景 |
+| Palette / 配色 | Usage / 采用范围 | Reference / 行业参考 |
+| --- | --- | --- |
+| [Forest Green · 森林绿](https://kds-preferences.knowsky404.com/#forest) | [Pinora Windows](https://github.com/KnowSky404/Pinora/blob/main/apps/windows/src/Pinora.App/App.xaml) · light brushes / 浅色画笔 | [Lightroom](https://helpx.adobe.com/lightroom/desktop/introduction/customize-lightroom-workspace.html) |
+| [Iris Violet · 声律紫](https://kds-preferences.knowsky404.com/#iris) | [PitchLab Web](https://github.com/KnowSky404/PitchLab/blob/main/src/styles/app.css) · themes / 明暗主题 | [Ableton Live](https://www.ableton.com/en/manual/first-steps/) |
+| [Mist Gray · 雾石灰](https://kds-preferences.knowsky404.com/#mist) | [FlareMail Web](https://github.com/KnowSky404/FlareMail/blob/main/src/app.css) · reading and actions / 阅读与操作 | [Outlook](https://support.microsoft.com/en-gb/outlook/mail/dark-mode-in-outlook) |
+
+Six candidates have no recorded adoption. Preview scenes do not imply usage. The site does not update product themes.
+
+六套备选暂无采用记录。界面预览独立于采用记录，网站不会修改产品主题。
 
 The Pinora dark variant and PitchLab button foregrounds are KDS proposals. A reference describes a design decision, not a claim that the cited application uses these exact colors. The [KDS standard](../../docs/DESIGN_SYSTEM.md) remains authoritative.
 
-Pinora 深色和 PitchLab 按钮前景由 KDS 补配。行业案例只提供设计思路。配色试验不覆盖[通用规范](../../docs/DESIGN_SYSTEM.zh-CN.md)。收藏每个产品的偏好后可复制结果，收藏仅保存在当前站点的浏览器中。
+Pinora 深色和 PitchLab 按钮前景由 KDS 补配。行业案例只提供设计思路。配色试验不覆盖[通用规范](../../docs/DESIGN_SYSTEM.zh-CN.md)。
 
 ## Reuse / 复用
 
-[palettes.js](palettes.js) owns role values and the catalog version. The Worker serves [all palettes](https://kds-preferences.knowsky404.com/palettes.json) and individual exports such as [graphite.json](https://kds-preferences.knowsky404.com/palettes/graphite.json) and [graphite.css](https://kds-preferences.knowsky404.com/palettes/graphite.css). Save reviewed exports locally and record the Manifest commit, catalog version and palette ID. Avoid a live dependency on this site.
+Legacy product hashes, `/palettes.json` and `/palettes/{id}.{css,json}` remain available. New integrations use the library endpoints below.
+
+旧产品链接和导出继续兼容，新接入使用下方配色库接口。
+
+[palettes.js](palettes.js) owns role values and the catalog version. The Worker serves [all palettes](https://kds-preferences.knowsky404.com/library.json) and individual exports such as [graphite.json](https://kds-preferences.knowsky404.com/library/graphite.json) and [graphite.css](https://kds-preferences.knowsky404.com/library/graphite.css). Save reviewed exports locally and record the Manifest commit, catalog version and palette ID. Avoid a live dependency on this site.
 
 在审阅过的提交上导出两种主题，保留版本与配色 ID。按角色映射到本地样式、Swift 颜色资产或 XAML 资源。导出 CSS 后按以下方式使用，浅色移除 data-theme 即可。
 

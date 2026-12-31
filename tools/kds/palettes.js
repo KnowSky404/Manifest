@@ -202,3 +202,123 @@ add(
   "F4F4F4 FFFFFF DEDEDE 191919 585858 202020 FFFFFF EAEAEA",
   "121212 202020 393939 F3F3F3 BABABA F2F2F2 191919 393939",
 );
+
+// Stable palette slugs are independent of product names. Keep the original
+// export keys for existing clients. The display ramp is separate from UI roles.
+const collections = [
+  [
+    "forest",
+    "pinora",
+    "Forest Green",
+    "183E30 286447 57916B A1C4A3 DCECDD",
+    "自然 · 沉静",
+  ],
+  [
+    "iris",
+    "pitchlab",
+    "Iris Violet",
+    "43247F 7234DF 966AEC C5ACF8 EEE6FF",
+    "灵动 · 明快",
+  ],
+  [
+    "mist",
+    "flaremail",
+    "Mist Gray",
+    "364254 697587 97A3B4 C7CFDA E9EDF3",
+    "克制 · 清透",
+  ],
+  [
+    "ochre",
+    "ochre",
+    "Honey Gold",
+    "865005 BF7B1D E8AC42 F7D585 FBEAC7",
+    "温暖 · 醒目",
+  ],
+  [
+    "lagoon",
+    "lagoon",
+    "Deep Lagoon",
+    "084952 006871 359997 83C9C1 D1F1F2",
+    "清凉 · 平静",
+  ],
+  [
+    "coral",
+    "coral",
+    "Sunset Coral",
+    "94321F C34F3B E67C63 F6AE95 FFE6DC",
+    "活力 · 温暖",
+  ],
+  [
+    "graphite",
+    "graphite",
+    "Graphite Blue",
+    "173664 205EB1 588FCC 9FC0E5 E4EFFF",
+    "理性 · 专注",
+  ],
+  [
+    "linen",
+    "linen",
+    "Natural Linen",
+    "69412F 98674F BF937A DDC5AD F5F1E9",
+    "柔和 · 质朴",
+  ],
+  [
+    "ink",
+    "ink",
+    "India Ink",
+    "191919 434343 797979 B1B1B1 EAEAEA",
+    "极简 · 中性",
+  ],
+];
+const usage = {
+  forest: [
+    {
+      product: "Pinora",
+      platform: "Windows",
+      scope: "浅色画笔",
+      source: "apps/windows/src/Pinora.App/App.xaml",
+    },
+  ],
+  iris: [
+    {
+      product: "PitchLab",
+      platform: "Web",
+      scope: "浅色与深色主题",
+      source: "src/styles/app.css",
+    },
+  ],
+  mist: [
+    {
+      product: "FlareMail",
+      platform: "Web",
+      scope: "阅读背景、文字与操作色",
+      source: "src/app.css",
+    },
+  ],
+};
+export const library = {
+  version: "0.2.0",
+  palettes: Object.fromEntries(
+    collections.map(([id, key, name, ramp, mood]) => {
+      const p = catalog.palettes[key];
+      return [
+        id,
+        {
+          id,
+          name,
+          title: p.title,
+          mood,
+          ramp: ramp.split(" ").map((s) => "#" + s),
+          light: p.light,
+          dark: p.dark,
+          guide: p.guide,
+          reference: catalog.references[p.family],
+          example: p.family,
+          legacyKey: key,
+          usage: usage[id] || [],
+          note: usage[id] ? p.note : "候选方案，仅用于预览，暂未记录产品采用。",
+        },
+      ];
+    }),
+  ),
+};

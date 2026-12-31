@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { catalog, css } from "./palettes.js";
+import { catalog, css, library } from "./palettes.js";
 
 function luminance(hex) {
   return hex
@@ -57,3 +57,29 @@ for (const [id, p] of Object.entries(catalog.palettes)) {
     }
   });
 }
+
+test("palette keys, ramps and product usage", () => {
+  const items = Object.values(library.palettes);
+  assert.equal(items.length, 9);
+  assert.deepEqual(
+    new Set(items.map((p) => p.legacyKey)),
+    new Set(Object.keys(catalog.palettes)),
+  );
+  assert.deepEqual(
+    items.filter((p) => p.usage.length).map((p) => p.id),
+    ["forest", "iris", "mist"],
+  );
+  for (const p of items) {
+    const source = catalog.palettes[p.legacyKey];
+    assert.equal(library.palettes[p.id], p);
+    assert.equal(new Set(p.ramp).size, 5);
+    for (const color of p.ramp) assert.match(color, /^#[0-9A-F]{6}$/);
+    assert.deepEqual(p.light, source.light);
+    assert.deepEqual(p.dark, source.dark);
+    assert.ok(css(p.id, p).includes('[data-kds="' + p.id + '"]'));
+    assert.deepEqual(
+      p.usage.map((u) => u.product),
+      source.status === "baseline" ? [source.product] : [],
+    );
+  }
+});

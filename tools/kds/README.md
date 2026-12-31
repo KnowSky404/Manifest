@@ -64,9 +64,15 @@ Round 3 compares seven interaction patterns in a simulated mailbox. Switching va
 
 References / 设计参考 · [Linear](https://linear.app/now/how-we-redesigned-the-linear-ui) · [GitHub](https://github.blog/changelog/new-github-themes-for-vs-code/) · [Atlassian](https://atlassian.design/foundations/color/)
 
-Choices and notes stay in this browser on this origin under the local storage keys `kds-pref-01`, `kds-pref-02`, `kds-pref-03`, `kds-pref-04` and `kds-pref-05`. There is no submission endpoint or analytics script. Clear site data to reset. Copy the report before switching devices or clearing storage.
+[Round 6 / 第六轮](https://kds-preferences.knowsky404.com/round-6) uses ten interactive tasks with synthetic data. Open through the Worker. Initial previews rotate through A/B/C. Reset or change the variant to replay a task. Only explicit decisions persist. Typed values and simulated settings stay in memory.
 
-选择和备注保存在当前浏览器的当前站点，五轮独立保存。没有提交接口或统计脚本。切换设备或清除站点数据前请复制结果。清除站点数据可重置进度。
+第六轮用十个可操作样例比较输入、搜索、选择、开关、加载、空状态、重试、提示与表格。通过 Worker 打开。初始预览轮换展示，切换选项或重置后可重复试用。只保存确认结果，输入内容与模拟设置不写入存储。
+
+References / 设计参考 · [Carbon search](https://carbondesignsystem.com/components/search/usage/) · [Carbon table](https://carbondesignsystem.com/components/data-table/usage/) · [Fluent switch](https://fluent2.microsoft.design/components/web/react/core/switch/usage) · [Fluent skeleton](https://fluent2.microsoft.design/components/web/react/core/skeleton/usage) · [Fluent tooltip](https://fluent2.microsoft.design/components/web/react/core/tooltip/usage)
+
+Choices and notes stay in this browser on this origin under the local storage keys `kds-pref-01`, `kds-pref-02`, `kds-pref-03`, `kds-pref-04`, `kds-pref-05` and `kds-pref-06`. There is no submission endpoint or analytics script. Clear site data to reset. Copy the report before switching devices or clearing storage.
+
+选择和备注保存在当前浏览器的当前站点，六轮独立保存。没有提交接口或统计脚本。切换设备或清除站点数据前请复制结果。清除站点数据可重置进度。
 
 The old workers.dev origin stays enabled for retrieving earlier results. Browser storage does not transfer between domains.
 

@@ -2,7 +2,7 @@
 
 English · [简体中文](DESIGN_SYSTEM.zh-CN.md)
 
-Shared baseline · 1.1.0. Adopt per project on web, mobile and desktop. Measurements come from web samples. Use native metrics, type scaling and accessibility settings on each platform. Preserve product branding and platform conventions.
+Shared baseline · 1.2.0. Adopt per project on web, mobile and desktop. Measurements come from web samples. Use native metrics, type scaling and accessibility settings on each platform. Preserve product branding and platform conventions.
 
 ## Visuals and navigation
 
@@ -10,9 +10,17 @@ For desktop Web workspaces, use the [Web guidelines](WEB_DESIGN.md) for layout, 
 
 - Prefer icons alone for primary navigation, toolbars and frequent actions. Use regular strokes, accessible names, keyboard focus and desktop tooltips on hover and focus. Add text for ambiguous actions. Name the action in secondary menus, consequences and destructive confirmations.
 - Use moderate density and one card per independent item. Avoid nesting. Start with 12 px vertical padding per side, 20 px reading margins, 14 / 18 px body and heading type, and 12 px custom corners.
-- Prefer violet accents (#7442C7 in light mode, #BE99FF in dark mode). Mark selection with a tinted background and expose the selected state to assistive technology. Use a light shadow on overlays.
+- Use the default color roles below. Mark selection with a tinted background and expose the selected state to assistive technology. Use a light shadow on overlays.
 - Use a floating translucent glass capsule. Try bottom placement on compact screens and prefer the top on wide screens. Allow the last item to scroll clear. Use an opaque fallback for reduced transparency or poor contrast.
 - Slide into detail views. Start brief feedback at 160 ms. State changes must remain clear with reduced motion.
+
+## Default colors
+
+Start new projects with neutral grays, a soft white canvas (#F8F8F8) in light mode and charcoal (#171719) in dark mode. Use #FFFFFF and #222225 for cards, with #242424 and #F3F3F3 for body text respectively.
+
+Use a medium-saturation Iris Violet primary (#7234DF), brightened to #B08DED in dark mode. Limit accents to primary actions, selected items and a few key data points. Pair solid primary buttons with white foregrounds in light mode and black foregrounds in dark mode. Give status messages tinted surfaces with text and symbols. Preserve distinct success, warning and error meanings.
+
+These are composed interface defaults. Keep original library families intact and allow existing products to retain their branding. Check text, graphics and focus contrast on actual surfaces.
 
 ## Frequent actions
 

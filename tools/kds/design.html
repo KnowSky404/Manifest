@@ -1245,6 +1245,8 @@
       ],
     };
     function art(id) {
+      if (id === "controls")
+        return '<svg class="art" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="190" fill="#c9e8ff"/><g transform="rotate(-14 200 95)"><rect x="74" y="20" width="252" height="65" rx="33" fill="#4871c6"/><circle cx="289" cy="52" r="24" fill="white"/><rect x="74" y="105" width="252" height="65" rx="33" fill="#91b7e5"/><circle cx="110" cy="137" r="24" fill="white"/></g></svg>';
       if (id === "color")
         return '<svg class="art" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="190" fill="#f1e7ff"/><rect x="200" width="200" height="190" fill="#231f32"/><circle cx="200" cy="95" r="75" fill="#8451da"/><path fill="#ddc8ff" d="M200 20a75 75 0 0 1 0 150z"/></svg>';
       if (id === "web")
@@ -1357,20 +1359,21 @@
     }
     function tests() {
       return (
-        '<div class="title"><div><h1>偏好测评</h1><p>五轮共 40 项。已有记录保存在当前浏览器，可以继续调整。</p></div></div><div class="grid tests">' +
+        '<div class="title"><div><h1>偏好测评</h1><p>六轮共 50 项。已有记录保存在当前浏览器，可以继续调整。</p></div></div><div class="grid tests">' +
         [
           ["基础偏好", "密度、留白、字号、配色、圆角与动效。", 8],
           ["导航与交互", "图标、材质、卡片、浮层与转场。", 9],
           ["操作体验", "用模拟邮箱试用手势、撤销与恢复。", 7],
           ["Web 专项视觉", "用同一素材库比较版心、导航、卡片与详情。", 8],
           ["配色与明暗主题", "从中性色到状态反馈，再选一套喜欢的配色。", 8],
+          ["通用组件与控件", "试用搜索、选择、加载、重试与表格翻页。", 10],
         ]
           .map(
             ([t, s, n], i) =>
               '<a class="test" href="/round-' +
               (i + 1) +
               '">' +
-              art(["pinora", "pitchlab", "flaremail", "web", "color"][i]) +
+              art(["pinora", "pitchlab", "flaremail", "web", "color", "controls"][i]) +
               '<div class="meta"><small>第 ' +
               (i + 1) +
               " 轮　·　" +

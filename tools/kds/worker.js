@@ -4,6 +4,7 @@ import webGuide from "../../docs/WEB_DESIGN.zh-CN.md";
 import { catalog, css, library } from "./palettes.js";
 import page from "./index.html";
 import second from "./round-2.html";
+import sixth from "./round-6.html";
 import fifth from "./round-5.html";
 import fourth from "./round-4.html";
 import third from "./round-3.html";
@@ -53,6 +54,14 @@ const surveyKeys = [
   "linen",
   "ink",
 ];
+const controls = sixth.replace("__KDS_CONTROLS__", () =>
+  JSON.stringify(
+    surveyKeys.map((id) => {
+      const { title, ramp, light } = library.palettes[id];
+      return { id, title, ramp, light: { primary: light.primary } };
+    }),
+  ).replaceAll("<", "\\u003c"),
+);
 const colorSurvey = fifth.replace("__KDS_FAMILIES__", () =>
   JSON.stringify(
     surveyKeys
@@ -72,6 +81,7 @@ const pages = new Map([
   ["/round-3", third],
   ["/round-4", fourth],
   ["/round-5", colorSurvey],
+  ["/round-6", controls],
 ]);
 export default {
   fetch(request) {

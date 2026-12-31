@@ -4,6 +4,15 @@ English · [简体中文](WEB_DESIGN.zh-CN.md)
 
 This companion to [KDS](DESIGN_SYSTEM.md) covers websites and web apps. Choose layouts by task. Adapt mobile navigation to desktop usage.
 
+## Desktop Web workspaces
+
+For workspaces such as asset libraries where people browse and filter objects, start with these values from a 1280 CSS px desktop example. Limit reading pages by line length. Keep the shared defaults for phones and tablets.
+
+- Use a side icon rail with a tinted background and programmatic state for the current item. Use icon-only controls for frequent toolbar actions, with accessible names and tooltips on hover and focus. Retain text for ambiguous actions and destructive confirmations.
+- Center the content at 96% of the space remaining after the rail. Start with four columns, 16 px row and column gaps and subtle card shadows. Reduce the column count down to one when content no longer fits.
+- Start with 14 px body text and a 21 px workspace heading. Both values are font sizes. Allow wrapping and flexible heights when users enlarge text.
+- Open quick views in a centered dialog. Move focus inside, contain it there and offer a close button and Escape. Restore the trigger, scroll position and filters on close. Long content or standalone tasks can use a detail page. Keep permanent deletion confirmation anchored to the trigger.
+
 ## Information and navigation
 
 Lead with the object people came to find. Organize a catalog around its contents. Show associated products, sources and implementation in details. Keep primary navigation stable. Prefer recognizable icons for frequent tools and text for unfamiliar categories and key destinations.

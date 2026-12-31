@@ -1221,6 +1221,113 @@
         gap: 6px;
       }
     }
+    .caseIndex,
+    .caseLinks {
+      display: flex;
+      gap: 4px 24px;
+      flex-wrap: wrap;
+    }
+    .caseIndex {
+      margin-bottom: 16px;
+    }
+    .caseIndex a,
+    .caseLinks a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .caseIndex a {
+      text-decoration: none;
+      color: var(--sub);
+    }
+    .caseIndex a[aria-current],
+    .caseIndex a:hover {
+      text-decoration: underline;
+      text-underline-offset: 7px;
+      color: var(--fg);
+    }
+    .caseIndex i {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid #8886;
+    }
+    .snapshot {
+      display: block;
+      text-decoration: none;
+      text-align: center;
+    }
+    .snapshot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 440px;
+      object-fit: contain;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+    .snapshot:hover small {
+      text-decoration: underline;
+    }
+    .caseRow .line,
+    .examples {
+      flex-wrap: wrap;
+    }
+    .values {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .values > div {
+      padding: 12px;
+      background: var(--kds-surface);
+      border: 1px solid var(--kds-border);
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+    }
+    .values b,
+    .values code {
+      display: block;
+      font-variant-numeric: tabular-nums;
+      margin-top: 4px;
+    }
+    .trace {
+      width: 100%;
+      fill: none;
+      stroke-width: 2;
+      margin-block: 10px;
+    }
+    .meter {
+      height: 7px;
+      background: var(--kds-border);
+      border-radius: 8px;
+      margin-block: 8px;
+    }
+    .meter i {
+      display: block;
+      border-radius: 8px;
+      background: var(--kds-primary);
+      height: 100%;
+      width: 76%;
+    }
+    @media (max-width: 580px) {
+      .caseIndex {
+        gap: 0 16px;
+      }
+      .caseRow h2 {
+        font-size: 23px;
+      }
+      .examples button {
+        padding: 0 7px;
+      }
+      .detail td code {
+        overflow-wrap: anywhere;
+      }
+    }
   </style>
   <header>
     <div class="mast wrap">
@@ -1355,6 +1462,15 @@
       }[key] ?? glyphs[key]) +
       '"/></svg>';
     const labels = {
+      seriesOne: tr("下行", "Down"),
+      seriesTwo: tr("上行", "Up"),
+      brandStart: tr("渐变起", "Start"),
+      brandEnd: tr("渐变止", "End"),
+      incomeLine: tr("收入线", "Inflow"),
+      expenseLine: tr("支出线", "Outflow"),
+      incomeText: tr("收入", "Income"),
+      expenseText: tr("支出", "Expense"),
+      warningText: tr("警告", "Alert"),
       canvas: tr("页面背景", "Canvas"),
       surface: tr("内容表面", "Surface"),
       border: tr("分隔边界", "Border"),
@@ -1454,11 +1570,13 @@
         y = lum(b);
       return (Math.max(x, y) / Math.min(x, y)).toFixed(2);
     }
-    function mock(p) {
+    function mock(p, theme = mode) {
       const f = p.family,
-        c = p[mode],
+        c = p[theme],
         mail = f === "flaremail",
         pin = f === "pinora";
+      if (["singdeck", "puretools", "gistledger"].includes(f))
+        return productPreview(p, f, c);
       if (f === "blog") return blogPreview(c);
       let body = pin
         ? '<div class="scene"><div class="capture"><b>1280 × 720</b></div></div>'
@@ -1753,15 +1871,131 @@
     function blogPreview(c) {
       return `<div class="blogDemo" style="--paper:${c.canvas};--ink:${c.ink};--rule:${c.border};--fine:${c.muted}"><div class="demoBar"><b class="blogMark">ZT</b><b>${tr("李子腾", "Ziteng Li")}</b><span><u>${tr("主页", "Home")}</u>　${tr("哲学　资料　年度回顾", "Ideas　About　Year in review")}</span></div><h2>${tr("李子腾", "Ziteng Li")}</h2><div class="motto">${tr("写代码，也认真生活。", "Writing code, living fully.")}</div><div class="demoLinks">${tr("看看我的作品　↘　　阅读我的文字　↘", "My work ↘　 My writing ↘")}</div><div class="demoFoot">01　${tr("个人品牌", "Personal brand")}</div><b>KnowSky404</b></div>`;
     }
-    function casesPage() {
-      const p = lookup("paper");
-      root.innerHTML = `<div class="title"><div><h1>${tr("设计案例", "Case studies")}</h1><p>${tr("从真实页面里，挑一些值得复用的设计。", "Design decisions worth borrowing from real sites.")}</p></div></div>
-<section class="caseRow"><div><small>01　${tr("个人博客", "Personal blog")}</small><h2>${tr("李子腾", "Ziteng Li")} · ziteng.li</h2><p>${tr("主页同时放了作品、文字和生活近况。读者可以顺着页面往下读，也可以从开头的四个入口直接去感兴趣的地方。", "The home page brings together projects, writing and life updates. Readers can scroll through the story or jump to a section using four links at the top.")}</p><a href="https://ziteng.li/" target="_blank" rel="noopener">${tr("访问博客", "Visit the blog")} ↗</a>　<a href="#paper" data-open="paper">${tr("查看纸白配色", "Explore Paper White")} →</a></div>
-<div><div class="line"><small>${tr("首页排版示意", "Home page preview")}</small><div class="switch"><button data-paper="light">${tr("浅色", "Light")}</button><button data-paper="dark">${tr("深色", "Dark")}</button></div></div><div id="sample"></div></div></section>
-<section class="caseRow"><div><small>02　${tr("导航与阅读", "Navigation and reading")}</small><h2>${tr("让读者知道自己在哪", "Help readers find their way")}</h2></div><div><h3>${tr("顶部菜单", "Top navigation")}</h3><p>${tr("在宽屏上，站名靠左，栏目居中，主题切换靠右。当前栏目用下划线标出。博客在窄屏收起菜单，手册保留一行文字入口，切换栏目只需一次点击。", "The site name sits on the left, sections in the middle and theme controls on the right. An underline marks the current page. On small screens the blog folds its menu away, while this handbook keeps sections one tap away.")}</p><h3>${tr("分区与留白", "Sections and spacing")}</h3><p>${tr("正文限制在 1200 像素以内。宽屏左列放编号和标题，右列放内容。窄屏按阅读顺序排成一列，细线保留章节边界。", "The layout spans up to 1200 pixels. Wide screens pair numbered headings with text on the right. Narrow screens stack them in reading order, separated by fine rules.")}</p><h3>${tr("明暗切换", "Light and dark modes")}</h3><p>${tr("切换上方示意图的主题，观察标题、次要文字和边线的对比。示意图的选择独立于手册外观。", "Switch the preview theme to compare headings, secondary text and borders. The rest of the handbook keeps its own theme.")}</p></div></section>`;
+    const cases = {
+      jade: [
+        tr("数据监控工作区", "Monitoring dashboard"),
+        tr("先看即时值，再看变化", "From live values to trends"),
+        tr(
+          "同一张卡片里保留方向、单位与即时值。两条趋势线沿用同一时间轴，图例用线型和文字区分上传与下载。",
+          "Keep direction, units and live values together. Give both series a common time axis with distinct labels and line styles.",
+        ),
+        tr(
+          "适合实时监控和服务看板。折叠侧栏时保留时间范围，断流时标出最后更新时间，避免把旧值当作实时数据。",
+          "For monitoring and service consoles, preserve the interval on sidebar collapse. Show the last update when the stream stops.",
+        ),
+      ],
+      indigo: [
+        tr("工具目录与输入输出", "Directory and editors"),
+        tr("找到工具，再进入工作区", "From discovery to editing"),
+        tr(
+          "目录按用途分组，图标颜色帮助扫读。进入 JSON 工具后，格式化和压缩共享原文，结果单独展示，复制只针对当前有效输出。",
+          "Colored icons help users scan the directory. Formatting and minification share the same source in the JSON tool. Keep output separate and copy only the current valid result.",
+        ),
+        tr(
+          "适合转换器和开发者工具。窄屏按输入、操作、输出排列。解析失败时保留原文，定位错误并停用过期结果。",
+          "For converters, stack input, actions and output on small screens. Preserve input on error, identify the problem and disable stale output.",
+        ),
+      ],
+      ledger: [
+        tr("个人数据管理", "Personal data"),
+        tr("从一笔记录看到月度影响", "See how one entry changes a month"),
+        tr(
+          "金额、分类和日期放在录入流程里。保存前预览预算影响，保存后用同月收支、结余和明细核对结果。",
+          "Enter amount, category and date together. Preview the budget impact, then reconcile the entry against income, spending and balance for the same month.",
+        ),
+        tr(
+          "适合账本、训练和习惯记录。保留日期筛选、单位和本地格式。收支方向配正负号与标签，超支另用警告文字。",
+          "For ledgers and trackers, preserve dates, units and locale. Pair signed amounts with labels and identify overspending separately.",
+        ),
+      ],
+      paper: [
+        tr("个人博客", "Personal blog"),
+        tr("让读者知道自己在哪", "Help readers find their way"),
+        tr(
+          "宽屏站名居左，栏目居中，主题切换居右。下划线标出当前位置。博客在窄屏收起菜单，手册保留一行文字入口。",
+          "The site name sits on the left, sections in the center and theme controls on the right. Underline the current section. On narrow screens the blog folds its menu while the handbook keeps a row of links.",
+        ),
+        tr(
+          "适合个人主页和长文。版心最多 1200 像素，宽屏将编号标题和内容分栏，窄屏按阅读顺序堆叠，用细线区分章节。",
+          "For blogs and essays, use a container up to 1200 px wide. Pair numbered headings with text on wide screens and stack them in reading order with fine dividers on phones.",
+        ),
+      ],
+      forest: [
+        tr("桌面截图工具", "Desktop capture"),
+        tr("把空间留给截图", "Give the image room"),
+        tr(
+          "一级工具用图标，选中标注工具后再展示线宽、颜色和样式。浅绿色底标出当前工具。",
+          "Use icons for frequent tools. Reveal stroke, color and style after a selection. A green tint marks the active tool.",
+        ),
+        tr(
+          "适合标注和编辑。键盘与指针都应能选工具，提供名称、撤销和退出入口。",
+          "For annotation and editing, support keyboard and pointer selection, accessible names, undo and exit.",
+        ),
+      ],
+      iris: [
+        tr("专注训练", "Focused practice"),
+        tr("强调播放，不提示答案", "Emphasize playback, keep answers neutral"),
+        tr(
+          "训练入口按练习目标区分。播放与进度可以突出，作答前所有选项保持相同视觉权重。",
+          "Organize practice by learning goal. Highlight playback and progress while keeping answers equally prominent before a choice.",
+        ),
+        tr(
+          "适合测评与练习。提交后才展示结果，重播不改变题目与进度。",
+          "For quizzes and drills, reveal feedback after submission. Replay should preserve the item and progress.",
+        ),
+      ],
+      mist: [
+        tr("信息阅读与处理", "Reading and triage"),
+        tr("读完回到原来的位置", "Return to the same place"),
+        tr(
+          "列表显示发件人、主题与时间，详情提供正文与操作。蓝色用来标识当前邮件和主要动作。",
+          "Show sender, subject and time in the list. Put content and actions in the reading pane. Reserve blue for selection and primary actions.",
+        ),
+        tr(
+          "适合收件箱与工单。窄屏返回时保留筛选和滚动位置，永久删除在触发点附近确认。",
+          "For inboxes and queues, preserve filters and scroll on return. Confirm permanent deletion next to its trigger.",
+        ),
+      ],
+    };
+    function productPreview(p, f, c) {
+      const x = p.semantics?.[c === p.dark ? "dark" : "light"] || {};
+      const tile = (label, value, color = c.ink) =>
+        `<div><small>${label}</small><b style="color:${color}">${value}</b></div>`;
+      const a = x.seriesOne || c.primary,
+        b = x.seriesTwo || c.muted;
+      const content =
+        f === "singdeck"
+          ? `<div class="values">${tile(tr("↓ 下载", "↓ Download"), "17.5 MB/s")}${tile(tr("↑ 上传", "↑ Upload"), "4.0 MB/s")}</div>
+ <svg class="trace" aria-hidden="true" viewBox="0 0 320 82"><path d="M0 20H320M0 45H320M0 70H320" stroke="${c.border}"/><path d="M0 9Q40 28 78 18T157 33T236 42T320 12" stroke="${a}"/><path d="M0 64Q50 55 108 65T212 66T320 52" stroke="${b}" stroke-dasharray="6 4"/></svg><small>${tr("实线 ↓ 下载　虚线 ↑ 上传 · 最近 60 秒", "Solid ↓ Download · Dashed ↑ Upload · Last 60 s")}</small>`
+          : f === "puretools"
+            ? `<div class="line"><b style="color:${c.primary}">${tr("格式化", "Format")}</b><span class="cta">${tr("复制", "Copy")}</span></div><div class="values"><div><small>${tr("输入", "Input")}</small><code>{"id":42}</code></div><div><small>${tr("输出", "Output")}</small><code>{<br>　"id": 42<br>}</code></div></div>`
+            : `<div class="line"><b>${tr("本月结余", "Monthly balance")}</b><b>¥ 1,680.00</b></div><div class="values">${tile(tr("收入", "Income"), "+3,200", x.incomeText)}${tile(tr("支出", "Expenses"), "−1,520", x.expenseText)}</div><small>${tr("预算已用", "Budget used")} · 76%</small><div class="meter"><i></i></div>`;
+      return `<div class="mock product" style="--kds-canvas:${c.canvas};--kds-ink:${c.ink};--kds-muted:${c.muted};--kds-surface:${c.surface};--kds-primary:${c.primary};--kds-on-primary:${c.onPrimary};--kds-border:${c.border}">${content}</div>`;
+    }
+    function casesPage(id) {
+      const p = lookup(id),
+        u = p.usage[0],
+        [type, headline, intro, advice] = cases[id];
+      const source =
+        u.url ||
+        "https://github.com/KnowSky404/" + u.product + "/blob/main/" + u.source;
+      const shot = (slug, label) =>
+        `<a class="snapshot" href="/cases/${slug}.webp" target="_blank" rel="noopener"><img src="/cases/${slug}.webp" alt="${u.product} · ${label}"><small>${label} ↗</small></a>`;
+      root.innerHTML = `<div class="title"><div><h1>${tr("设计案例", "Case studies")}</h1><p>${tr("从实际产品看配色、布局和交互。", "Color, layout and interaction in real products.")}</p></div></div>
+ <div class="caseIndex">${Object.keys(cases)
+   .map((k) => {
+     const item = lookup(k);
+     return `<a href="#case-${k}" ${id === k ? 'aria-current="page"' : ""}><i style="background:${item.light.primary}"></i>${item.usage[0].product}</a>`;
+   })
+   .join("")}</div>
+ <section class="caseRow"><div><small>${id === "paper" ? "Content" : id === "indigo" ? "Content → Tool" : "Tool"}　/　${type}</small><h2>${u.product}</h2><p>${intro}</p>
+ <div class="caseLinks"><a href="#${id}" data-open="${id}">${p.title} →</a><a href="${source}" target="_blank" rel="noopener">${id === "paper" ? tr("访问博客", "Visit blog") : tr("查看源码", "Source")} ↗</a></div>
+ </div><div>${shot(id, id === "indigo" ? tr("JSON 工作区", "JSON workspace") : tr("产品截图", "Product screenshot"))}${id === "indigo" ? "<details><summary>" + tr("查看工具目录", "Show directory") + "</summary>" + shot("directory", tr("工具目录", "Directory")) + "</details>" : ""}</div></section>
+ <section class="caseRow"><div><small>KDS　/　${p.title}</small><h2>${headline}</h2><p>${advice}</p><div class="caseLinks"><a href="/library/${id}.css" download>CSS ↓</a><a href="/library/${id}.json" download>JSON ↓</a></div></div>
+ <div><div class="line"><small>${tr("配色示意 · 合成数据", "Theme preview · Sample data")}</small><div class="switch"><button data-paper="light">${tr("浅色", "Light")}</button><button data-paper="dark">${tr("深色", "Dark")}</button></div></div><div id="sample"></div></div></section>`;
       function show(key) {
         caseMode = key;
-        $("#sample").innerHTML = blogPreview(p[key]);
+        $("#sample").innerHTML = mock({ ...p, family: p.example }, key);
         root
           .querySelectorAll("[data-paper]")
           .forEach((b) =>
@@ -1848,10 +2082,10 @@
         .join("<br>");
       detail.innerHTML = `<div class="breadcrumbs"><button id="back" class="tool" aria-label="${tr("关闭配色详情", "Close palette")}">${icon("close", 21)}</button><div class="actions"><button class="tool" data-share aria-label="${tr("复制配色链接", "Copy link")}">${icon("link")}</button>${bookmark(p)}</div></div>
  <div class="title heroTitle"><div><h1 id="paletteTitle">${p.title}</h1><p>${p.name}　/　${p.mood}</p></div><div class="actions"><button class="btn" id="css">${icon("copy")}${tr("复制 CSS", "Copy CSS")}</button><a class="btn primary" download="kds-${id}.json" href="/library/${id}.json">${icon("download")}${tr("导出 JSON", "Export JSON")}</a></div></div>
- <div class="hero">${swatches(p)}</div><div class="sources"><div><h3>${use ? tr("关联产品", "Used in") : tr("备选配色", "Candidate palette")}</h3>${use ? "<p>" + use + "</p>" : ""}<p>${p.note}</p></div><div><h3>${tr("搭配建议", "Usage tips")}</h3><p>${p.guide}</p>${id === "iris" ? tr("<p>此处导出原始声律紫。KDS 默认界面另用中性背景和提亮的深色主色，见<a href='#guide'>通用规范</a>。</p>", '<p>This export contains the original Iris Violet. For neutral surfaces and brighter dark mode accents, see the <a href="#guide">KDS defaults</a>.</p>') : ""}</div></div>
+ <div class="hero">${swatches(p)}</div><div class="sources"><div><h3>${use ? tr("关联产品", "Used in") : tr("备选配色", "Candidate palette")}</h3>${use ? "<p>" + use + "</p>" : ""}<p>${p.note}</p>${Object.hasOwn(cases, id) ? `<a href="#case-${id}">${tr("查看设计案例", "View case study")} →</a>` : ""}</div><div><h3>${tr("搭配建议", "Usage tips")}</h3><p>${p.guide}</p>${id === "iris" ? tr("<p>此处导出原始声律紫。KDS 默认界面另用中性背景和提亮的深色主色，见<a href='#guide'>通用规范</a>。</p>", '<p>This export contains the original Iris Violet. For neutral surfaces and brighter dark mode accents, see the <a href="#guide">KDS defaults</a>.</p>') : ""}</div></div>
  <section class="detail"><div class="line"><h2>${tr("语义色与界面预览", "Roles and preview")}</h2><div class="switch">${["light", "dark"].map((x, i) => `<button data-mode="${x}" aria-pressed="${mode === x}">${icon(i ? "moon" : "sun", 16)} ${i ? tr("深色", "Dark") : tr("浅色", "Light")}</button>`).join("")}</div></div>
  <div class="columns"><table><thead><tr><th>${tr("颜色用途", "Role")}</th><th>Token</th><th>HEX</th></tr></thead><tbody>${Object.entries(
-   c,
+   { ...c, ...p.semantics?.[mode] },
  )
    .map(
      ([k, h]) =>
@@ -1870,7 +2104,7 @@
    )
    .join("")}</tbody></table>
 
- <div><div class="switch">${["pinora", "pitchlab", "flaremail", "blog"].map((x, i) => `<button data-example="${x}" aria-pressed="${example === x}">${[tr("截图", "Capture"), tr("训练", "Pitch"), tr("阅读", "Mail"), tr("博客", "Blog")][i]}</button>`).join("")}</div>
+ <div><div class="switch examples">${["pinora", "pitchlab", "flaremail", "blog", "singdeck", "puretools", "gistledger"].map((x, i) => `<button data-example="${x}" aria-pressed="${example === x}">${[tr("截图", "Capture"), tr("训练", "Pitch"), tr("阅读", "Mail"), tr("博客", "Blog"), tr("监控", "Metrics"), "JSON", tr("账本", "Ledger")][i]}</button>`).join("")}</div>
  ${mock({ ...p, family: example })}<small>${tr("界面示意 · 可切换场景比较同一套配色", "Try this palette in different scenes.")}</small>
  <details><summary>${tr("文字对比度", "Text contrast")}</summary>${[
    [tr("正文 / 内容表面", "Text / surface"), "ink", "surface"],
@@ -1962,7 +2196,10 @@
             ...p.ramp,
             ...Object.values(p.light),
             ...Object.values(p.dark),
+            ...Object.values(p.semantics?.light || {}),
+            ...Object.values(p.semantics?.dark || {}),
             ...p.usage.map((u) => u.product),
+            p.id === "ledger" ? "云笺账本 gist-ledger" : "",
           ]
             .join(" ")
             .toLowerCase()
@@ -2008,14 +2245,19 @@
       const k = current(),
         p = lookup(k),
         isGuide = ["guide", "web"].includes(k);
-      const tab =
+      const caseId =
         k === "cases"
-          ? "caseTab"
-          : k === "tests"
-            ? "testsTab"
-            : isGuide
-              ? "guideTab"
-              : "colors";
+          ? "paper"
+          : k.startsWith("case-") && Object.hasOwn(cases, k.slice(5))
+            ? k.slice(5)
+            : null;
+      const tab = caseId
+        ? "caseTab"
+        : k === "tests"
+          ? "testsTab"
+          : isGuide
+            ? "guideTab"
+            : "colors";
       document.querySelectorAll("nav a").forEach((a) => {
         if (a.id === tab) a.setAttribute("aria-current", "page");
         else a.removeAttribute("aria-current");
@@ -2037,15 +2279,18 @@
         document.body.append($("#tip"), $("#toast"), $("#problem"));
         detail.replaceChildren();
       }
-      if (k === "cases") casesPage();
+      if (caseId) casesPage(caseId);
       else if (isGuide) guidePage(k === "web");
       else if (k === "tests") root.innerHTML = tests();
       else gallery();
       const title = $("main h1");
-      document.title = title.textContent + " · KDS";
+      document.title =
+        (caseId ? lookup(caseId).usage[0].product + " · " : "") +
+        title.textContent +
+        " · KDS";
       title.tabIndex = -1;
-      if (restore && k === "cases") {
-        root.querySelector("[data-open=paper]").focus({ preventScroll: true });
+      if (restore && caseId) {
+        root.querySelector("[data-open]").focus({ preventScroll: true });
         scrollTo(0, lastScroll);
       } else if (restore && $(".gallery")) {
         const target =

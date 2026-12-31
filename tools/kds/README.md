@@ -24,6 +24,21 @@ Browse by color. Select a swatch to copy its HEX value or open a name for role v
 | [Iris Violet · 声律紫](https://kds.knowsky404.com/#iris) | [PitchLab Web](https://github.com/KnowSky404/PitchLab/blob/main/src/styles/app.css) · themes / 明暗主题 | [Ableton Live](https://www.ableton.com/en/manual/first-steps/) |
 | [Mist Gray · 雾石灰](https://kds.knowsky404.com/#mist) | [FlareMail Web](https://github.com/KnowSky404/FlareMail/blob/main/src/app.css) · reading and actions / 阅读与操作 | [Outlook](https://support.microsoft.com/en-gb/outlook/mail/dark-mode-in-outlook) |
 | [Paper White · 纸白](https://kds.knowsky404.com/#paper) | [ziteng.li](https://ziteng.li/) · blog themes / 博客明暗主题 | [Navigation and layout / 导航与排版](https://kds.knowsky404.com/#cases) |
+| [Jade Teal · 松石青](https://kds.knowsky404.com/#jade) | [SingDeck](https://kds.knowsky404.com/#case-jade) | Dashboard · 监控工作区 |
+| [Indigo Violet · 靛蓝紫](https://kds.knowsky404.com/#indigo) | [PureTools](https://kds.knowsky404.com/#case-indigo) | Directory and editors · 目录与编辑器 |
+| [Ledger Slate · 云笺蓝](https://kds.knowsky404.com/#ledger) | [GistLedger](https://kds.knowsky404.com/#case-ledger) | Records · 个人数据管理 |
+
+### KDS 1.6.0 · Cases / 设计案例
+
+Library 0.4.0 contains 13 families and seven product cases. Use the original screenshot for layout and the independent light/dark sample for palette comparison. Source links in the three new profiles pin the reviewed revision. CSS and JSON expose extra roles under the same palette ID. Check text separately from series colors. Legacy endpoints and persisted survey order remain unchanged.
+
+配色库 0.4.0 收录 13 套配色和 7 个产品案例。产品截图展示实际布局，明暗示意用于独立比较配色。三个新案例在配色数据中记录来源提交。CSS 和 JSON 同步提供扩展角色。图表色与文字色分别验收。旧接口和测评选项顺序保持不变。
+
+- [SingDeck](https://github.com/KnowSky404/SingDeck/blob/781dce66aaef6eea1c166a273a60567e3d6b34a2/docs/screenshots/overview-en.png) · Monitor / 监控。Light selection adapted for contrast. 浅色选中底按对比度调整。
+- [PureTools](https://github.com/KnowSky404/PureTools/blob/4a1f0a18e6227883f43bc4a35f6096caa9fa3dcb/src/routes/+page.svelte) · [Directory](https://puretools.knowsky.info/) and [JSON](https://puretools.knowsky.info/json) screenshots / 目录和 JSON 截图。Tailwind roles adapted to sRGB / 按语义映射为 sRGB。
+- [GistLedger](https://github.com/KnowSky404/gist-ledger/blob/ca2238b46e2ca0648417038082d6c5864dfbfb06/docs/StatisticsView.PNG) · Statistics / 统计。Series colors preserved, text paired separately / 保留趋势线原色，金额文字独立配色。
+
+Other screenshot sources / 其余截图来源 · [Pinora](https://github.com/KnowSky404/Pinora/blob/f301436be782e2ec3d144fd2efaacf2a3a1ee829/docs/images/capture-annotation.png) · [FlareMail](https://github.com/KnowSky404/FlareMail/blob/6f95bb4a4463672357a69ec7386ad471d12b5964/docs/images/reader-desktop.png) · [PitchLab](https://pitchlab.knowsky404.com/) · [ziteng.li](https://ziteng.li/). Serve reviewed WebP snapshots locally. 站内只展示已检查的本地 WebP 快照。
 
 Paper White uses the blog’s theme colors. Its border blends the translucent rule over the canvas. Action and selection pairings are KDS adaptations. The new palette is available in the library only, preserving the original survey order and legacy exports.
 

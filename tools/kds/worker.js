@@ -1,3 +1,11 @@
+import directoryShot from "./cases/directory.webp";
+import forestShot from "./cases/forest.webp";
+import indigoShot from "./cases/indigo.webp";
+import irisShot from "./cases/iris.webp";
+import jadeShot from "./cases/jade.webp";
+import ledgerShot from "./cases/ledger.webp";
+import mistShot from "./cases/mist.webp";
+import paperShot from "./cases/paper.webp";
 import englishGuide from "../../docs/DESIGN_SYSTEM.md";
 import englishWeb from "../../docs/WEB_DESIGN.md";
 import { palettes, references } from "./english.js";
@@ -14,6 +22,16 @@ import fifth from "./round-5.html";
 import fourth from "./round-4.html";
 import third from "./round-3.html";
 
+const shots = new Map([
+  ["/cases/directory.webp", directoryShot],
+  ["/cases/forest.webp", forestShot],
+  ["/cases/indigo.webp", indigoShot],
+  ["/cases/iris.webp", irisShot],
+  ["/cases/jade.webp", jadeShot],
+  ["/cases/ledger.webp", ledgerShot],
+  ["/cases/mist.webp", mistShot],
+  ["/cases/paper.webp", paperShot],
+]);
 const styles = Object.fromEntries(
   Object.entries(library.palettes).map(([id, p]) => [id, css(id, p)]),
 );
@@ -120,6 +138,14 @@ export default {
         headers: { Allow: "GET, HEAD" },
       });
     const path = new URL(request.url).pathname.replace(/\/$/, "") || "/";
+    if (shots.has(path))
+      return new Response(request.method === "HEAD" ? null : shots.get(path), {
+        headers: {
+          "Content-Type": "image/webp",
+          "Cache-Control": "public, max-age=3600",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
     if (path === "/favicon.svg" || path === "/favicon.ico") {
       const vector = path.endsWith(".svg");
       return new Response(

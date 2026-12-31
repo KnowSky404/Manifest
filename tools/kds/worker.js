@@ -1,3 +1,7 @@
+import englishGuide from "../../docs/DESIGN_SYSTEM.md";
+import englishWeb from "../../docs/WEB_DESIGN.md";
+import { palettes, references } from "./english.js";
+import { svg, ico } from "./favicon.js";
 import design from "./design.html";
 import guide from "../../docs/DESIGN_SYSTEM.zh-CN.md";
 import webGuide from "../../docs/WEB_DESIGN.zh-CN.md";
@@ -22,7 +26,13 @@ const sections = (guide) =>
       return [
         name,
         lines
-          .filter((l) => l && !l.startsWith("| ---") && !l.startsWith("| 场景"))
+          .filter(
+            (l) =>
+              l &&
+              !l.startsWith("| ---") &&
+              !l.startsWith("| 场景") &&
+              !l.startsWith("| Scenario"),
+          )
           .map((l) =>
             l.startsWith("| ")
               ? l
@@ -38,6 +48,12 @@ const sections = (guide) =>
 const home = design.replace("__KDS_DATA__", () =>
   JSON.stringify({
     ...library,
+    english: {
+      rules: sections(englishGuide),
+      web: sections(englishWeb),
+      palettes,
+      references,
+    },
     baseline:
       guide.match(/共享基线 · ([0-9.]+)/)?.[1]?.replace(/\.$/, "") ?? "",
     styles,
@@ -87,6 +103,15 @@ const pages = new Map([
   ["/round-6", controls],
   ["/round-7", seventh],
 ]);
+for (const [path, html] of pages) {
+  pages.set(
+    path,
+    html.replace(
+      "<title>",
+      '<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg"><title>',
+    ),
+  );
+}
 export default {
   fetch(request) {
     if (!["GET", "HEAD"].includes(request.method))
@@ -95,6 +120,24 @@ export default {
         headers: { Allow: "GET, HEAD" },
       });
     const path = new URL(request.url).pathname.replace(/\/$/, "") || "/";
+    if (path === "/favicon.svg" || path === "/favicon.ico") {
+      const vector = path.endsWith(".svg");
+      return new Response(
+        request.method === "HEAD"
+          ? null
+          : vector
+            ? svg
+            : Uint8Array.from(atob(ico), (c) => c.charCodeAt(0)),
+        {
+          headers: {
+            "Content-Type": vector ? "image/svg+xml" : "image/x-icon",
+            "Cache-Control": "public, max-age=86400",
+            "X-Content-Type-Options": "nosniff",
+            "Content-Security-Policy": "default-src 'none'",
+          },
+        },
+      );
+    }
     let body = pages.get(path),
       type = "text/html";
     if (path === "/palettes.json") {
@@ -137,7 +180,7 @@ export default {
         "Content-Type": type + "; charset=utf-8",
         "Cache-Control": "no-store",
         "Content-Security-Policy":
-          "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+          "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
         "Referrer-Policy": "no-referrer",
         "X-Content-Type-Options": "nosniff",
         "X-Robots-Tag": "noindex, nofollow",

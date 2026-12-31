@@ -4,6 +4,10 @@
 
 ## Handbook navigation / 手册导航
 
+Switch between [English](https://kds.knowsky404.com/?lang=en) and [简体中文](https://kds.knowsky404.com/?lang=zh) in the header. Explicit links override the saved choice for that visit. The switch saves the preference in `kds-language` when available. Favorites and theme are shared. The seven survey forms remain in Chinese. Keep palette copy in [english.js](english.js) aligned with the shared catalog. The Worker serves SVG and ICO icons for all pages.
+
+页头切换中英文，默认中文。链接中的 `?lang=en` 或 `?lang=zh` 优先于本机偏好，手动切换时记住选择。两种语言共用收藏与外观设置。测评目录提供英文，七轮问卷正文保留中文。所有页面共用 SVG 和 ICO 页签图标。
+
 The handbook follows [ziteng.li](https://ziteng.li/) with centered text navigation, a monochrome canvas and hairline dividers. Narrow screens keep the menu in a second header row. The handbook applies the [KDS content site style](../../docs/DESIGN_SYSTEM.md). Search, favorites and export reuse tool interactions within that navigation. The tool application style still governs workspaces. Survey answers stay unchanged. Press / or Ctrl/Command + K on the gallery to search names, products and HEX values. Open a palette in the centered dialog and use Esc or Back to return. A direct URL can be closed with Esc or the close button. The guide version comes from the bundled KDS standard.
 
 手册参考 [ziteng.li](https://ziteng.li/) 的黑白底色、细线分区和顶部文字菜单，窄屏将菜单移至页头第二行。手册采用 [KDS 内容型网站风格](../../docs/DESIGN_SYSTEM.zh-CN.md)，搜索、收藏和导出在原导航下复用工具交互。工作区沿用工具型应用风格，保留已有测评结果。在配色库按 / 或 Ctrl/Command + K 打开独立搜索浮窗。详情支持 Esc 关闭与浏览器返回。收藏和外观沿用旧存储键。存储受限时可重试，当前页面仍可使用。
@@ -101,6 +105,6 @@ Open `index.html`, `round-2.html`, `round-3.html` or `round-4.html` directly for
 
 可直接打开本地 HTML。检查宽窄屏、明暗主题、动效重播、备注、刷新和复制。在本目录使用上述工具预览，核对账户并审核版本后手动部署。GitHub 提交不会自动发布。
 
-Preview the handbook through the Worker. It bundles the local Chinese standard at build time. Verify every route, both appearances, copied values, exported files and cross-round storage before deploying.
+Preview the handbook through the Worker. It bundles the local English and Chinese standards at build time. Verify every route, both appearances, copied values, exported files and cross-round storage before deploying.
 
-手册首页需通过 Worker 预览。构建时从仓库内的中文规范生成规范页。发布前核对路由、明暗主题、复制内容、导出文件及原测评记录。
+手册首页需通过 Worker 预览。构建时从仓库内的中英文规范生成规范页。发布前核对路由、明暗主题、复制内容、导出文件及原测评记录。

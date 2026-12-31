@@ -8,6 +8,7 @@ Formal, versioned engineering policies. Adopt a reviewed commit and keep essenti
 | --- | --- | --- |
 | Project Initialization | [Read](PROJECT_INITIALIZATION.md) | [阅读](PROJECT_INITIALIZATION.zh-CN.md) |
 | Project Profiles | [Read](PROJECT_PROFILES.md) | [阅读](PROJECT_PROFILES.zh-CN.md) |
+| KDS Web interface guidelines | [Read](WEB_DESIGN.md) | [阅读](WEB_DESIGN.zh-CN.md) |
 | KnowSky404 Design System (KDS) | [Read](DESIGN_SYSTEM.md) | [阅读](DESIGN_SYSTEM.zh-CN.md) |
 | AI-Native Development Workflow | [Read](AI_NATIVE_DEVELOPMENT_WORKFLOW.md) | [阅读](AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md) |
 | Multi-Agent Development | [Read](MULTI_AGENT_DEVELOPMENT.md) | [阅读](MULTI_AGENT_DEVELOPMENT.zh-CN.md) |

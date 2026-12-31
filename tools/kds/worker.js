@@ -1,30 +1,98 @@
+import design from "./design.html";
+import guide from "../../docs/DESIGN_SYSTEM.zh-CN.md";
+import webGuide from "../../docs/WEB_DESIGN.zh-CN.md";
+import { catalog, css, library } from "./palettes.js";
 import page from "./index.html";
-import third from "./round-3.html";
 import second from "./round-2.html";
+import third from "./round-3.html";
 
+const styles = Object.fromEntries(
+  Object.entries(library.palettes).map(([id, p]) => [id, css(id, p)]),
+);
+const sections = (guide) =>
+  guide
+    .split(/^## /m)
+    .slice(1)
+    .map((section) => {
+      const [name, ...lines] = section.trim().split("\n");
+      return [
+        name,
+        lines
+          .filter((l) => l && !l.startsWith("| ---") && !l.startsWith("| 场景"))
+          .map((l) =>
+            l.startsWith("| ")
+              ? l
+                  .split("|")
+                  .filter(Boolean)
+                  .map((c) => c.trim())
+                  .join(" · ")
+              : l.replace(/^- /, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
+          )
+          .join("\n\n"),
+      ];
+    });
+const home = design.replace("__KDS_DATA__", () =>
+  JSON.stringify({
+    ...library,
+    styles,
+    rules: sections(guide),
+    web: sections(webGuide),
+  }).replaceAll("<", "\\u003c"),
+);
+const pages = new Map([
+  ["/", home],
+  ["/round-1", page],
+  ["/round-2", second],
+  ["/round-3", third],
+]);
 export default {
   fetch(request) {
-    if (!["GET", "HEAD"].includes(request.method)) {
+    if (!["GET", "HEAD"].includes(request.method))
       return new Response(null, {
         status: 405,
         headers: { Allow: "GET, HEAD" },
       });
+    const path = new URL(request.url).pathname.replace(/\/$/, "") || "/";
+    let body = pages.get(path),
+      type = "text/html";
+    if (path === "/palettes.json") {
+      body = JSON.stringify(catalog, null, 2);
+      type = "application/json";
     }
-    const path = new URL(request.url).pathname;
-    const html =
-      path === "/"
-        ? page
-        : /^\/round-2\/?$/.test(path)
-          ? second
-          : /^\/round-3\/?$/.test(path)
-            ? third
-            : null;
-    if (!html) {
-      return new Response(null, { status: 404 });
+    if (path === "/library.json") {
+      body = JSON.stringify(library, null, 2);
+      type = "application/json";
     }
-    return new Response(request.method === "HEAD" ? null : html, {
+    const item = path.match(/^\/library\/([a-z]+)\.(json|css)$/);
+    if (item && Object.hasOwn(library.palettes, item[1])) {
+      const [, slug, ext] = item;
+      type = ext === "css" ? "text/css" : "application/json";
+      body =
+        ext === "css"
+          ? styles[slug]
+          : JSON.stringify(
+              { version: library.version, ...library.palettes[slug] },
+              null,
+              2,
+            );
+    }
+    const match = path.match(/^\/palettes\/([a-z]+)\.(json|css)$/);
+    if (match && Object.hasOwn(catalog.palettes, match[1])) {
+      const [, id, ext] = match;
+      type = ext === "css" ? "text/css" : "application/json";
+      body =
+        ext === "css"
+          ? css(id, catalog.palettes[id])
+          : JSON.stringify(
+              { version: catalog.version, id, ...catalog.palettes[id] },
+              null,
+              2,
+            );
+    }
+    if (!body) return new Response(null, { status: 404 });
+    return new Response(request.method === "HEAD" ? null : body, {
       headers: {
-        "Content-Type": "text/html; charset=utf-8",
+        "Content-Type": type + "; charset=utf-8",
         "Cache-Control": "no-store",
         "Content-Security-Policy":
           "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",

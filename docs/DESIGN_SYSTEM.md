@@ -6,6 +6,8 @@ Shared baseline · 1.0.0. Adopt per project on web, mobile and desktop. Measurem
 
 ## Visuals and navigation
 
+See the [Web guidelines](WEB_DESIGN.md) for browser-specific behavior.
+
 - Prefer icons alone for primary navigation, toolbars and frequent actions. Use regular strokes, accessible names, keyboard focus and desktop tooltips on hover and focus. Add text for ambiguous actions. Name the action in secondary menus, consequences and destructive confirmations.
 - Use moderate density and one card per independent item. Avoid nesting. Start with 12 px vertical padding per side, 20 px reading margins, 14 / 18 px body and heading type, and 12 px custom corners.
 - Prefer violet accents (#7442C7 in light mode, #BE99FF in dark mode). Mark selection with a tinted background and expose the selected state to assistive technology. Use a light shadow on overlays.

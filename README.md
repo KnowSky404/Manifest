@@ -16,7 +16,7 @@ The project was motivated by a dependency supply-chain incident that required a 
 | [Engineering standards](docs/README.md) | Versioned policies and engineering conventions |
 | [Prompt library](prompts/README.md) | Reusable AI task prompts, including Codex workflow adoption |
 | [Project templates](templates/README.md) | Reusable starter configuration and collaboration templates |
-| [KDS preference survey](tools/kds/) | Compare interface options and export local choices |
+| [KDS design handbook](tools/kds/) | Browse palettes and their product uses, export tokens, read guidelines and run preference surveys |
 | [Wiki](https://github.com/KnowSky404/Manifest/wiki) | Supplementary knowledge base and navigation |
 
 ## Quick start

@@ -78,3 +78,38 @@ export const palettes = {
       "Use weight and contrast for hierarchy. Underline links in this monochrome theme.",
   },
 };
+
+Object.assign(references, {
+  singdeck:
+    "A collapsible sidebar leaves room for trends. Metric cards show the current values before the chart adds context.",
+  puretools:
+    "Find a tool in the directory, then format or compress the same input in a two-pane workspace.",
+  gistledger:
+    "Match totals to the selected month. Preview the budget impact before saving and check the resulting entry.",
+});
+Object.assign(palettes, {
+  jade: {
+    caption: "Monitoring",
+    mood: "Live metrics",
+    scope: "Dashboard and traffic trends",
+    guide:
+      "Reserve teal for the current view and main action. Label traffic directions and distinguish series with line styles and units.",
+    note: "SingDeck pairs #DEF3EC with #0B6856. KDS pairs #E4F7F1 with #117B65 on light selections. Chart roles are separate.",
+  },
+  indigo: {
+    caption: "Developer tools",
+    mood: "Input and output",
+    scope: "Directory and JSON workspace",
+    guide:
+      "Keep gradients in display headings. Use neutral editors and indigo for the current mode and copy action. Tool icons can use their own colors.",
+    note: "Adapted from PureTools Tailwind Neutral, Indigo and Violet in sRGB. KDS pairs dark buttons, gradient stops and selection surfaces.",
+  },
+  ledger: {
+    caption: "Personal finance",
+    mood: "Income and spending",
+    scope: "Trends and budgets",
+    guide:
+      "Use slate for entries and indigo for budgets. Pair signed amounts with labels. Reserve line colors for charts.",
+    note: "GistLedger supplies the canvas, text and two line colors. KDS adapts other roles from Slate and Indigo. Add values and line styles on light charts.",
+  },
+});

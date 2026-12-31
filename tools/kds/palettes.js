@@ -92,7 +92,7 @@ export const catalog = {
 };
 export function css(id, p) {
   const rules = (mode) =>
-    Object.entries(p[mode])
+    Object.entries({ ...p[mode], ...p.semantics?.[mode] })
       .map(
         ([key, val]) =>
           "  --kds-" +
@@ -297,7 +297,7 @@ const usage = {
   ],
 };
 export const library = {
-  version: "0.3.0",
+  version: "0.4.0",
   palettes: Object.fromEntries(
     collections.map(([id, key, name, ramp, mood]) => {
       const p = catalog.palettes[key];
@@ -369,3 +369,162 @@ library.palettes.paper = {
     why: "顶部文字菜单用下划线标明当前位置。首页的编号和分隔线让读者可以跳读各节。",
   },
 };
+
+// Library-only profiles. Keep the nine legacy survey colors and A–I order intact.
+function productPalette(id, repo, revision, source, product, scope, profile) {
+  const url =
+    "https://github.com/KnowSky404/" +
+    repo +
+    "/blob/" +
+    revision +
+    "/" +
+    source;
+  const { why, ...values } = profile;
+  library.palettes[id] = {
+    id,
+    ...values,
+    usage: [{ product, platform: "Web", source, url, scope }],
+    reference: { name: product, url, why },
+  };
+}
+productPalette(
+  "jade",
+  "SingDeck",
+  "781dce66aaef6eea1c166a273a60567e3d6b34a2",
+  "src/styles/globals.css",
+  "SingDeck",
+  "监控工作区与流量趋势",
+  {
+    name: "Jade Teal",
+    title: "松石青",
+    mood: "监控 · 实时数据",
+    example: "singdeck",
+    ramp: ["#0A2920", "#0B6856", "#117B65", "#61D5B3", "#DEF3EC"],
+    light: {
+      canvas: "#F5F7F9",
+      surface: "#FFFFFF",
+      border: "#DCE3EB",
+      ink: "#142238",
+      muted: "#5B6B80",
+      primary: "#117B65",
+      onPrimary: "#FFFFFF",
+      selected: "#E4F7F1",
+    },
+    dark: {
+      canvas: "#101720",
+      surface: "#17212D",
+      border: "#2A394A",
+      ink: "#E4EDF7",
+      muted: "#A5B5C9",
+      primary: "#61D5B3",
+      onPrimary: "#0A2920",
+      selected: "#193E35",
+    },
+    semantics: {
+      light: { seriesOne: "#169678", seriesTwo: "#347CE0" },
+      dark: { seriesOne: "#61D5B3", seriesTwo: "#6DA9FF" },
+    },
+    guide:
+      "青绿标出当前视图和主要操作。流量趋势同时用标签、单位和不同线型区分方向。",
+    note: "基于 SingDeck 的 CSS 变量。原浅色选中底 #DEF3EC 搭配 #0B6856，KDS 导出用 #E4F7F1 搭配主色 #117B65。图表色单独导出。",
+    why: "可折叠侧栏让出查看趋势的空间，指标卡先给即时值，折线再说明变化。",
+  },
+);
+productPalette(
+  "indigo",
+  "PureTools",
+  "4a1f0a18e6227883f43bc4a35f6096caa9fa3dcb",
+  "src/routes/json/+page.svelte",
+  "PureTools",
+  "工具目录与 JSON 工作区",
+  {
+    name: "Indigo Violet",
+    title: "靛蓝紫",
+    mood: "开发 · 输入输出",
+    example: "puretools",
+    ramp: ["#312C85", "#4F39F6", "#7F22FE", "#A3B3FF", "#E0E7FF"],
+    light: {
+      canvas: "#FAFAFA",
+      surface: "#FFFFFF",
+      border: "#E5E5E5",
+      ink: "#171717",
+      muted: "#525252",
+      primary: "#4F39F6",
+      onPrimary: "#FFFFFF",
+      selected: "#E0E7FF",
+    },
+    dark: {
+      canvas: "#0A0A0A",
+      surface: "#171717",
+      border: "#262626",
+      ink: "#F5F5F5",
+      muted: "#A1A1A1",
+      primary: "#A3B3FF",
+      onPrimary: "#171717",
+      selected: "#24204D",
+    },
+    semantics: {
+      light: { brandStart: "#4F39F6", brandEnd: "#7F22FE" },
+      dark: { brandStart: "#A3B3FF", brandEnd: "#C4B4FF" },
+    },
+    guide:
+      "渐变只放在展示标题。编辑区保持中性，靛蓝标记当前模式和复制入口。工具图标可以使用独立识别色。",
+    note: "从 PureTools 的 Tailwind Neutral、Indigo 与 Violet 系列适配到 sRGB。暗色按钮、渐变和选中底为 KDS 配对。",
+    why: "工具目录负责发现，进入 JSON 工具后切换为输入与输出双栏，格式化与压缩共享同一份输入。",
+  },
+);
+productPalette(
+  "ledger",
+  "gist-ledger",
+  "ca2238b46e2ca0648417038082d6c5864dfbfb06",
+  "src/components/StatisticsView.tsx",
+  "GistLedger",
+  "收支趋势与预算",
+  {
+    name: "Ledger Slate",
+    title: "云笺蓝",
+    mood: "个人数据 · 收支",
+    example: "gistledger",
+    ramp: ["#0F172A", "#334155", "#64748B", "#CBD5E1", "#F8FAFC"],
+    light: {
+      canvas: "#F8FAFC",
+      surface: "#FFFFFF",
+      border: "#E2E8F0",
+      ink: "#0F172A",
+      muted: "#475569",
+      primary: "#4338CA",
+      onPrimary: "#FFFFFF",
+      selected: "#E0E7FF",
+    },
+    dark: {
+      canvas: "#020617",
+      surface: "#0F172A",
+      border: "#334155",
+      ink: "#E2E8F0",
+      muted: "#94A3B8",
+      primary: "#A5B4FC",
+      onPrimary: "#0F172A",
+      selected: "#1E293B",
+    },
+    semantics: {
+      light: {
+        incomeLine: "#10B981",
+        expenseLine: "#F43F5E",
+        incomeText: "#047857",
+        expenseText: "#BE123C",
+        warningText: "#92400E",
+      },
+      dark: {
+        incomeLine: "#10B981",
+        expenseLine: "#F43F5E",
+        incomeText: "#6EE7B7",
+        expenseText: "#FDA4AF",
+        warningText: "#FCD34D",
+      },
+    },
+    guide:
+      "蓝灰底承载账目，靛蓝用于预算。金额带正负号和收支标签。趋势线颜色不用作小号正文。",
+    note: "页面底色、正文及两条趋势线取自 GistLedger。其余角色由 KDS 按 Slate 与 Indigo 系列搭配。浅色图表需配合文字读数与线型。",
+    why: "月份、收支和结余共同限定统计范围。录入前预览预算影响，保存后核对明细。",
+  },
+);

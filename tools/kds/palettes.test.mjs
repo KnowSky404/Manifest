@@ -19,11 +19,13 @@ const roles =
   "canvas surface border ink muted primary onPrimary selected".split(" ");
 for (const [id, p] of Object.entries({
   ...catalog.palettes,
-  paper: library.palettes.paper,
+  ...Object.fromEntries(
+    Object.entries(library.palettes).filter(([, p]) => !p.legacyKey),
+  ),
 })) {
   test(id, () => {
     assert.match(id, /^[a-z]+$/);
-    if (id !== "paper") {
+    if (Object.hasOwn(catalog.palettes, id)) {
       assert.ok(catalog.references[p.family]?.url.startsWith("https://"));
       assert.equal(p.product, catalog.palettes[p.family].product);
       assert.equal(p.status, p.family === id ? "baseline" : "candidate");
@@ -65,23 +67,26 @@ for (const [id, p] of Object.entries({
 
 test("palette keys, ramps and product usage", () => {
   const items = Object.values(library.palettes);
-  assert.equal(items.length, 10);
+  assert.equal(items.length, 13);
   assert.deepEqual(
-    new Set(items.filter((p) => p.id !== "paper").map((p) => p.legacyKey)),
+    new Set(items.filter((p) => p.legacyKey).map((p) => p.legacyKey)),
     new Set(Object.keys(catalog.palettes)),
   );
   assert.deepEqual(
     items.filter((p) => p.usage.length).map((p) => p.id),
-    ["forest", "iris", "mist", "paper"],
+    ["forest", "iris", "mist", "paper", "jade", "indigo", "ledger"],
   );
   for (const p of items) {
     const source = catalog.palettes[p.legacyKey];
     assert.equal(library.palettes[p.id], p);
     assert.equal(new Set(p.ramp).size, 5);
     for (const color of p.ramp) assert.match(color, /^#[0-9A-F]{6}$/);
-    if (p.id === "paper") {
-      assert.equal(p.usage[0].url, "https://ziteng.li/");
-      assert.equal(p.example, "blog");
+    if (!p.legacyKey) {
+      assert.ok(p.usage[0].url.startsWith("https://"));
+      if (p.id === "paper") {
+        assert.equal(p.usage[0].url, "https://ziteng.li/");
+        assert.equal(p.example, "blog");
+      }
       continue;
     }
     assert.deepEqual(p.light, source.light);
@@ -123,4 +128,25 @@ test("favicon has a vector mark and a 32 px PNG in its ICO fallback", () => {
   assert.equal(b.readUInt32BE(offset), 0x89504e47);
   assert.equal(b.readUInt32BE(offset + 16), 32);
   assert.equal(b.readUInt32BE(offset + 20), 32);
+});
+
+test("source revisions, exported semantic roles and text contrast", () => {
+  for (const id of ["jade", "indigo", "ledger"]) {
+    const p = library.palettes[id];
+    assert.match(p.usage[0].url, /\/blob\/[a-f0-9]{40}\//);
+    const output = css(id, p);
+    for (const mode of ["light", "dark"]) {
+      for (const [role, hex] of Object.entries(p.semantics[mode])) {
+        assert.match(hex, /^#[A-F0-9]{6}$/);
+        const key = role.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
+        assert.ok(output.includes("--kds-" + key + ": " + hex + ";"));
+        if (role.endsWith("Text"))
+          for (const bg of [p[mode].surface, p[mode].canvas]) {
+            const a = luminance(hex),
+              b = luminance(bg);
+            assert.ok((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 4.5);
+          }
+      }
+    }
+  }
 });

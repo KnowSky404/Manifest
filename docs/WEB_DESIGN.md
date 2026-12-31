@@ -43,6 +43,12 @@ Use semantic color properties. Distinguish site appearance from sample themes. C
 
 Respect reduced motion. Keep position when changing themes. Label tonal ramps separately from semantic colors in exports. A preview does not imply adoption.
 
+## Scenario checks
+
+- [SingDeck](https://kds.knowsky404.com/#case-jade) · Visualization. Lead with metrics and align trends on a shared time axis. Label units, interval and freshness. Exercise empty data, interruption, recovery and resizing. Distinguish zero from unknown. Preserve filters and focus across refresh and sidebar collapse.
+- [PureTools](https://kds.knowsky404.com/#case-indigo) · Developer tools. Offer categories and search. Place editors side by side on wide screens and stack input, actions and output on narrow screens. Test mode changes, invalid input, clearing, denied clipboard access and return. Locate input errors and prevent copying stale results. Disclose history scope and provide clearing controls.
+- [GistLedger](https://kds.knowsky404.com/#case-ledger) · Records. Preview budget impact after amount, category and date entry. Test month boundaries, overruns, missing values, negative amount rules, locales, failed saves, retry and export consistency. Provide readable chart values and signed, labeled entries.
+
 ## Browser acceptance
 
 For content, enter by deep link, switch sections, open an article and return. Check the current item, reading order, anchors and return position. For tools, select an object, act, simulate failure and retry. Check focus, filters, selection and duplicate submission. For mixed flows, cross the boundary and return to verify context restoration.

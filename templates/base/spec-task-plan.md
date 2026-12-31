@@ -15,7 +15,7 @@ Use existing issue or PR fields where possible. Remove unused sections and repla
 
 ## UI/UX scope (omit if unaffected)
 
-- Local KDS baseline, affected task, style per surface (content site or tool application), rationale, state to restore on return, platforms, inputs and approved exceptions:
+- Local KDS baseline, affected task, style per surface (content site or tool application), rationale, reference scenario and palette version if used, semantic roles, state to restore on return, platforms, inputs and approved exceptions:
 - Matched baseline or new-screen spec, fixtures, windows, themes and text sizes:
 - Add acceptance rows above for rendering, accessibility and relevant failure/recovery paths. Include expected state and how to verify it. Keep unavailable checks pending.
 

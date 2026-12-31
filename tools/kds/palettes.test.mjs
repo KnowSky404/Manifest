@@ -17,12 +17,17 @@ function luminance(hex) {
 }
 const roles =
   "canvas surface border ink muted primary onPrimary selected".split(" ");
-for (const [id, p] of Object.entries(catalog.palettes)) {
+for (const [id, p] of Object.entries({
+  ...catalog.palettes,
+  paper: library.palettes.paper,
+})) {
   test(id, () => {
     assert.match(id, /^[a-z]+$/);
-    assert.ok(catalog.references[p.family]?.url.startsWith("https://"));
-    assert.equal(p.product, catalog.palettes[p.family].product);
-    assert.equal(p.status, p.family === id ? "baseline" : "candidate");
+    if (id !== "paper") {
+      assert.ok(catalog.references[p.family]?.url.startsWith("https://"));
+      assert.equal(p.product, catalog.palettes[p.family].product);
+      assert.equal(p.status, p.family === id ? "baseline" : "candidate");
+    }
     const result = css(id, p);
     for (const theme of ["light", "dark"]) {
       const values = p[theme];
@@ -60,20 +65,25 @@ for (const [id, p] of Object.entries(catalog.palettes)) {
 
 test("palette keys, ramps and product usage", () => {
   const items = Object.values(library.palettes);
-  assert.equal(items.length, 9);
+  assert.equal(items.length, 10);
   assert.deepEqual(
-    new Set(items.map((p) => p.legacyKey)),
+    new Set(items.filter((p) => p.id !== "paper").map((p) => p.legacyKey)),
     new Set(Object.keys(catalog.palettes)),
   );
   assert.deepEqual(
     items.filter((p) => p.usage.length).map((p) => p.id),
-    ["forest", "iris", "mist"],
+    ["forest", "iris", "mist", "paper"],
   );
   for (const p of items) {
     const source = catalog.palettes[p.legacyKey];
     assert.equal(library.palettes[p.id], p);
     assert.equal(new Set(p.ramp).size, 5);
     for (const color of p.ramp) assert.match(color, /^#[0-9A-F]{6}$/);
+    if (p.id === "paper") {
+      assert.equal(p.usage[0].url, "https://ziteng.li/");
+      assert.equal(p.example, "blog");
+      continue;
+    }
     assert.deepEqual(p.light, source.light);
     assert.deepEqual(p.dark, source.dark);
     assert.ok(css(p.id, p).includes('[data-kds="' + p.id + '"]'));

@@ -297,7 +297,7 @@ const usage = {
   ],
 };
 export const library = {
-  version: "0.2.0",
+  version: "0.3.0",
   palettes: Object.fromEntries(
     collections.map(([id, key, name, ramp, mood]) => {
       const p = catalog.palettes[key];
@@ -321,4 +321,51 @@ export const library = {
       ];
     }),
   ),
+};
+
+// Content sites have no equivalent in the legacy product survey.
+// Flatten the blog's translucent hairlines against each canvas for HEX export.
+library.palettes.paper = {
+  id: "paper",
+  name: "Paper White",
+  title: "纸白",
+  mood: "个人博客 · 长文阅读",
+  ramp: ["#0D0D0D", "#5D5D5D", "#B9B9B9", "#EDEDED", "#F9F9F9"],
+  light: {
+    canvas: "#FFFFFF",
+    surface: "#F9F9F9",
+    border: "#E2E2E2",
+    ink: "#0D0D0D",
+    muted: "#5D5D5D",
+    primary: "#0D0D0D",
+    onPrimary: "#FFFFFF",
+    selected: "#EDEDED",
+  },
+  dark: {
+    canvas: "#0D0D0D",
+    surface: "#181818",
+    border: "#2A2A2A",
+    ink: "#F9F9F9",
+    muted: "#B9B9B9",
+    primary: "#FFFFFF",
+    onPrimary: "#0D0D0D",
+    selected: "#212121",
+  },
+  guide:
+    "让标题和正文承担主要对比。用细线划分章节，链接保留下划线，照片和作品本身提供色彩。",
+  example: "blog",
+  usage: [
+    {
+      product: "ziteng.li",
+      platform: "Web",
+      scope: "个人主页与年度回顾",
+      url: "https://ziteng.li/",
+    },
+  ],
+  note: "取自 ziteng.li 的明暗主题。边线按页面底色合成，按钮与选中状态由 KDS 根据原站色值搭配。",
+  reference: {
+    name: "李子腾 · ziteng.li",
+    url: "https://ziteng.li/",
+    why: "顶部文字菜单用下划线标明当前位置。首页的编号和分隔线让读者可以跳读各节。",
+  },
 };

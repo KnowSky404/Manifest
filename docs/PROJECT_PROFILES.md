@@ -4,7 +4,7 @@ English | [简体中文](PROJECT_PROFILES.zh-CN.md)
 
 Project profiles compose engineering requirements; they are not Codex Cloud environments. Apply base to every project and select only relevant additional profiles. See the [initialization standard](PROJECT_INITIALIZATION.md), [workflow](AI_NATIVE_DEVELOPMENT_WORKFLOW.md) and [Cloud environment baseline](CODEX_CLOUD_ENVIRONMENTS.md). Existing stronger project controls prevail; record deviations and evidence.
 
-[KDS](DESIGN_SYSTEM.md) applies across profiles according to UI impact. Use [initialization section 4.1](PROJECT_INITIALIZATION.md) to determine scope. For a service with an admin console, cover the console and behavior affecting its experience. No extra profile or Cloud environment is needed.
+[KDS](DESIGN_SYSTEM.md) applies across profiles according to UI impact. Use [initialization section 4.1](PROJECT_INITIALIZATION.md) to determine scope. For a service with an admin console, cover the console and behavior affecting its experience. One Web project can include a content site (content, such as documentation) and a tool application (tool, such as an admin console). Select design styles per surface without adding project profiles or Cloud environments.
 
 | Profile | Applicable checks and defaults | Typical execution environment |
 | --- | --- | --- |

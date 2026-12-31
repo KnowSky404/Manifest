@@ -4,7 +4,13 @@ English · [简体中文](WEB_DESIGN.zh-CN.md)
 
 This companion to [KDS](DESIGN_SYSTEM.md) covers websites and web apps. Choose layouts by task. Adapt mobile navigation to desktop usage.
 
-## Desktop Web workspaces
+## Content sites (content)
+
+- On desktop, place the site name left, text navigation in the center and utilities such as theme switching right. Mark the current destination with an underline and aria-current. On narrow screens, wrap navigation onto a second row or provide a named keyboard-operable menu that restores focus on dismissal. Keep navigation discoverable while reading and prevent sticky headers from obscuring anchors or focus.
+- For handbooks and blogs, start with a centered container up to 1200 CSS px. Limit prose measure separately and distinguish headings, body and supporting text. Pair section numbers with content on wide screens and stack in reading order on narrow screens. Use spacing and dividers between sections. Reserve grids for collections and keep prose continuous.
+- Apply the KDS content palette. Give links and current items a cue beyond color. See the [blog case](https://kds.knowsky404.com/#cases) and [Paper White](https://kds.knowsky404.com/#paper). Keep reviewed values locally when adopting examples.
+
+## Tool applications (tool) and desktop Web workspaces
 
 For workspaces such as asset libraries where people browse and filter objects, start with these values from a 1280 CSS px desktop example. Limit reading pages by line length. Keep the shared defaults for phones and tablets.
 
@@ -38,6 +44,8 @@ Use semantic color properties. Distinguish site appearance from sample themes. C
 Respect reduced motion. Keep position when changing themes. Label tonal ramps separately from semantic colors in exports. A preview does not imply adoption.
 
 ## Browser acceptance
+
+For content, enter by deep link, switch sections, open an article and return. Check the current item, reading order, anchors and return position. For tools, select an object, act, simulate failure and retry. Check focus, filters, selection and duplicate submission. For mixed flows, cross the boundary and return to verify context restoration.
 
 Use synthetic data in applicable Chromium, WebKit and Firefox environments. Cover cold deep links, refresh, history navigation, keyboard, touch, empty results, unavailable clipboard and disabled storage. Report revision, viewport, theme, input and observations. Distinguish simulated viewports, devices and untested environments.
 

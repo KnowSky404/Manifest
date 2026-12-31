@@ -4,7 +4,7 @@
 
 项目分类用于组合工程要求，不等同于 Codex Cloud 环境。所有项目采用 base，仅叠加适用的其他分类。参见[初始化规范](PROJECT_INITIALIZATION.zh-CN.md)、[研发工作流](AI_NATIVE_DEVELOPMENT_WORKFLOW.zh-CN.md)及[云环境基线](CODEX_CLOUD_ENVIRONMENTS.zh-CN.md)。保留已有更严格控制，并记录例外与证据。
 
-[KDS](DESIGN_SYSTEM.zh-CN.md) 按界面影响跨分类适用。依照[初始化规范第 4.1 节](PROJECT_INITIALIZATION.zh-CN.md)判断范围。带管理页面的服务只对页面及影响其体验的行为应用 KDS。无需新增项目分类或云环境。
+[KDS](DESIGN_SYSTEM.zh-CN.md) 按界面影响跨分类适用。依照[初始化规范第 4.1 节](PROJECT_INITIALIZATION.zh-CN.md)判断范围。带管理页面的服务只对页面及影响其体验的行为应用 KDS。同一 Web 项目可同时包含内容型网站（content，如文档站）和工具型应用（tool，如管理台）。设计风格按界面选择，无需新增项目分类或云环境。
 
 | 分类 | 适用检查与默认选项 | 典型执行环境 |
 | --- | --- | --- |

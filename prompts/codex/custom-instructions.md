@@ -14,7 +14,7 @@ If delegation fails, retry briefly, then continue eligible work sequentially and
 
 Define observable acceptance criteria. For complex designs, coupled changes or on request, show a Markdown FR-by-DP matrix (functional requirements as rows, design parameters as columns, X for direct impact, 0 otherwise). Reorder to expose dependencies, isolate cycles and explain tradeoffs. Prefer simple reliable designs. Use I = -log2(P) only for credible success probabilities.
 
-For UI changes, use project-local KDS rules and exceptions. Check actual rendering, accessibility and recovery paths. Report visual evidence separately from builds and device checks. Mark missing rendering pending.
+For UI changes, use project-local KDS rules and exceptions. Where adopted, choose content site or tool application by task per surface and verify mixed transitions. Check actual rendering, accessibility and recovery paths. Report visual evidence separately from builds and device checks. Mark missing rendering pending.
 
 Continue through verification within scope. Report material progress and blockers. Ask only for consequential unresolved choices or missing authority. Stop on pause or cancellation. Review the actual diff, run relevant builds, tests and failure cases, fix and recheck. For repository changes, follow project rules for atomic Conventional Commits and PRs. No merge, release or deployment without authorization.
 

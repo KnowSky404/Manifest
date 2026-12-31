@@ -2,7 +2,7 @@
 
 English | [简体中文](PROJECT_INITIALIZATION.zh-CN.md)
 
-Status: shared baseline · Version: 1.2.0
+Status: shared baseline · Version: 1.3.0
 
 ## 1. Scope and authority
 
@@ -44,7 +44,7 @@ Adopt the [multi-agent standard](MULTI_AGENT_DEVELOPMENT.md) at the same commit.
 ### 4.1 Adopt KDS for graphical interfaces
 
 1. Inspect deliverables. For web, mobile, desktop or embedded graphical interfaces, adopt [KDS](DESIGN_SYSTEM.md) and [workflow section 5.1](AI_NATIVE_DEVELOPMENT_WORKFLOW.md) by default from the same reviewed commit. For Web surfaces, also adopt the [Web guidelines](WEB_DESIGN.md) at that commit. For native Windows and macOS surfaces, record separate acceptance results using the KDS native workspace rules. Scope mixed repositories to affected surfaces. For pure APIs, non-graphical CLIs, libraries without UI and documentation alone, record the reason for non-applicability.
-2. In the existing development guide, record the source URL and SHA, surfaces, platforms, frequent tasks, essential visual and interaction rules, verification methods, platform differences and approved exceptions. Map to existing components, themes and tests first. Preserve branding, user settings and stronger accessibility requirements. Adoption alone grants no authority to redesign screens, migrate stacks or add dependencies.
+2. For each surface record the primary task, KDS style (content site or tool application), rationale and applicable rules. For mixed flows identify transitions and state to restore on return. Treat a rendered documentation site as a reading surface. In the existing development guide, record the source URL and SHA, surfaces, platforms, frequent tasks, essential visual and interaction rules, verification methods, platform differences and approved exceptions. Map to existing components, themes and tests first. Preserve branding, user settings and stronger accessibility requirements. Adoption alone grants no authority to redesign screens, migrate stacks or add dependencies.
 3. Put essential rules, real preview and test entry points and evidence requirements in local AGENTS.md. Adapt spec and PR templates. For existing projects compare the prior revision, preserve decisions, deduplicate and report conflicts. Routine work must function without remote policy loads.
 4. Pilot a frequent flow and exercise the missing-render verdict. If no UI runs yet, define criteria for the first UI task and leave visual acceptance pending. Report applicability, exceptions, results and gaps. A repeat adoption with no differences leaves files unchanged.
 

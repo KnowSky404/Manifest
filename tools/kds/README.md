@@ -58,9 +58,15 @@ Round 3 compares seven interaction patterns in a simulated mailbox. Switching va
 
 第四轮在 1280 px 模拟桌面中逐项比较八组 Web 偏好。切换预览后单独确认，可回看组合并复制报告。未答、跳过与无偏好仅在预览时使用 B。判断字号和间距时建议使用原寸。结果不会自动修改规范。
 
-Choices and notes stay in this browser on this origin under the local storage keys `kds-pref-01`, `kds-pref-02`, `kds-pref-03` and `kds-pref-04`. There is no submission endpoint or analytics script. Clear site data to reset. Copy the report before switching devices or clearing storage.
+[Round 5 / 第五轮](https://kds-preferences.knowsky404.com/round-5) compares seven color decisions against fixed B controls, followed by nine library families (A–I). The summary adapts the chosen light primary to those decisions. Use the Worker to inject the current palette data. Keep the displayed order stable for existing answers. Validate contrast again before adoption.
 
-选择和备注保存在当前浏览器的当前站点，四轮独立保存。没有提交接口或统计脚本。切换设备或清除站点数据前请复制结果。清除站点数据可重置进度。
+第五轮先对比七项用色，再从九套配色中选择一套。组合预览使用所选浅色主色与前七项偏好，未答、跳过和无偏好以 B 预览。通过 Worker 加载配色库，保留选项顺序。正式采用前复核对比度。
+
+References / 设计参考 · [Linear](https://linear.app/now/how-we-redesigned-the-linear-ui) · [GitHub](https://github.blog/changelog/new-github-themes-for-vs-code/) · [Atlassian](https://atlassian.design/foundations/color/)
+
+Choices and notes stay in this browser on this origin under the local storage keys `kds-pref-01`, `kds-pref-02`, `kds-pref-03`, `kds-pref-04` and `kds-pref-05`. There is no submission endpoint or analytics script. Clear site data to reset. Copy the report before switching devices or clearing storage.
+
+选择和备注保存在当前浏览器的当前站点，五轮独立保存。没有提交接口或统计脚本。切换设备或清除站点数据前请复制结果。清除站点数据可重置进度。
 
 The old workers.dev origin stays enabled for retrieving earlier results. Browser storage does not transfer between domains.
 

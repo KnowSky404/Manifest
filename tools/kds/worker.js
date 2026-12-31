@@ -4,6 +4,7 @@ import webGuide from "../../docs/WEB_DESIGN.zh-CN.md";
 import { catalog, css, library } from "./palettes.js";
 import page from "./index.html";
 import second from "./round-2.html";
+import fifth from "./round-5.html";
 import fourth from "./round-4.html";
 import third from "./round-3.html";
 
@@ -40,12 +41,37 @@ const home = design.replace("__KDS_DATA__", () =>
     web: sections(webGuide),
   }).replaceAll("<", "\\u003c"),
 );
+// These positions define the persisted A–I answers independently of gallery sorting.
+const surveyKeys = [
+  "forest",
+  "iris",
+  "mist",
+  "ochre",
+  "lagoon",
+  "coral",
+  "graphite",
+  "linen",
+  "ink",
+];
+const colorSurvey = fifth.replace("__KDS_FAMILIES__", () =>
+  JSON.stringify(
+    surveyKeys
+      .map((id) => library.palettes[id])
+      .map(({ title, ramp, light, dark }) => ({
+        title,
+        ramp,
+        light,
+        dark,
+      })),
+  ).replaceAll("<", "\\u003c"),
+);
 const pages = new Map([
   ["/", home],
   ["/round-1", page],
   ["/round-2", second],
   ["/round-3", third],
   ["/round-4", fourth],
+  ["/round-5", colorSurvey],
 ]);
 export default {
   fetch(request) {
